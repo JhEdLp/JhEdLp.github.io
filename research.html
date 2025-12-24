@@ -1,0 +1,229 @@
+<!-- research.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Research - PhD Student in Computer Science">
+    <title>Research - Your Name</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">Your Name</a>
+            <button class="nav-toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="publications.html">Publications</a></li>
+                <li><a href="research.html" class="active">Research</a></li>
+                <li><a href="conferences.html">Conferences</a></li>
+                <li><a href="education.html">Education</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Research Section -->
+    <section class="page-section">
+        <h2 class="section-title">Research Projects</h2>
+        
+        <p style="color: var(--text-light); margin-bottom: 3rem; max-width: 800px;">
+            My research focuses on developing trustworthy AI systems for computer vision, with emphasis on privacy preservation 
+            and robustness. Below are my main research projects and their key contributions.
+        </p>
+
+        <div class="projects-grid">
+            <div class="project-card">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <i class="fas fa-shield-alt" style="font-size: 2rem; color: var(--primary-color);"></i>
+                    <h3>Privacy-Preserving Image Forensics</h3>
+                </div>
+                <p>
+                    Developing novel deep learning architectures that enable image authenticity detection while preserving 
+                    the privacy of individuals. This project combines differential privacy techniques with state-of-the-art 
+                    forensic detection methods to create privacy-conscious verification systems.
+                </p>
+                <p><strong>Key Contributions:</strong></p>
+                <ul style="color: var(--text-light); margin-left: 1.5rem; margin-bottom: 1rem;">
+                    <li>Novel privacy-preserving CNN architecture with formal privacy guarantees</li>
+                    <li>Benchmark dataset for private forensics evaluation</li>
+                    <li>15% improvement in privacy-utility tradeoff compared to baselines</li>
+                    <li>Published at CVPR 2024 (Best Paper Honorable Mention)</li>
+                </ul>
+                <div class="project-tags">
+                    <span class="project-tag">Deep Learning</span>
+                    <span class="project-tag">Privacy</span>
+                    <span class="project-tag">Image Forensics</span>
+                    <span class="project-tag">Differential Privacy</span>
+                </div>
+                <div style="margin-top: 1rem;">
+                    <a href="#" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">
+                        <i class="fas fa-external-link-alt"></i> Project Page
+                    </a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <i class="fas fa-network-wired" style="font-size: 2rem; color: var(--primary-color);"></i>
+                    <h3>Federated Learning for Image Authentication</h3>
+                </div>
+                <p>
+                    Investigating federated learning approaches for distributed image authentication across multiple 
+                    organizations without sharing sensitive data. This work addresses the challenge of building robust 
+                    models from decentralized data sources while maintaining data privacy.
+                </p>
+                <p><strong>Key Contributions:</strong></p>
+                <ul style="color: var(--text-light); margin-left: 1.5rem; margin-bottom: 1rem;">
+                    <li>Federated aggregation strategy specialized for forensic features</li>
+                    <li>Communication-efficient training protocol reducing bandwidth by 60%</li>
+                    <li>Multi-institutional validation framework with 5 partner organizations</li>
+                    <li>Under review at IEEE TIFS</li>
+                </ul>
+                <div class="project-tags">
+                    <span class="project-tag">Federated Learning</span>
+                    <span class="project-tag">Distributed Systems</span>
+                    <span class="project-tag">Security</span>
+                    <span class="project-tag">Collaboration</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <i class="fas fa-bug" style="font-size: 2rem; color: var(--primary-color);"></i>
+                    <h3>Adversarial Robustness in Deepfake Detection</h3>
+                </div>
+                <p>
+                    Examining the vulnerabilities of deepfake detection systems to adversarial attacks and developing 
+                    robust defense mechanisms. This project explores both white-box and black-box attack scenarios to 
+                    strengthen detection reliability in real-world applications.
+                </p>
+                <p><strong>Key Contributions:</strong></p>
+                <ul style="color: var(--text-light); margin-left: 1.5rem; margin-bottom: 1rem;">
+                    <li>Comprehensive adversarial benchmark with 10+ attack methods</li>
+                    <li>Robust training methodology improving adversarial accuracy by 25%</li>
+                    <li>Certified defense mechanism with provable guarantees</li>
+                    <li>Published at ECCV 2023 and IEEE TPAMI 2023</li>
+                </ul>
+                <div class="project-tags">
+                    <span class="project-tag">Adversarial ML</span>
+                    <span class="project-tag">Deepfake Detection</span>
+                    <span class="project-tag">Robustness</span>
+                    <span class="project-tag">Security</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <i class="fas fa-layer-group" style="font-size: 2rem; color: var(--primary-color);"></i>
+                    <h3>Multi-Modal Forensic Analysis</h3>
+                </div>
+                <p>
+                    Leveraging multiple modalities (visual, audio, metadata) for comprehensive media authenticity 
+                    verification. This interdisciplinary project combines computer vision with signal processing to 
+                    detect sophisticated multimedia manipulations.
+                </p>
+                <p><strong>Key Contributions:</strong></p>
+                <ul style="color: var(--text-light); margin-left: 1.5rem; margin-bottom: 1rem;">
+                    <li>Cross-modal fusion architecture for synchronized analysis</li>
+                    <li>Large-scale multi-modal dataset with 50K+ samples</li>
+                    <li>Attention-based integration mechanism achieving 92% detection accuracy</li>
+                    <li>Published at ICML 2023</li>
+                </ul>
+                <div class="project-tags">
+                    <span class="project-tag">Multi-Modal Learning</span>
+                    <span class="project-tag">Attention Mechanisms</span>
+                    <span class="project-tag">Media Forensics</span>
+                    <span class="project-tag">Signal Processing</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <i class="fas fa-database" style="font-size: 2rem; color: var(--primary-color);"></i>
+                    <h3>Benchmark Datasets for Trustworthy AI</h3>
+                </div>
+                <p>
+                    Creating high-quality benchmark datasets to facilitate research in privacy-preserving and robust 
+                    computer vision. These datasets include diverse manipulation types, privacy annotations, and 
+                    evaluation protocols.
+                </p>
+                <p><strong>Key Contributions:</strong></p>
+                <ul style="color: var(--text-light); margin-left: 1.5rem; margin-bottom: 1rem;">
+                    <li>Privacy-annotated forensics dataset with 100K+ images</li>
+                    <li>Standardized evaluation protocol adopted by 15+ research groups</li>
+                    <li>Diverse manipulation types covering real-world scenarios</li>
+                    <li>Published at NeurIPS 2022 (Datasets Track)</li>
+                </ul>
+                <div class="project-tags">
+                    <span class="project-tag">Datasets</span>
+                    <span class="project-tag">Benchmarking</span>
+                    <span class="project-tag">Evaluation</span>
+                    <span class="project-tag">Open Source</span>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                    <i class="fas fa-rocket" style="font-size: 2rem; color: var(--primary-color);"></i>
+                    <h3>Real-Time Deepfake Detection Systems</h3>
+                </div>
+                <p>
+                    Developing efficient architectures for real-time deepfake detection suitable for deployment in 
+                    resource-constrained environments. Focus on model compression, edge computing, and efficient 
+                    inference strategies.
+                </p>
+                <p><strong>Key Contributions:</strong></p>
+                <ul style="color: var(--text-light); margin-left: 1.5rem; margin-bottom: 1rem;">
+                    <li>Lightweight detection model with 10x speedup over baselines</li>
+                    <li>Edge-optimized architecture for mobile deployment</li>
+                    <li>Knowledge distillation framework maintaining 95% accuracy</li>
+                    <li>Work in progress - submission planned for CVPR 2025</li>
+                </ul>
+                <div class="project-tags">
+                    <span class="project-tag">Real-Time Systems</span>
+                    <span class="project-tag">Model Compression</span>
+                    <span class="project-tag">Edge Computing</span>
+                    <span class="project-tag">Efficiency</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Collaborations Section -->
+        <div style="margin-top: 4rem;">
+            <h3 style="color: var(--text-dark); margin-bottom: 1.5rem; font-size: 1.5rem;">Collaborations</h3>
+            <div style="background: var(--bg-light); padding: 2rem; border-radius: 8px;">
+                <p style="color: var(--text-light); margin-bottom: 1rem;">
+                    I actively collaborate with researchers from leading institutions worldwide:
+                </p>
+                <ul style="color: var(--text-light); margin-left: 1.5rem;">
+                    <li><strong>Universidad Industrial de Santander</strong> - Primary affiliation and HDSP Group</li>
+                    <li><strong>International Partners</strong> - Collaborations with research groups in privacy-preserving ML</li>
+                    <li><strong>Industry Partners</strong> - Working with companies on real-world deployment challenges</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Your Name. All rights reserved.</p>
+            <p>Last updated: November 2024</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-top" id="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
