@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SGA — Symbolic Geometric Agent for Educational Video Synthesis</title>
+<meta name="description" content="SGA: a plug-and-play geometric verification module that detects and corrects spatial overlaps in LLM-generated Manim animation code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F5F2;
+    --paper-raised:#FFFFFF;
+    --ink:#12192B;
+    --ink-soft:#4E5B76;
+    --ink-faint:#8593AC;
+    --grid:#DBE2EA;
+    --grid-strong:#C3CEDB;
+    --error:#D6432A;
+    --error-fill:rgba(214,67,42,0.08);
+    --verified:#0E7C66;
+    --verified-fill:rgba(14,124,102,0.08);
+    --accent:#2563eb;
+    --accent-fill:rgba(37,99,235,0.08);
+    --radius:3px;
+    --max:960px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+      var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+  a{color:var(--accent);}
+  a:focus-visible, button:focus-visible, [tabindex]:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+  }
+  .wrap{max-width:var(--max); margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+  }
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(243,245,242,0.88);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--grid-strong);
+  }
+  nav .row{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 28px; max-width:var(--max); margin:0 auto;
+  }
+  .brand{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700; font-size:17px; letter-spacing:0.01em;
+    display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--ink);
+  }
+  .brand .mark{color:var(--accent);}
+  .brand .crumb-sep{color:var(--ink-faint); font-weight:400;}
+  .brand .crumb-home{color:var(--ink-soft); font-weight:500;}
+  .brand .crumb-home:hover{color:var(--accent);}
+  nav ul{list-style:none; display:flex; gap:24px; margin:0; padding:0;}
+  nav ul a{
+    color:var(--ink-soft); text-decoration:none; font-size:14px; font-weight:500;
+    border-bottom:1px solid transparent; padding-bottom:2px;
+  }
+  nav ul a:hover{color:var(--ink); border-color:var(--accent);}
+  .nav-toggle{display:none;}
+  @media(max-width:680px){
+    nav ul{display:none;}
+  }
+
+  /* ---------- Hero ---------- */
+  header.hero{padding:64px 0 20px;}
+  .venue-badge{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.04em;
+    color:var(--accent); background:var(--accent-fill);
+    border:1px solid rgba(37,99,235,0.3);
+    padding:5px 10px; border-radius:2px; margin-bottom:22px;
+  }
+  .venue-badge::before{content:"●"; font-size:8px;}
+  h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:clamp(32px, 5vw, 50px);
+    line-height:1.08;
+    margin:0 0 6px;
+    letter-spacing:-0.01em;
+  }
+  h1 .sub{
+    display:block;
+    font-family:'IBM Plex Sans', sans-serif;
+    font-weight:400; color:var(--ink-soft);
+    font-size:clamp(16px, 2vw, 20px);
+    margin-top:14px;
+    max-width:640px;
+  }
+  .authors{margin:26px 0 6px; font-size:16px;}
+  .authors a{color:var(--ink); text-decoration:none; border-bottom:1px dotted var(--ink-faint);}
+  .authors sup{font-family:'IBM Plex Mono', monospace; color:var(--accent); font-size:11px;}
+  .affils{color:var(--ink-faint); font-size:13.5px; font-family:'IBM Plex Mono', monospace;}
+  .affils span{margin-right:18px; display:inline-block;}
+
+  .link-row{
+    display:flex; flex-wrap:wrap; gap:10px; margin:28px 0 8px;
+  }
+  .link-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:500;
+    text-decoration:none; color:var(--ink);
+    background:var(--paper-raised);
+    border:1px solid var(--grid-strong);
+    padding:9px 14px; border-radius:var(--radius);
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .link-btn:hover{border-color:var(--accent); transform:translateY(-1px);}
+  .link-btn.primary{background:var(--ink); color:var(--paper); border-color:var(--ink);}
+  .link-btn.primary:hover{background:var(--accent); border-color:var(--accent);}
+  .link-btn .ico{width:14px; height:14px; flex:none;}
+
+  /* ---------- Interactive demo ---------- */
+  .demo-shell{
+    margin:48px 0 8px;
+    border:1px solid var(--grid-strong);
+    background:var(--paper-raised);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .demo-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:12px 18px; border-bottom:1px solid var(--grid);
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-faint);
+  }
+  .demo-head .dots{display:flex; gap:6px;}
+  .demo-head .dots span{width:8px; height:8px; border-radius:50%; background:var(--grid-strong); display:inline-block;}
+  #demoStage{
+    width:100%; height:360px; display:block; touch-action:none; cursor:grab;
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0/24px 24px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/24px 24px,
+      #FBFCFB;
+  }
+  #demoStage.dragging{cursor:grabbing;}
+  .demo-foot{
+    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    padding:12px 18px; border-top:1px solid var(--grid);
+  }
+  .status-chip{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:500;
+    padding:6px 12px; border-radius:2px; display:inline-flex; align-items:center; gap:8px;
+    transition:background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .status-chip.ok{color:var(--verified); background:var(--verified-fill); border:1px solid rgba(14,124,102,0.3);}
+  .status-chip.bad{color:var(--error); background:var(--error-fill); border:1px solid rgba(214,67,42,0.3);}
+  .demo-hint{font-size:12.5px; color:var(--ink-faint);}
+
+  /* ---------- Sections ---------- */
+  section{padding:56px 0;}
+  section.bordered{border-top:1px solid var(--grid-strong);}
+  .section-head{margin-bottom:28px;}
+  .section-num{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--accent); letter-spacing:0.06em;
+  }
+  h2{
+    font-family:'Space Grotesk', sans-serif; font-size:26px; font-weight:600; margin:6px 0 0;
+  }
+  .lede{max-width:720px; color:var(--ink-soft); font-size:16px;}
+
+  .abstract-box{
+    max-width:760px; font-size:16.5px; color:var(--ink); line-height:1.75;
+    border-left:2px solid var(--accent); padding-left:22px;
+  }
+
+  /* Pipeline */
+  .pipeline{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:0;
+    border:1px solid var(--grid-strong); border-radius:6px; overflow:hidden; background:var(--paper-raised);
+  }
+  .stage{
+    padding:22px 18px; border-right:1px solid var(--grid);
+    position:relative;
+  }
+  .stage:last-child{border-right:none;}
+  .stage .idx{font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-faint); letter-spacing:0.06em;}
+  .stage h3{font-family:'Space Grotesk', sans-serif; font-size:16px; margin:8px 0 6px;}
+  .stage p{font-size:13.5px; color:var(--ink-soft); margin:0;}
+  .stage code{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--accent);}
+  .stage::after{
+    content:"→"; position:absolute; right:-11px; top:26px; color:var(--ink-faint); font-size:16px;
+    background:var(--paper-raised); z-index:2;
+  }
+  .stage:last-child::after{content:none;}
+  @media(max-width:760px){
+    .pipeline{grid-template-columns:1fr;}
+    .stage{border-right:none; border-bottom:1px solid var(--grid);}
+    .stage::after{content:"↓"; right:auto; left:18px; top:auto; bottom:-11px;}
+  }
+
+  /* MVQS formula */
+  .formula-card{
+    margin-top:28px; border:1px solid var(--grid-strong); border-radius:6px; background:var(--paper-raised);
+    padding:24px; display:flex; gap:24px; flex-wrap:wrap; align-items:center;
+  }
+  .formula{
+    font-family:'IBM Plex Mono', monospace; font-size:19px; color:var(--ink);
+    background:var(--accent-fill); border:1px solid rgba(37,99,235,0.25);
+    padding:14px 18px; border-radius:4px; white-space:nowrap;
+  }
+  .formula .term-sp{color:var(--error);}
+  .formula .term-ly{color:var(--accent);}
+  .formula .term-ed{color:var(--verified);}
+  .formula-legend{font-size:13.5px; color:var(--ink-soft); flex:1; min-width:220px;}
+  .formula-legend div{margin-bottom:4px;}
+  .formula-legend b{color:var(--ink); font-family:'IBM Plex Mono', monospace; font-weight:600;}
+
+  /* Results */
+  .stat-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
+    background:var(--grid-strong); border:1px solid var(--grid-strong); border-radius:6px; overflow:hidden;
+  }
+  .stat{background:var(--paper-raised); padding:26px 22px;}
+  .stat .num{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:36px; color:var(--ink);}
+  .stat .num small{font-family:'IBM Plex Mono', monospace; font-size:16px; color:var(--verified); font-weight:500;}
+  .stat .label{font-size:13px; color:var(--ink-soft); margin-top:6px;}
+  @media(max-width:680px){.stat-grid{grid-template-columns:1fr;}}
+
+  .barchart{margin-top:36px;}
+  .barchart h4{font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin:0 0 16px;}
+  .bar-row{display:flex; align-items:center; gap:14px; margin-bottom:10px;}
+  .bar-row .bar-label{width:150px; font-size:13px; color:var(--ink-soft); flex:none; font-family:'IBM Plex Mono', monospace;}
+  .bar-track{flex:1; background:var(--grid); border-radius:2px; height:22px; overflow:hidden; display:flex;}
+  .bar-fill{height:100%; display:flex; align-items:center; justify-content:flex-end; padding-right:8px;}
+  .bar-fill span{font-family:'IBM Plex Mono', monospace; font-size:11px; color:#fff; font-weight:600;}
+  .bar-fill.sga{background:var(--verified);}
+  .bar-fill.raw{background:var(--error);}
+  .bar-fill.vlm{background:var(--ink-faint);}
+  .bar-caption{font-size:12.5px; color:var(--ink-faint); margin-top:10px;}
+
+  .case-study{
+    margin-top:40px; border:1px solid var(--grid-strong); border-radius:6px; background:var(--paper-raised); padding:22px 24px;
+  }
+  .case-study h4{font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin:0 0 10px;}
+  .case-table{width:100%; border-collapse:collapse; font-size:14px; margin-top:6px;}
+  .case-table th, .case-table td{padding:9px 12px; text-align:left; border-bottom:1px solid var(--grid);}
+  .case-table th{font-family:'IBM Plex Mono', monospace; font-size:11.5px; color:var(--ink-faint); font-weight:500; text-transform:uppercase; letter-spacing:0.04em;}
+  .case-table td{font-family:'IBM Plex Mono', monospace;}
+  .case-table td.down{color:var(--error); font-weight:600;}
+
+  /* Video gallery */
+  .video-grid{display:flex; flex-direction:column; gap:36px;}
+  .video-trial h3{
+    font-family:'Space Grotesk', sans-serif; font-size:16px; margin:0 0 12px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .video-trial h3 .trial-tag{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--accent);
+    background:var(--accent-fill); border:1px solid rgba(37,99,235,0.25);
+    padding:2px 8px; border-radius:2px;
+  }
+  .video-row{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;}
+  @media(max-width:780px){.video-row{grid-template-columns:1fr;}}
+  .video-cell{border:1px solid var(--grid-strong); border-radius:6px; overflow:hidden; background:var(--paper-raised);}
+  .video-cell .vlabel{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:8px 12px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft);
+    border-bottom:1px solid var(--grid);
+  }
+  .video-cell.sga .vlabel{color:var(--verified);}
+  .video-cell.raw .vlabel{color:var(--error);}
+  .video-cell video{width:100%; display:block; background:#0F1522; aspect-ratio:16/9;}
+  .video-placeholder{
+    width:100%; aspect-ratio:16/9; display:flex; align-items:center; justify-content:center;
+    background:repeating-linear-gradient(45deg, #F3F5F2, #F3F5F2 10px, #E8ECE7 10px, #E8ECE7 20px);
+    color:var(--ink-faint); font-family:'IBM Plex Mono', monospace; font-size:11.5px; text-align:center; padding:16px;
+  }
+
+  /* BibTeX */
+  .bib-card{
+    position:relative; border:1px solid var(--grid-strong); border-radius:6px; background:#0F1522;
+    overflow:hidden;
+  }
+  .bib-card pre{
+    margin:0; padding:22px 20px; overflow-x:auto;
+    font-family:'IBM Plex Mono', monospace; font-size:13px; line-height:1.7; color:#D7DEEA;
+  }
+  .bib-card .kw{color:#7FB0FF;}
+  .bib-card .str{color:#9FD9B4;}
+  .copy-btn{
+    position:absolute; top:12px; right:12px;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; color:#D7DEEA;
+    background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18);
+    padding:6px 11px; border-radius:4px; cursor:pointer;
+  }
+  .copy-btn:hover{background:rgba(255,255,255,0.16);}
+
+  /* Placeholder notice */
+  .todo-note{
+    max-width:var(--max); margin:0 auto 0; padding:12px 28px;
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--ink-faint);
+  }
+  .todo-note code{color:var(--accent);}
+
+  footer{
+    background:#1f2937; color:rgba(255,255,255,0.8);
+    text-align:center; padding:2rem 28px; margin-top:36px;
+    font-size:13.5px;
+  }
+  footer a{color:rgba(255,255,255,0.85);}
+  footer .foot-row{display:flex; flex-direction:column; gap:6px; align-items:center;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="row">
+    <div class="brand">
+      <a class="crumb-home" href="../../index.html">Jhon Lopez</a>
+      <span class="crumb-sep">/</span>
+      <a href="#top" style="display:flex; align-items:center; gap:8px; text-decoration:none; color:var(--ink);"><span class="mark">▣</span>SGA</a>
+    </div>
+    <ul>
+      <li><a href="#abstract">Abstract</a></li>
+      <li><a href="#method">Method</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#videos">Videos</a></li>
+      <li><a href="#frames">Frames</a></li>
+      <li><a href="#bibtex">BibTeX</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+  <header class="hero">
+    <div class="venue-badge">Preprint · arXiv 2607.18116</div>
+    <h1>Symbolic Geometric Agent
+      <span class="sub">Plug-and-play geometric verification for detecting and correcting spatial overlaps in LLM-generated Manim animation code.</span>
+    </h1>
+
+    <div class="authors">
+      <a href="#">Jhon Lopez</a><sup>1,2</sup> &nbsp;
+      <a href="#">Carlos Hinojosa</a><sup>2</sup> &nbsp;
+      <a href="#">Bernard Ghanem</a><sup>2</sup>
+    </div>
+    <div class="affils">
+      <span><sup>1</sup> Universidad Industrial de Santander, Bucaramanga, Colombia</span>
+      <span><sup>2</sup> KAUST, Thuwal, Saudi Arabia</span>
+    </div>
+
+    <div class="link-row">
+      <a class="link-btn primary" href="https://arxiv.org/pdf/2607.18116" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        Paper (PDF)
+      </a>
+      <a class="link-btn" href="https://arxiv.org/abs/2607.18116" target="_blank" rel="noopener">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        arXiv
+      </a>
+      <a class="link-btn" href="#" data-placeholder="code">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18c-4.5 2-4.5-2.5-6-2.5M15 21v-3.9c0-.9.3-1.7.8-2.2 2.6-.3 5.2-1.3 5.2-5.8a4.3 4.3 0 0 0-1.2-3c.1-.3.5-1.5-.1-3.2 0 0-1-.3-3.3 1.2a11.5 11.5 0 0 0-6 0C8.1 1.9 7.1 2.2 7.1 2.2c-.6 1.7-.2 2.9-.1 3.2a4.3 4.3 0 0 0-1.2 3c0 4.5 2.6 5.5 5.2 5.8-.5.5-.5 1-.5 1.8V21"/></svg>
+        Code
+      </a>
+      <a class="link-btn" href="#" data-placeholder="benchmark">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        MMMC-Code Benchmark
+      </a>
+      <a class="link-btn" href="#bibtex">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        BibTeX
+      </a>
+    </div>
+
+    <div class="demo-shell">
+      <div class="demo-head">
+        <span>overlap_detector.svg — live AABB check</span>
+        <span class="dots"><span></span><span></span><span></span></span>
+      </div>
+      <svg id="demoStage" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drag the shapes to see the geometric overlap detector respond in real time.">
+        <!-- bounding boxes drawn dynamically -->
+        <g id="bboxA"></g>
+        <g id="bboxB"></g>
+        <line id="linkLine" x1="0" y1="0" x2="0" y2="0" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0"/>
+        <g id="shapeA" style="cursor:grab;">
+          <circle r="46" fill="#EAF0FF" stroke="var(--accent)" stroke-width="2.5"/>
+          <text y="5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#12192B">Circle()</text>
+        </g>
+        <g id="shapeB" style="cursor:grab;">
+          <rect x="-52" y="-20" width="104" height="40" rx="4" fill="#FFF3F0" stroke="var(--error)" stroke-width="2.5"/>
+          <text y="5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#12192B">MathTex()</text>
+        </g>
+      </svg>
+      <div class="demo-foot">
+        <span class="status-chip ok" id="statusChip">no overlap detected</span>
+        <span class="demo-hint">Drag either object — SGA's symbolic scene graph flags an overlap the instant bounding boxes intersect.</span>
+      </div>
+    </div>
+    <p class="todo-note" style="padding-left:0;">This demo mirrors SGA's actual check: axis-aligned bounding-box intersection over the scene graph, before any frame is rendered.</p>
+  </header>
+</div>
+
+<div class="wrap">
+  <section id="abstract">
+    <div class="section-head">
+      <div class="section-num">01 — Abstract</div>
+      <h2>Rendering-free spatial verification</h2>
+    </div>
+    <p class="abstract-box">
+      Recent work leverages Large Language Models (LLMs) to generate executable code for pedagogical animations using libraries such as Manim. However, ensuring spatial correctness and visual legibility remains challenging, as existing frameworks emphasize pedagogical content while overlooking geometric occlusions. We propose the <strong>Symbolic Geometric Agent (SGA)</strong>, a plug-and-play module for code-centric animation pipelines that intercepts LLM-generated code, performs partial execution to extract symbolic scene graphs, and applies targeted refinement when spatial conflicts are detected. We further introduce the <strong>Manim Visual Quality Score (MVQS)</strong>, a deterministic rendering-free proxy for spatial integrity. Experiments on the <strong>MMMC-Code</strong> benchmark across four LLM backbones and two agentic pipelines show that SGA achieves a peak MVQS of <strong>73.11</strong> (Code2Video + GPT-5.1), a <strong>16.1% relative improvement</strong> over the raw baseline, and improves MVQS in <strong>7 of 8</strong> backbone × pipeline configurations.
+    </p>
+  </section>
+
+  <section id="method" class="bordered">
+    <div class="section-head">
+      <div class="section-num">02 — Method</div>
+      <h2>Four-stage symbolic pipeline</h2>
+      <p class="lede">SGA sits between code generation and rendering. It never touches pixels — every check runs on a symbolic scene graph extracted by partial execution.</p>
+    </div>
+    <div class="pipeline">
+      <div class="stage">
+        <div class="idx">STAGE 01</div>
+        <h3>Extract</h3>
+        <p>Partially executes the generated <code>construct()</code> to recover a symbolic scene graph — objects, positions, dimensions, and updater state.</p>
+      </div>
+      <div class="stage">
+        <div class="idx">STAGE 02</div>
+        <h3>Analyze</h3>
+        <p>Computes canvas bounds and pairwise bounding-box overlaps, exempting object types where geometric overlap is expected (axes, arrows, braces).</p>
+      </div>
+      <div class="stage">
+        <div class="idx">STAGE 03</div>
+        <h3>Format</h3>
+        <p>Converts detected conflicts into a compact, LLM-readable diagnostic — precise coordinates, not natural-language description.</p>
+      </div>
+      <div class="stage">
+        <div class="idx">STAGE 04</div>
+        <h3>Fix</h3>
+        <p>Prompts a targeted repair using absolute <code>.move_to()</code> coordinates, verified against a stub / shrinkage-ratio check before acceptance.</p>
+      </div>
+    </div>
+
+    <div class="formula-card">
+      <div class="formula">MVQS&nbsp;=&nbsp;<span class="term-sp">0.5·S<sub>sp</sub></span>&nbsp;+&nbsp;<span class="term-ly">0.2·S<sub>ly</sub></span>&nbsp;+&nbsp;<span class="term-ed">0.3·S<sub>ed</sub></span></div>
+      <div class="formula-legend">
+        <div><b style="color:var(--error)">S_sp</b> — spatial overlap: penalizes geometric occlusion between objects</div>
+        <div><b style="color:var(--accent)">S_ly</b> — layout: penalizes objects falling outside the visible canvas</div>
+        <div><b style="color:var(--verified)">S_ed</b> — edit distance: penalizes unnecessary deviation from the original code</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="bordered">
+    <div class="section-head">
+      <div class="section-num">03 — Results</div>
+      <h2>MMMC-Code benchmark</h2>
+      <p class="lede">Evaluated across four LLM backbones (GPT-5.1, GPT-5 mini, Claude 4.6 Sonnet, Gemini 3.0 Flash) and two agentic pipelines (TheoremExplainAgent, Code2Video).</p>
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="num">73.11</div>
+        <div class="label">Peak MVQS — Code2Video + GPT-5.1</div>
+      </div>
+      <div class="stat">
+        <div class="num">+16.1<small>%</small></div>
+        <div class="label">Relative improvement over raw baseline</div>
+      </div>
+      <div class="stat">
+        <div class="num">7 / 8</div>
+        <div class="label">Backbone × pipeline configurations improved</div>
+      </div>
+    </div>
+
+    <div class="barchart">
+      <h4>Frame head-to-head win rate (25 raters, overlap + canvas pooled)</h4>
+      <div class="bar-row">
+        <span class="bar-label">SGA vs Raw</span>
+        <div class="bar-track">
+          <div class="bar-fill sga" style="width:84.4%"><span>SGA 84.4%</span></div>
+          <div class="bar-fill raw" style="width:1.1%"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">SGA vs VLM Critic</span>
+        <div class="bar-track">
+          <div class="bar-fill sga" style="width:65%"><span>SGA 65.0%</span></div>
+          <div class="bar-fill vlm" style="width:20%"></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Raw vs VLM Critic</span>
+        <div class="bar-track">
+          <div class="bar-fill raw" style="width:30%"><span>30.0%</span></div>
+          <div class="bar-fill vlm" style="width:44.4%"><span>VLM 44.4%</span></div>
+        </div>
+      </div>
+      <p class="bar-caption">n = 90, 60, 90 pairwise ratings respectively. Remaining share is ties. Krippendorff's α = 0.407 (fair-to-moderate agreement, 95% CI [0.287, 0.606]).</p>
+    </div>
+
+    <div class="barchart">
+      <h4>Video head-to-head win rate (readability + clarity pooled, n = 192 per pair)</h4>
+      <div class="bar-row">
+        <span class="bar-label">SGA vs Raw</span>
+        <div class="bar-track">
+          <div class="bar-fill sga" style="width:37%"><span>SGA 37.0%</span></div>
+          <div class="bar-fill raw" style="width:11.5%"><span>11.5%</span></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">SGA vs VLM Critic</span>
+        <div class="bar-track">
+          <div class="bar-fill sga" style="width:55.2%"><span>SGA 55.2%</span></div>
+          <div class="bar-fill vlm" style="width:17.7%"><span>17.7%</span></div>
+        </div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Raw vs VLM Critic</span>
+        <div class="bar-track">
+          <div class="bar-fill raw" style="width:45.8%"><span>45.8%</span></div>
+          <div class="bar-fill vlm" style="width:31.2%"><span>31.2%</span></div>
+        </div>
+      </div>
+      <p class="bar-caption">Video-level agreement is weaker (α = 0.208) — expected, since full-clip judgments pool many more confounds than a single frame. Ties dominate the SGA-vs-Raw pair (51.6%), consistent with SGA editing only the subset of frames that actually need it.</p>
+    </div>
+
+    <div class="barchart">
+      <h4>3-way overall video preference (pooled across 6 held-out trials, 96 votes)</h4>
+      <div class="bar-row">
+        <span class="bar-label">SGA</span>
+        <div class="bar-track"><div class="bar-fill sga" style="width:38.5%"><span>38.5%</span></div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">VLM Critic</span>
+        <div class="bar-track"><div class="bar-fill vlm" style="width:26.0%"><span>26.0%</span></div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Raw</span>
+        <div class="bar-track"><div class="bar-fill raw" style="width:24.0%"><span>24.0%</span></div></div>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">No preference</span>
+        <div class="bar-track"><div class="bar-fill" style="width:11.5%; background:var(--grid-strong);"><span style="color:var(--ink-soft)">11.5%</span></div></div>
+      </div>
+    </div>
+
+    <div class="case-study">
+      <h4>Case study — declining a false-positive overlap (t4 / t5)</h4>
+      <p class="lede" style="margin-bottom:16px;">t4 and t5 are trials designed so the "overlap" is not actually a spatial conflict. SGA correctly recognizes this and leaves the scene untouched; VLM Critic over-corrects anyway.</p>
+      <table class="case-table">
+        <thead><tr><th>Trial</th><th>Measure</th><th>Raw</th><th>SGA</th><th>VLM Critic</th></tr></thead>
+        <tbody>
+          <tr><td>t4</td><td>Readability</td><td>5.91</td><td>5.82</td><td class="down">3.82</td></tr>
+          <tr><td>t4</td><td>Clarity</td><td>5.09</td><td>5.18</td><td class="down">3.73</td></tr>
+          <tr><td>t5</td><td>Readability</td><td>6.09</td><td>6.27</td><td class="down">3.64</td></tr>
+          <tr><td>t5</td><td>Clarity</td><td>5.82</td><td>6.09</td><td class="down">3.27</td></tr>
+        </tbody>
+      </table>
+      <p class="bar-caption">Raw ≈ SGA on both trials (SGA declines to modify); VLM Critic drops sharply on every measure by intervening where it shouldn't.</p>
+    </div>
+  </section>
+
+  <section id="videos" class="bordered">
+    <div class="section-head">
+      <div class="section-num">04 — Qualitative Examples</div>
+      <h2>Video comparisons</h2>
+      <p class="lede">Two example trials from the full 6-trial human evaluation study, rendered under three conditions: the raw LLM output, SGA's symbolic correction, and a VLM-critic baseline.</p>
+    </div>
+    <div class="video-grid" id="videoGrid">
+      <!-- Trial rows are generated by JS from the TRIALS list below -->
+    </div>
+  </section>
+
+  <section id="frames" class="bordered">
+    <div class="section-head">
+      <div class="section-num">05 — Qualitative Examples</div>
+      <h2>Frame comparisons</h2>
+      <p class="lede">Two representative frames from the paired human evaluation, contrasting a raw-vs-SGA correction and an SGA-vs-VLM-Critic comparison.</p>
+    </div>
+    <div class="video-grid">
+      <div class="video-trial">
+        <h3>Raw output vs. SGA correction <span class="trial-tag">f1</span></h3>
+        <div class="video-row" style="grid-template-columns:repeat(2, 1fr);">
+          <div class="video-cell raw">
+            <div class="vlabel"><span>Raw LLM output</span></div>
+            <img src="assets/frames/f1_raw.png" alt="Raw LLM-generated frame with a geometric overlap" style="width:100%; display:block;">
+          </div>
+          <div class="video-cell sga">
+            <div class="vlabel"><span>SGA (ours)</span></div>
+            <img src="assets/frames/f1_sga.png" alt="Same frame after SGA's symbolic correction" style="width:100%; display:block;">
+          </div>
+        </div>
+      </div>
+      <div class="video-trial">
+        <h3>SGA vs. VLM Critic <span class="trial-tag">f7</span></h3>
+        <div class="video-row" style="grid-template-columns:repeat(2, 1fr);">
+          <div class="video-cell sga">
+            <div class="vlabel"><span>SGA (ours)</span></div>
+            <img src="assets/frames/f7_sga.png" alt="Frame corrected by SGA" style="width:100%; display:block;">
+          </div>
+          <div class="video-cell vlm">
+            <div class="vlabel"><span>VLM Critic</span></div>
+            <img src="assets/frames/f7_vlm.png" alt="Same frame corrected by the VLM-critic baseline" style="width:100%; display:block;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="bibtex" class="bordered">
+    <div class="section-head">
+      <div class="section-num">06 — Cite</div>
+      <h2>BibTeX</h2>
+    </div>
+    <div class="bib-card">
+      <button class="copy-btn" id="copyBtn">Copy</button>
+      <pre id="bibtexText"><span class="kw">@misc</span>{lopez2026sga,
+  <span class="kw">title</span>     = <span class="str">{SGA: Plug{\&}Play Geometric Verification for Educational Video Synthesis}</span>,
+  <span class="kw">author</span>    = <span class="str">{Lopez, Jhon and Hinojosa, Carlos and Ghanem, Bernard}</span>,
+  <span class="kw">year</span>      = <span class="str">{2026}</span>,
+  <span class="kw">eprint</span>    = <span class="str">{2607.18116}</span>,
+  <span class="kw">archivePrefix</span> = <span class="str">{arXiv}</span>
+}</pre>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>Universidad Industrial de Santander · KAUST</span>
+    <span><a href="mailto:jhon2208456@correo.uis.edu.co">jhon2208456@correo.uis.edu.co</a> &nbsp;·&nbsp; <a href="../../index.html">jhedlp.github.io</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ---- Video comparison gallery ----
+  // Each trial expects three files under assets/videos/:
+  //   {trial}_raw.mp4   {trial}_sga.mp4   {trial}_vlm.mp4
+  // Drop your rendered clips in with those exact names and they replace
+  // the placeholder tiles automatically (no HTML editing needed).
+  const TRIALS = [
+    {id:'t1', label:'Trial 1'},
+    {id:'t4', label:'Trial 4 — false-positive overlap'},
+  ];
+  const VARIANTS = [
+    {key:'raw', label:'Raw LLM output', cls:'raw'},
+    {key:'sga', label:'SGA (ours)', cls:'sga'},
+    {key:'vlm', label:'VLM Critic', cls:'vlm'},
+  ];
+  const grid = document.getElementById('videoGrid');
+  TRIALS.forEach(trial=>{
+    const section = document.createElement('div');
+    section.className = 'video-trial';
+    const h3 = document.createElement('h3');
+    h3.innerHTML = `${trial.label} <span class="trial-tag">${trial.id}</span>`;
+    section.appendChild(h3);
+    const row = document.createElement('div');
+    row.className = 'video-row';
+    VARIANTS.forEach(v=>{
+      const cell = document.createElement('div');
+      cell.className = `video-cell ${v.cls}`;
+      const label = document.createElement('div');
+      label.className = 'vlabel';
+      label.innerHTML = `<span>${v.label}</span>`;
+      cell.appendChild(label);
+
+      const src = `assets/videos/${trial.id}_${v.key}.mp4`;
+      const video = document.createElement('video');
+      video.controls = true;
+      video.muted = true;
+      video.preload = 'none';
+      video.setAttribute('playsinline', '');
+      const source = document.createElement('source');
+      source.src = src;
+      source.type = 'video/mp4';
+      video.appendChild(source);
+
+      const placeholder = document.createElement('div');
+      placeholder.className = 'video-placeholder';
+      placeholder.textContent = `assets/videos/${trial.id}_${v.key}.mp4`;
+
+      video.addEventListener('error', ()=>{
+        video.replaceWith(placeholder);
+      }, true);
+
+      cell.appendChild(video);
+      row.appendChild(cell);
+    });
+    section.appendChild(row);
+    grid.appendChild(section);
+  });
+
+  const svg = document.getElementById('demoStage');
+  const NS = "http://www.w3.org/2000/svg";
+  const shapeA = document.getElementById('shapeA'); // circle
+  const shapeB = document.getElementById('shapeB'); // rect
+  const bboxA = document.getElementById('bboxA');
+  const bboxB = document.getElementById('bboxB');
+  const chip = document.getElementById('statusChip');
+
+  let posA = {x:270, y:150};
+  let posB = {x:470, y:230};
+  const dimsA = {hw:46, hh:46};   // circle radius
+  const dimsB = {hw:52, hh:20};   // rect half-extents
+
+  function aabb(pos, dims){
+    return {left:pos.x-dims.hw, right:pos.x+dims.hw, top:pos.y-dims.hh, bottom:pos.y+dims.hh};
+  }
+  function intersects(a,b){
+    return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+  }
+  function drawBox(container, pos, dims, overlapping){
+    container.innerHTML = "";
+    const r = document.createElementNS(NS, "rect");
+    r.setAttribute("x", pos.x - dims.hw - 6);
+    r.setAttribute("y", pos.y - dims.hh - 6);
+    r.setAttribute("width", dims.hw*2 + 12);
+    r.setAttribute("height", dims.hh*2 + 12);
+    r.setAttribute("fill", "none");
+    r.setAttribute("stroke", overlapping ? "var(--error)" : "var(--grid-strong)");
+    r.setAttribute("stroke-width", overlapping ? "2" : "1.5");
+    r.setAttribute("stroke-dasharray", overlapping ? "6 4" : "3 5");
+    r.setAttribute("rx", "3");
+    container.appendChild(r);
+  }
+
+  function render(){
+    shapeA.setAttribute("transform", `translate(${posA.x}, ${posA.y})`);
+    shapeB.setAttribute("transform", `translate(${posB.x}, ${posB.y})`);
+    const boxA = aabb(posA, dimsA);
+    const boxB = aabb(posB, dimsB);
+    const overlap = intersects(boxA, boxB);
+    drawBox(bboxA, posA, dimsA, overlap);
+    drawBox(bboxB, posB, dimsB, overlap);
+
+    if(overlap){
+      chip.textContent = "overlap detected — spatial conflict flagged";
+      chip.className = "status-chip bad";
+    } else {
+      chip.textContent = "no overlap detected";
+      chip.className = "status-chip ok";
+    }
+  }
+  render();
+
+  // Drag handling
+  let dragTarget = null;
+  let dragOffset = {x:0, y:0};
+
+  function svgPoint(evt){
+    const pt = svg.createSVGPoint();
+    pt.x = evt.clientX; pt.y = evt.clientY;
+    const ctm = svg.getScreenCTM().inverse();
+    return pt.matrixTransform(ctm);
+  }
+
+  function startDrag(target, pos, evt){
+    dragTarget = target;
+    const p = svgPoint(evt);
+    dragOffset = {x: p.x - pos.x, y: p.y - pos.y};
+    svg.classList.add('dragging');
+  }
+
+  shapeA.addEventListener('pointerdown', (e)=>{ e.preventDefault(); startDrag('A', posA, e); });
+  shapeB.addEventListener('pointerdown', (e)=>{ e.preventDefault(); startDrag('B', posB, e); });
+
+  window.addEventListener('pointermove', (e)=>{
+    if(!dragTarget) return;
+    const p = svgPoint(e);
+    const nx = Math.max(60, Math.min(740, p.x - dragOffset.x));
+    const ny = Math.max(50, Math.min(310, p.y - dragOffset.y));
+    if(dragTarget === 'A'){ posA = {x:nx, y:ny}; } else { posB = {x:nx, y:ny}; }
+    render();
+  });
+
+  window.addEventListener('pointerup', ()=>{
+    dragTarget = null;
+    svg.classList.remove('dragging');
+  });
+
+  // Copy bibtex
+  document.getElementById('copyBtn').addEventListener('click', ()=>{
+    const text = document.getElementById('bibtexText').innerText;
+    navigator.clipboard.writeText(text).then(()=>{
+      const btn = document.getElementById('copyBtn');
+      const old = btn.textContent;
+      btn.textContent = "Copied";
+      setTimeout(()=>{ btn.textContent = old; }, 1500);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
