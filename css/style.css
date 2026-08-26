@@ -457,6 +457,21 @@ section {
     color: #92400e;
 }
 
+.pub-status.journal {
+    background: #dbeafe;
+    color: #1e3a8a;
+}
+
+.pub-status.conference {
+    background: #ede9fe;
+    color: #5b21b6;
+}
+
+.pub-status.preprint {
+    background: #f3f4f6;
+    color: #374151;
+}
+
 .pub-links {
     display: flex;
     gap: 0.75rem;

@@ -4,11 +4,15 @@ Sitio web académico/personal de Jhon Edinson López Durán (PhD student, UIS / 
 
 ## Estructura
 
-- `index.html`, `about.html`, `publications.html`, `research.html`, `conferences.html`, `education.html`, `contact.html` — páginas del sitio.
+- `index.html`, `about.html`, `publications.html`, `projects.html`, `talks.html`, `education.html`, `contact.html` — páginas del sitio.
+  - `publications.html` es la única fuente de verdad de papers (journals + conference papers + preprints, cada uno con badge de tipo). Papers de conferencia NO van en `talks.html`.
+  - `talks.html` (antes `conferences.html`) es solo charlas invitadas, seminarios y conference service — no papers.
+  - `projects.html` (antes `research.html`) son las tarjetas de proyecto; un proyecto con página propia vive en `projects/<slug>/` (ver `projects/sga/`) y se enlaza desde su tarjeta.
 - `css/style.css` — hoja de estilos única.
 - `js/main.js` — menú móvil, scroll effects, animaciones.
 - `images/` — assets del sitio.
 - `files/Jhon_Lopez_CV.pdf` — CV descargable, enlazado desde `index.html` y `contact.html`.
+- `projects/sga/` — página dedicada del proyecto SGA (ver su propio nav/footer con estilo alineado al sitio principal).
 
 ## Generación del CV
 
@@ -20,7 +24,7 @@ npm install
 npm run build   # genera el .docx, lo convierte a PDF y lo copia a files/Jhon_Lopez_CV.pdf
 ```
 
-**Nota:** `Jhon_Lopez_CV.yaml` en la raíz es una fuente de CV en formato [RenderCV](https://docs.rendercv.com), pero actualmente **no** es la fuente del PDF publicado — el PDF real se genera desde `scripts/generate-cv.js`. Si se edita el CV, hay que decidir cuál de las dos fuentes es la autoritativa (o mantener ambas sincronizadas manualmente).
+**Nota:** `Jhon_Lopez_CV.yaml` en la raíz es la plantilla de ejemplo sin llenar de [RenderCV](https://docs.rendercv.com) (datos falsos tipo "John Doe", NVIDIA/Google DeepMind, etc. — solo el header con nombre/email/teléfono es real). No es una fuente de datos válida — ignorarla al verificar contenido del CV o del sitio. La fuente real es `scripts/generate-cv.js`.
 
 ## Convenciones
 

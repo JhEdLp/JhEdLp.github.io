@@ -188,7 +188,7 @@ const doc = new Document({
         p([normal("Computational Imaging Lab · Supervisor: Prof. Ashok Veeraraghavan", 20, undefined, true)]),
         p([
           normal("Developed optical watermarking methods for image capture fingerprinting and tamper localization. This collaboration resulted in the paper NOWA, accepted as an ", 20),
-          normal("oral presentation at CVPR 2025", 20, ACCENT),
+          normal("oral presentation at CVPR 2026", 20, ACCENT),
           normal(".", 20),
         ], { spacing: { before: 0, after: 60 } }),
       ]),
@@ -245,7 +245,7 @@ const doc = new Document({
       sectionHeading("Conference Proceedings"),
       pubEntry(
         "Vargas, E., Lopez, J., Arguello, H., & Veeraraghavan, A.",
-        "2025",
+        "2026",
         "NOWA: Null-space Optical Watermark for Invisible Capture Fingerprinting and Tamper Localization [Oral]",
         "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"
       ),

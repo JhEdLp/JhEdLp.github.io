@@ -9,8 +9,8 @@ academic-website/
 ├── index.html              # Home page
 ├── about.html              # About page
 ├── publications.html       # Publications page
-├── research.html          # Research projects page
-├── conferences.html       # Conferences & presentations page
+├── projects.html          # Projects page
+├── talks.html             # Talks & academic service page
 ├── education.html         # Education & training page
 ├── contact.html           # Contact information page
 ├── css/
@@ -18,7 +18,7 @@ academic-website/
 ├── js/
 │   └── main.js            # JavaScript functions
 ├── files/
-│   └── cv.pdf             # Your CV (add this file)
+│   └── Jhon_Lopez_CV.pdf  # CV (generated via scripts/generate-cv.js)
 └── README.md              # This file
 ```
 
@@ -100,15 +100,16 @@ Replace the sample publications with your actual papers:
 - Add proper PDF, arXiv, code, and project page links
 - Keep the `first-author` class for your first-author papers
 
-#### Research Projects (research.html)
+#### Projects (projects.html)
 - Update project descriptions with your actual research
 - Modify key contributions and achievements
 - Update project tags to match your work
+- For a project with its own dedicated page, add it under `projects/<slug>/` and link it from its card here (see `projects/sga/` for an example)
 
-#### Conferences (conferences.html)
-- Add your actual conference presentations
-- Update locations, dates, and presentation types
-- Add awards and recognitions
+#### Talks & Service (talks.html)
+- Add your invited talks, seminars, and academic service
+- Update upcoming events, locations, and submission status
+- Conference *papers* belong in Publications, not here
 
 #### Education (education.html)
 - Update degree information, dates, and GPAs
@@ -188,9 +189,9 @@ Upload all files via FTP to your web hosting provider:
 3. Update with new information
 4. Add `first-author` class if applicable
 
-### Adding New Research Projects
+### Adding New Projects
 
-1. Open `research.html`
+1. Open `projects.html`
 2. Copy a project card
 3. Update content and tags
 4. Add links to project pages
