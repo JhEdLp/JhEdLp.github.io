@@ -153,6 +153,31 @@
   }
   .demo-head .dots{display:flex; gap:6px;}
   .demo-head .dots span{width:8px; height:8px; border-radius:50%; background:var(--grid-strong); display:inline-block;}
+  #demoStage{
+    width:100%; height:360px; display:block; touch-action:none; cursor:grab;
+    background:var(--bg-light);
+  }
+  #demoStage.dragging{cursor:grabbing;}
+  .demo-foot{
+    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    padding:12px 18px; border-top:1px solid var(--grid);
+  }
+  .demo-foot-left{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+  .status-chip{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:500;
+    padding:6px 12px; border-radius:2px; display:inline-flex; align-items:center; gap:8px;
+    transition:background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .status-chip.ok{color:var(--verified); background:var(--verified-fill); border:1px solid rgba(14,124,102,0.3);}
+  .status-chip.bad{color:var(--error); background:var(--error-fill); border:1px solid rgba(214,67,42,0.3);}
+  .fix-btn{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:600;
+    padding:6px 14px; border-radius:2px; border:1px solid var(--accent); background:var(--accent);
+    color:#fff; cursor:pointer; transition:opacity .15s ease, transform .15s ease;
+  }
+  .fix-btn:hover{opacity:0.9; transform:translateY(-1px);}
+  .fix-btn:disabled{background:var(--paper-raised); color:var(--ink-faint); border-color:var(--grid-strong); cursor:default; transform:none;}
+  .demo-hint{font-size:12.5px; color:var(--ink-faint);}
 
   /* ---------- Sections ---------- */
   section{padding:56px 0;}
@@ -375,12 +400,36 @@
 
     <div class="demo-shell">
       <div class="demo-head">
-        <span>trial t1 — real MMMC-Code output</span>
+        <span>scene_graph.py — live AABB check</span>
         <span class="dots"><span></span><span></span><span></span></span>
       </div>
-      <img src="assets/method-demo.gif" alt="Looping comparison of a raw LLM-generated Manim frame with a geometric overlap, and the same frame after SGA's symbolic correction" style="width:100%; display:block;">
+      <svg id="demoStage" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drag the shapes to see the geometric overlap detector respond in real time, then click Fix overlaps to see SGA's correction.">
+        <!-- bounding boxes drawn dynamically -->
+        <g id="bboxA"></g>
+        <g id="bboxB"></g>
+        <g id="bboxC"></g>
+        <g id="shapeA" style="cursor:grab;">
+          <circle r="42" fill="#EAF0FF" stroke="var(--accent)" stroke-width="2.5"/>
+          <text y="5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--ink)">Circle()</text>
+        </g>
+        <g id="shapeB" style="cursor:grab;">
+          <rect x="-52" y="-20" width="104" height="40" rx="4" fill="#FFF3F0" stroke="var(--error)" stroke-width="2.5"/>
+          <text y="5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--ink)">MathTex()</text>
+        </g>
+        <g id="shapeC" style="cursor:grab;">
+          <polygon points="0,-40 46,32 -46,32" fill="#F0FBF6" stroke="var(--verified)" stroke-width="2.5" stroke-linejoin="round"/>
+          <text y="20" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--ink)">Triangle()</text>
+        </g>
+      </svg>
+      <div class="demo-foot">
+        <div class="demo-foot-left">
+          <span class="status-chip ok" id="statusChip">no overlap detected</span>
+          <button class="fix-btn" id="fixBtn" disabled>Fix overlaps</button>
+        </div>
+        <span class="demo-hint">Drag the shapes until two overlap, then click <strong>Fix overlaps</strong> to watch SGA's correction step.</span>
+      </div>
     </div>
-    <p class="todo-note" style="padding-left:0;">Real output from the MMMC-Code benchmark (trial t1): SGA detects the overlap in the raw frame and applies a targeted correction — no rendering required to check.</p>
+    <p class="todo-note" style="padding-left:0;">This demo mirrors SGA's actual pipeline: axis-aligned bounding-box intersection over the symbolic scene graph (Extract → Analyze), then a targeted <code>.move_to()</code> repair (Fix) — before any frame is rendered.</p>
   </header>
 </div>
 
@@ -684,6 +733,157 @@
       btn.textContent = "Copied";
       setTimeout(()=>{ btn.textContent = old; }, 1500);
     });
+  });
+
+  // ---- Interactive scene-graph demo (drag + fix) ----
+  const svg = document.getElementById('demoStage');
+  const NS = "http://www.w3.org/2000/svg";
+  const chip = document.getElementById('statusChip');
+  const fixBtn = document.getElementById('fixBtn');
+
+  const shapes = {
+    A: { el: document.getElementById('shapeA'), box: document.getElementById('bboxA'), pos: {x:200, y:150}, dims: {hw:42, hh:42} },
+    B: { el: document.getElementById('shapeB'), box: document.getElementById('bboxB'), pos: {x:430, y:230}, dims: {hw:52, hh:20} },
+    C: { el: document.getElementById('shapeC'), box: document.getElementById('bboxC'), pos: {x:620, y:130}, dims: {hw:46, hh:40} },
+  };
+  const KEYS = Object.keys(shapes);
+
+  function aabb(pos, dims){
+    return {left:pos.x-dims.hw, right:pos.x+dims.hw, top:pos.y-dims.hh, bottom:pos.y+dims.hh};
+  }
+  function intersects(a,b){
+    return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+  }
+  function overlappingPairs(positions){
+    const pairs = [];
+    for(let i=0;i<KEYS.length;i++){
+      for(let j=i+1;j<KEYS.length;j++){
+        const k1=KEYS[i], k2=KEYS[j];
+        if(intersects(aabb(positions[k1], shapes[k1].dims), aabb(positions[k2], shapes[k2].dims))){
+          pairs.push([k1,k2]);
+        }
+      }
+    }
+    return pairs;
+  }
+  function drawBox(container, pos, dims, overlapping){
+    container.innerHTML = "";
+    const r = document.createElementNS(NS, "rect");
+    r.setAttribute("x", pos.x - dims.hw - 6);
+    r.setAttribute("y", pos.y - dims.hh - 6);
+    r.setAttribute("width", dims.hw*2 + 12);
+    r.setAttribute("height", dims.hh*2 + 12);
+    r.setAttribute("fill", "none");
+    r.setAttribute("stroke", overlapping ? "var(--error)" : "var(--grid-strong)");
+    r.setAttribute("stroke-width", overlapping ? "2" : "1.5");
+    r.setAttribute("stroke-dasharray", overlapping ? "6 4" : "3 5");
+    r.setAttribute("rx", "3");
+    container.appendChild(r);
+  }
+
+  function render(){
+    const positions = {}; KEYS.forEach(k => positions[k] = shapes[k].pos);
+    const pairs = overlappingPairs(positions);
+    const overlappingKeys = new Set(pairs.flat());
+
+    KEYS.forEach(k=>{
+      const s = shapes[k];
+      s.el.setAttribute("transform", `translate(${s.pos.x}, ${s.pos.y})`);
+      drawBox(s.box, s.pos, s.dims, overlappingKeys.has(k));
+    });
+
+    const hasOverlap = pairs.length > 0;
+    if(hasOverlap){
+      chip.textContent = "overlap detected — spatial conflict flagged";
+      chip.className = "status-chip bad";
+    } else {
+      chip.textContent = "no overlap detected";
+      chip.className = "status-chip ok";
+    }
+    fixBtn.disabled = !hasOverlap;
+    return hasOverlap;
+  }
+  render();
+
+  // Drag handling
+  let dragTarget = null;
+  let dragOffset = {x:0, y:0};
+
+  function svgPoint(evt){
+    const pt = svg.createSVGPoint();
+    pt.x = evt.clientX; pt.y = evt.clientY;
+    const ctm = svg.getScreenCTM().inverse();
+    return pt.matrixTransform(ctm);
+  }
+  function startDrag(target, evt){
+    dragTarget = target;
+    const p = svgPoint(evt);
+    dragOffset = {x: p.x - shapes[target].pos.x, y: p.y - shapes[target].pos.y};
+    svg.classList.add('dragging');
+  }
+  KEYS.forEach(k=>{
+    shapes[k].el.addEventListener('pointerdown', (e)=>{ e.preventDefault(); startDrag(k, e); });
+  });
+  window.addEventListener('pointermove', (e)=>{
+    if(!dragTarget) return;
+    const p = svgPoint(e);
+    const nx = Math.max(60, Math.min(740, p.x - dragOffset.x));
+    const ny = Math.max(50, Math.min(310, p.y - dragOffset.y));
+    shapes[dragTarget].pos = {x:nx, y:ny};
+    render();
+  });
+  window.addEventListener('pointerup', ()=>{
+    dragTarget = null;
+    svg.classList.remove('dragging');
+  });
+
+  // Fix overlaps: relax positions apart (simulating SGA's .move_to() repair), then animate
+  function resolveOverlaps(startPositions){
+    const pos = {}; KEYS.forEach(k => pos[k] = {...startPositions[k]});
+    for(let iter=0; iter<40; iter++){
+      const pairs = overlappingPairs(pos);
+      if(pairs.length === 0) break;
+      pairs.forEach(([k1,k2])=>{
+        const a = pos[k1], b = pos[k2];
+        const boxA = aabb(a, shapes[k1].dims), boxB = aabb(b, shapes[k2].dims);
+        const overlapX = Math.min(boxA.right, boxB.right) - Math.max(boxA.left, boxB.left);
+        const overlapY = Math.min(boxA.bottom, boxB.bottom) - Math.max(boxA.top, boxB.top);
+        const dx = a.x - b.x, dy = a.y - b.y;
+        if(overlapX < overlapY){
+          const push = (overlapX / 2 + 2) * (dx >= 0 ? 1 : -1);
+          a.x += push; b.x -= push;
+        } else {
+          const push = (overlapY / 2 + 2) * (dy >= 0 ? 1 : -1);
+          a.y += push; b.y -= push;
+        }
+        a.x = Math.max(60, Math.min(740, a.x)); b.x = Math.max(60, Math.min(740, b.x));
+        a.y = Math.max(50, Math.min(310, a.y)); b.y = Math.max(50, Math.min(310, b.y));
+      });
+    }
+    return pos;
+  }
+
+  function animateTo(targetPositions, duration){
+    const startPositions = {}; KEYS.forEach(k => startPositions[k] = {...shapes[k].pos});
+    const t0 = performance.now();
+    fixBtn.disabled = true;
+    function tick(now){
+      const t = Math.min(1, (now - t0) / duration);
+      const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
+      KEYS.forEach(k=>{
+        const s = startPositions[k], e = targetPositions[k];
+        shapes[k].pos = { x: s.x + (e.x - s.x) * eased, y: s.y + (e.y - s.y) * eased };
+      });
+      render();
+      if(t < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  fixBtn.addEventListener('click', ()=>{
+    const current = {}; KEYS.forEach(k => current[k] = shapes[k].pos);
+    const resolved = resolveOverlaps(current);
+    animateTo(resolved, 600);
   });
 })();
 </script>
