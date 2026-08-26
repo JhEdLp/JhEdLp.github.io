@@ -10,30 +10,30 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#F3F5F2;
+    --paper:#FFFFFF;
     --paper-raised:#FFFFFF;
-    --ink:#12192B;
+    --bg-light:#f9fafb;
+    --ink:#1f2937;
     --ink-soft:#4E5B76;
-    --ink-faint:#8593AC;
-    --grid:#DBE2EA;
-    --grid-strong:#C3CEDB;
+    --ink-faint:#6b7280;
+    --grid:#e5e7eb;
+    --grid-strong:#e5e7eb;
     --error:#D6432A;
     --error-fill:rgba(214,67,42,0.08);
     --verified:#0E7C66;
     --verified-fill:rgba(14,124,102,0.08);
     --accent:#2563eb;
     --accent-fill:rgba(37,99,235,0.08);
+    --shadow:0 4px 6px -1px rgba(0,0,0,0.1);
+    --shadow-lg:0 10px 15px -3px rgba(0,0,0,0.1);
     --radius:3px;
-    --max:960px;
+    --max:1160px;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
     margin:0;
-    background:
-      linear-gradient(var(--grid) 1px, transparent 1px) 0 0/40px 40px,
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/40px 40px,
-      var(--paper);
+    background:var(--paper);
     color:var(--ink);
     font-family:'IBM Plex Sans', sans-serif;
     font-size:16px;
@@ -144,6 +144,7 @@
     background:var(--paper-raised);
     border-radius:6px;
     overflow:hidden;
+    box-shadow:var(--shadow);
   }
   .demo-head{
     display:flex; align-items:center; justify-content:space-between;
@@ -152,26 +153,6 @@
   }
   .demo-head .dots{display:flex; gap:6px;}
   .demo-head .dots span{width:8px; height:8px; border-radius:50%; background:var(--grid-strong); display:inline-block;}
-  #demoStage{
-    width:100%; height:360px; display:block; touch-action:none; cursor:grab;
-    background:
-      linear-gradient(var(--grid) 1px, transparent 1px) 0 0/24px 24px,
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/24px 24px,
-      #FBFCFB;
-  }
-  #demoStage.dragging{cursor:grabbing;}
-  .demo-foot{
-    display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
-    padding:12px 18px; border-top:1px solid var(--grid);
-  }
-  .status-chip{
-    font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:500;
-    padding:6px 12px; border-radius:2px; display:inline-flex; align-items:center; gap:8px;
-    transition:background .2s ease, color .2s ease, border-color .2s ease;
-  }
-  .status-chip.ok{color:var(--verified); background:var(--verified-fill); border:1px solid rgba(14,124,102,0.3);}
-  .status-chip.bad{color:var(--error); background:var(--error-fill); border:1px solid rgba(214,67,42,0.3);}
-  .demo-hint{font-size:12.5px; color:var(--ink-faint);}
 
   /* ---------- Sections ---------- */
   section{padding:56px 0;}
@@ -194,6 +175,7 @@
   .pipeline{
     display:grid; grid-template-columns:repeat(4, 1fr); gap:0;
     border:1px solid var(--grid-strong); border-radius:6px; overflow:hidden; background:var(--paper-raised);
+    box-shadow:var(--shadow);
   }
   .stage{
     padding:22px 18px; border-right:1px solid var(--grid);
@@ -219,6 +201,7 @@
   .formula-card{
     margin-top:28px; border:1px solid var(--grid-strong); border-radius:6px; background:var(--paper-raised);
     padding:24px; display:flex; gap:24px; flex-wrap:wrap; align-items:center;
+    box-shadow:var(--shadow);
   }
   .formula{
     font-family:'IBM Plex Mono', monospace; font-size:19px; color:var(--ink);
@@ -236,6 +219,7 @@
   .stat-grid{
     display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
     background:var(--grid-strong); border:1px solid var(--grid-strong); border-radius:6px; overflow:hidden;
+    box-shadow:var(--shadow);
   }
   .stat{background:var(--paper-raised); padding:26px 22px;}
   .stat .num{font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:36px; color:var(--ink);}
@@ -257,6 +241,7 @@
 
   .case-study{
     margin-top:40px; border:1px solid var(--grid-strong); border-radius:6px; background:var(--paper-raised); padding:22px 24px;
+    box-shadow:var(--shadow);
   }
   .case-study h4{font-family:'IBM Plex Mono', monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--ink-faint); margin:0 0 10px;}
   .case-table{width:100%; border-collapse:collapse; font-size:14px; margin-top:6px;}
@@ -276,9 +261,9 @@
     background:var(--accent-fill); border:1px solid rgba(37,99,235,0.25);
     padding:2px 8px; border-radius:2px;
   }
-  .video-row{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;}
-  @media(max-width:780px){.video-row{grid-template-columns:1fr;}}
-  .video-cell{border:1px solid var(--grid-strong); border-radius:6px; overflow:hidden; background:var(--paper-raised);}
+  .video-row{display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;}
+  @media(max-width:900px){.video-row{grid-template-columns:1fr;}}
+  .video-cell{border:1px solid var(--grid-strong); border-radius:6px; overflow:hidden; background:var(--paper-raised); box-shadow:var(--shadow);}
   .video-cell .vlabel{
     display:flex; align-items:center; justify-content:space-between;
     padding:8px 12px; font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft);
@@ -296,7 +281,7 @@
   /* BibTeX */
   .bib-card{
     position:relative; border:1px solid var(--grid-strong); border-radius:6px; background:#0F1522;
-    overflow:hidden;
+    overflow:hidden; box-shadow:var(--shadow);
   }
   .bib-card pre{
     margin:0; padding:22px 20px; overflow-x:auto;
@@ -390,29 +375,12 @@
 
     <div class="demo-shell">
       <div class="demo-head">
-        <span>overlap_detector.svg — live AABB check</span>
+        <span>trial t1 — real MMMC-Code output</span>
         <span class="dots"><span></span><span></span><span></span></span>
       </div>
-      <svg id="demoStage" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drag the shapes to see the geometric overlap detector respond in real time.">
-        <!-- bounding boxes drawn dynamically -->
-        <g id="bboxA"></g>
-        <g id="bboxB"></g>
-        <line id="linkLine" x1="0" y1="0" x2="0" y2="0" stroke="var(--error)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0"/>
-        <g id="shapeA" style="cursor:grab;">
-          <circle r="46" fill="#EAF0FF" stroke="var(--accent)" stroke-width="2.5"/>
-          <text y="5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#12192B">Circle()</text>
-        </g>
-        <g id="shapeB" style="cursor:grab;">
-          <rect x="-52" y="-20" width="104" height="40" rx="4" fill="#FFF3F0" stroke="var(--error)" stroke-width="2.5"/>
-          <text y="5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#12192B">MathTex()</text>
-        </g>
-      </svg>
-      <div class="demo-foot">
-        <span class="status-chip ok" id="statusChip">no overlap detected</span>
-        <span class="demo-hint">Drag either object — SGA's symbolic scene graph flags an overlap the instant bounding boxes intersect.</span>
-      </div>
+      <img src="assets/method-demo.gif" alt="Looping comparison of a raw LLM-generated Manim frame with a geometric overlap, and the same frame after SGA's symbolic correction" style="width:100%; display:block;">
     </div>
-    <p class="todo-note" style="padding-left:0;">This demo mirrors SGA's actual check: axis-aligned bounding-box intersection over the scene graph, before any frame is rendered.</p>
+    <p class="todo-note" style="padding-left:0;">Real output from the MMMC-Code benchmark (trial t1): SGA detects the overlap in the raw frame and applies a targeted correction — no rendering required to check.</p>
   </header>
 </div>
 
@@ -685,7 +653,7 @@
       const video = document.createElement('video');
       video.controls = true;
       video.muted = true;
-      video.preload = 'none';
+      video.preload = 'metadata';
       video.setAttribute('playsinline', '');
       const source = document.createElement('source');
       source.src = src;
@@ -705,94 +673,6 @@
     });
     section.appendChild(row);
     grid.appendChild(section);
-  });
-
-  const svg = document.getElementById('demoStage');
-  const NS = "http://www.w3.org/2000/svg";
-  const shapeA = document.getElementById('shapeA'); // circle
-  const shapeB = document.getElementById('shapeB'); // rect
-  const bboxA = document.getElementById('bboxA');
-  const bboxB = document.getElementById('bboxB');
-  const chip = document.getElementById('statusChip');
-
-  let posA = {x:270, y:150};
-  let posB = {x:470, y:230};
-  const dimsA = {hw:46, hh:46};   // circle radius
-  const dimsB = {hw:52, hh:20};   // rect half-extents
-
-  function aabb(pos, dims){
-    return {left:pos.x-dims.hw, right:pos.x+dims.hw, top:pos.y-dims.hh, bottom:pos.y+dims.hh};
-  }
-  function intersects(a,b){
-    return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-  }
-  function drawBox(container, pos, dims, overlapping){
-    container.innerHTML = "";
-    const r = document.createElementNS(NS, "rect");
-    r.setAttribute("x", pos.x - dims.hw - 6);
-    r.setAttribute("y", pos.y - dims.hh - 6);
-    r.setAttribute("width", dims.hw*2 + 12);
-    r.setAttribute("height", dims.hh*2 + 12);
-    r.setAttribute("fill", "none");
-    r.setAttribute("stroke", overlapping ? "var(--error)" : "var(--grid-strong)");
-    r.setAttribute("stroke-width", overlapping ? "2" : "1.5");
-    r.setAttribute("stroke-dasharray", overlapping ? "6 4" : "3 5");
-    r.setAttribute("rx", "3");
-    container.appendChild(r);
-  }
-
-  function render(){
-    shapeA.setAttribute("transform", `translate(${posA.x}, ${posA.y})`);
-    shapeB.setAttribute("transform", `translate(${posB.x}, ${posB.y})`);
-    const boxA = aabb(posA, dimsA);
-    const boxB = aabb(posB, dimsB);
-    const overlap = intersects(boxA, boxB);
-    drawBox(bboxA, posA, dimsA, overlap);
-    drawBox(bboxB, posB, dimsB, overlap);
-
-    if(overlap){
-      chip.textContent = "overlap detected — spatial conflict flagged";
-      chip.className = "status-chip bad";
-    } else {
-      chip.textContent = "no overlap detected";
-      chip.className = "status-chip ok";
-    }
-  }
-  render();
-
-  // Drag handling
-  let dragTarget = null;
-  let dragOffset = {x:0, y:0};
-
-  function svgPoint(evt){
-    const pt = svg.createSVGPoint();
-    pt.x = evt.clientX; pt.y = evt.clientY;
-    const ctm = svg.getScreenCTM().inverse();
-    return pt.matrixTransform(ctm);
-  }
-
-  function startDrag(target, pos, evt){
-    dragTarget = target;
-    const p = svgPoint(evt);
-    dragOffset = {x: p.x - pos.x, y: p.y - pos.y};
-    svg.classList.add('dragging');
-  }
-
-  shapeA.addEventListener('pointerdown', (e)=>{ e.preventDefault(); startDrag('A', posA, e); });
-  shapeB.addEventListener('pointerdown', (e)=>{ e.preventDefault(); startDrag('B', posB, e); });
-
-  window.addEventListener('pointermove', (e)=>{
-    if(!dragTarget) return;
-    const p = svgPoint(e);
-    const nx = Math.max(60, Math.min(740, p.x - dragOffset.x));
-    const ny = Math.max(50, Math.min(310, p.y - dragOffset.y));
-    if(dragTarget === 'A'){ posA = {x:nx, y:ny}; } else { posB = {x:nx, y:ny}; }
-    render();
-  });
-
-  window.addEventListener('pointerup', ()=>{
-    dragTarget = null;
-    svg.classList.remove('dragging');
   });
 
   // Copy bibtex
