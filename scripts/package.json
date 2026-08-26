@@ -1,0 +1,10 @@
+{
+  "name": "cv-generator",
+  "private": true,
+  "scripts": {
+    "build": "node generate-cv.js && soffice --headless --convert-to pdf Jhon_Lopez_CV.docx && mv Jhon_Lopez_CV.pdf ../files/Jhon_Lopez_CV.pdf"
+  },
+  "dependencies": {
+    "docx": "^9.0.0"
+  }
+}

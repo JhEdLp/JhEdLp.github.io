@@ -1,0 +1,18 @@
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor/IDE
+*.swp
+*.swo
+*~
+.vscode/
+
+# Node (CV generator script)
+node_modules/
+npm-debug.log*
+package-lock.json
+
+# Generated CV intermediates (only the final PDF in files/ is committed)
+scripts/*.docx
