@@ -154,9 +154,60 @@
   .demo-head .dots{display:flex; gap:6px;}
   .demo-head .dots span{width:8px; height:8px; border-radius:50%; background:var(--grid-strong); display:inline-block;}
   #demoStage{
-    width:100%; height:360px; display:block; touch-action:none; cursor:grab;
-    background:var(--bg-light);
+    width:100%; height:auto; aspect-ratio:2/1; display:block; touch-action:none;
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/40px 40px,
+      var(--bg-light);
   }
+  #demoStage .obj{cursor:grab;}
+  #demoStage .obj:hover > :first-child{filter:brightness(0.97) drop-shadow(0 2px 3px rgba(0,0,0,0.15));}
+  #demoStage .hit{fill:var(--error); fill-opacity:0.18; stroke:var(--error); stroke-width:1; animation:pulse 1.2s ease-in-out infinite;}
+  @keyframes pulse{50%{fill-opacity:0.35;}}
+  .ghost-btn{
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; font-weight:600;
+    padding:6px 14px; border-radius:2px; border:1px solid var(--grid-strong); background:var(--paper-raised);
+    color:var(--ink); cursor:pointer; transition:border-color .15s ease, transform .15s ease;
+  }
+  .ghost-btn:hover{border-color:var(--accent); transform:translateY(-1px);}
+  .fix-log{
+    margin:0; padding:10px 18px; border-top:1px solid var(--grid); background:#0F1522; color:#9FD9B4;
+    font-family:'IBM Plex Mono', monospace; font-size:12px; line-height:1.6; min-height:44px; overflow-x:auto;
+  }
+  .fix-log .c{color:#7d8799;}
+  .fix-log .e{color:#FF9B85;}
+
+  /* Hero glow */
+  header.hero{position:relative;}
+  header.hero::before{
+    content:""; position:absolute; inset:-40px -200px auto; height:420px; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(500px 220px at 15% 30%, rgba(37,99,235,0.10), transparent 70%),
+      radial-gradient(420px 200px at 80% 10%, rgba(14,124,102,0.08), transparent 70%);
+  }
+  .wrap{overflow-x:clip;}
+
+  /* Paper figures */
+  .fig{
+    margin:28px 0 0; border:1px solid var(--grid-strong); border-radius:6px; overflow:hidden;
+    background:#fff; box-shadow:var(--shadow);
+  }
+  .fig a{display:block; cursor:zoom-in;}
+  .fig img{width:100%; display:block;}
+  .fig figcaption{
+    padding:12px 18px; border-top:1px solid var(--grid); font-size:13.5px; color:var(--ink-soft); background:var(--paper-raised);
+  }
+  .fig figcaption b{font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--accent); margin-right:6px;}
+
+  /* Results table */
+  .table-wrap{overflow-x:auto; margin-top:36px; border:1px solid var(--grid-strong); border-radius:6px; box-shadow:var(--shadow);}
+  .mvqs-table{width:100%; border-collapse:collapse; font-family:'IBM Plex Mono', monospace; font-size:13px; min-width:620px;}
+  .mvqs-table th, .mvqs-table td{padding:9px 12px; text-align:center; border-bottom:1px solid var(--grid);}
+  .mvqs-table th{font-size:11.5px; color:var(--ink-faint); font-weight:500; text-transform:uppercase; letter-spacing:0.04em; background:var(--bg-light);}
+  .mvqs-table td:first-child, .mvqs-table th:first-child{text-align:left;}
+  .mvqs-table .grp{border-left:1px solid var(--grid-strong);}
+  .mvqs-table td.best{color:var(--verified); font-weight:700; background:var(--verified-fill);}
+  .mvqs-table tr:last-child td{border-bottom:none;}
   #demoStage.dragging{cursor:grabbing;}
   .demo-foot{
     display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
@@ -351,6 +402,7 @@
       <li><a href="#abstract">Abstract</a></li>
       <li><a href="#method">Method</a></li>
       <li><a href="#results">Results</a></li>
+      <li><a href="#gallery">Gallery</a></li>
       <li><a href="#videos">Videos</a></li>
       <li><a href="#frames">Frames</a></li>
       <li><a href="#bibtex">BibTeX</a></li>
@@ -360,7 +412,7 @@
 
 <div class="wrap" id="top">
   <header class="hero">
-    <div class="venue-badge">Preprint · arXiv 2607.18116</div>
+    <div class="venue-badge">EMNLP 2026 · arXiv 2607.18116</div>
     <h1>Symbolic Geometric Agent
       <span class="sub">Plug-and-play geometric verification for detecting and correcting spatial overlaps in LLM-generated Manim animation code.</span>
     </h1>
@@ -403,33 +455,22 @@
         <span>scene_graph.py — live AABB check</span>
         <span class="dots"><span></span><span></span><span></span></span>
       </div>
-      <svg id="demoStage" viewBox="0 0 800 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drag the shapes to see the geometric overlap detector respond in real time, then click Fix overlaps to see SGA's correction.">
-        <!-- bounding boxes drawn dynamically -->
-        <g id="bboxA"></g>
-        <g id="bboxB"></g>
-        <g id="bboxC"></g>
-        <g id="shapeA" style="cursor:grab;">
-          <circle r="42" fill="#EAF0FF" stroke="var(--accent)" stroke-width="2.5"/>
-          <text y="5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--ink)">Circle()</text>
-        </g>
-        <g id="shapeB" style="cursor:grab;">
-          <rect x="-52" y="-20" width="104" height="40" rx="4" fill="#FFF3F0" stroke="var(--error)" stroke-width="2.5"/>
-          <text y="5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--ink)">MathTex()</text>
-        </g>
-        <g id="shapeC" style="cursor:grab;">
-          <polygon points="0,-40 46,32 -46,32" fill="#F0FBF6" stroke="var(--verified)" stroke-width="2.5" stroke-linejoin="round"/>
-          <text y="20" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="var(--ink)">Triangle()</text>
-        </g>
+      <svg id="demoStage" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A randomly generated Manim scene. Overlapping objects are flagged in red; drag objects or click Fix overlaps to see SGA's correction.">
+        <g id="boxLayer"></g>
+        <g id="objLayer"></g>
+        <g id="hitLayer" pointer-events="none"></g>
       </svg>
       <div class="demo-foot">
         <div class="demo-foot-left">
           <span class="status-chip ok" id="statusChip">no overlap detected</span>
           <button class="fix-btn" id="fixBtn" disabled>Fix overlaps</button>
+          <button class="ghost-btn" id="shuffleBtn">↻ New random scene</button>
         </div>
-        <span class="demo-hint">Drag the shapes until two overlap, then click <strong>Fix overlaps</strong> to watch SGA's correction step.</span>
+        <span class="demo-hint">Each scene is random, with a few collisions built in. Drag objects around, or let SGA fix them.</span>
       </div>
+      <pre class="fix-log" id="fixLog" aria-live="polite"></pre>
     </div>
-    <p class="todo-note" style="padding-left:0;">This demo mirrors SGA's actual pipeline: axis-aligned bounding-box intersection over the symbolic scene graph (Extract → Analyze), then a targeted <code>.move_to()</code> repair (Fix) — before any frame is rendered.</p>
+    <p class="todo-note" style="padding-left:0;">This demo mirrors SGA's actual pipeline: axis-aligned bounding-box intersection over the symbolic scene graph (Extract → Analyze), then targeted <code>.move_to()</code> repairs (Fix), all before any frame is rendered. Coordinates in the log are in Manim scene units.</p>
   </header>
 </div>
 
@@ -440,8 +481,12 @@
       <h2>Rendering-free spatial verification</h2>
     </div>
     <p class="abstract-box">
-      Recent work leverages Large Language Models (LLMs) to generate executable code for pedagogical animations using libraries such as Manim. However, ensuring spatial correctness and visual legibility remains challenging, as existing frameworks emphasize pedagogical content while overlooking geometric occlusions. We propose the <strong>Symbolic Geometric Agent (SGA)</strong>, a plug-and-play module for code-centric animation pipelines that intercepts LLM-generated code, performs partial execution to extract symbolic scene graphs, and applies targeted refinement when spatial conflicts are detected. We further introduce the <strong>Manim Visual Quality Score (MVQS)</strong>, a deterministic rendering-free proxy for spatial integrity. Experiments on the <strong>MMMC-Code</strong> benchmark across four LLM backbones and two agentic pipelines show that SGA achieves a peak MVQS of <strong>73.11</strong> (Code2Video + GPT-5.1), a <strong>16.1% relative improvement</strong> over the raw baseline, and improves MVQS in <strong>7 of 8</strong> backbone × pipeline configurations.
+      Recent work leverages Large Language Models (LLMs) to generate executable code for pedagogical animations using libraries such as Manim. However, ensuring spatial correctness and visual legibility remains challenging, as existing frameworks emphasize pedagogical content while overlooking geometric occlusions. We propose the <strong>Symbolic Geometric Agent (SGA)</strong>, a plug-and-play module for code-centric animation pipelines that intercepts LLM-generated code, performs partial execution to extract symbolic scene graphs, and applies targeted refinement when spatial conflicts are detected. We further introduce the <strong>Manim Visual Quality Score (MVQS)</strong>, a deterministic rendering-free proxy for spatial integrity. Experiments on the <strong>MMMC-Code</strong> benchmark across four LLM backbones and two agentic pipelines show that SGA achieves a peak MVQS of <strong>73.11</strong> (Code2Video + GPT-5.1), a <strong>16.1% relative improvement</strong> over the raw baseline, and improves MVQS in <strong>7 of 8</strong> backbone × pipeline configurations. In a human evaluation, raters preferred SGA over the raw baseline in <strong>84.4%</strong> of comparisons and over a VLM-based critic in <strong>65.0%</strong>.
     </p>
+    <figure class="fig">
+      <a href="assets/figs/teaser.jpg" target="_blank" rel="noopener"><img src="assets/figs/teaser.jpg" alt="Overview: existing agents ignore spatial constraints or rely on costly VLM feedback; SGA adds a deterministic spatial reasoning layer" loading="lazy"></a>
+      <figcaption><b>Fig. 1</b>Current agents produce code that runs but renders occluded frames. TheoremExplainAgent ignores spatial constraints, and Code2Video depends on slow, stochastic VLM feedback. SGA extracts a symbolic scene graph and fixes conflicts <em>before</em> rendering.</figcaption>
+    </figure>
   </section>
 
   <section id="method" class="bordered">
@@ -450,6 +495,10 @@
       <h2>Four-stage symbolic pipeline</h2>
       <p class="lede">SGA sits between code generation and rendering. It never touches pixels — every check runs on a symbolic scene graph extracted by partial execution.</p>
     </div>
+    <figure class="fig" style="margin:0 0 28px;">
+      <a href="assets/figs/method.jpg" target="_blank" rel="noopener"><img src="assets/figs/method.jpg" alt="SGA architecture: partial execution, conflict detection, targeted LLM refinement and MVQS evaluation" loading="lazy"></a>
+      <figcaption><b>Fig. 2</b>SGA intercepts LLM-generated code, extracts a symbolic scene graph by partial execution, detects conflicts with deterministic AABB analysis, and triggers template-based refinement only when needed. It plugs into TheoremExplainAgent as a spatial guardrail and replaces the VLM critic in Code2Video.</figcaption>
+    </figure>
     <div class="pipeline">
       <div class="stage">
         <div class="idx">STAGE 01</div>
@@ -504,6 +553,27 @@
         <div class="label">Backbone × pipeline configurations improved</div>
       </div>
     </div>
+
+    <div class="table-wrap">
+      <table class="mvqs-table">
+        <thead>
+          <tr><th rowspan="2">Backbone</th><th colspan="3" class="grp">TheoremExplainAgent · MVQS ↑</th><th colspan="3" class="grp">Code2Video · MVQS ↑</th></tr>
+          <tr><th class="grp">Raw</th><th>+VLM Critic</th><th>+SGA</th><th class="grp">Raw</th><th>+VLM Critic</th><th>+SGA</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>GPT-5.1</td><td class="grp">58.74</td><td class="best">61.58</td><td>59.81</td><td class="grp">62.97</td><td>64.54</td><td class="best">73.11</td></tr>
+          <tr><td>GPT-5 mini</td><td class="grp">59.53</td><td class="best">63.73</td><td>63.47</td><td class="grp">63.68</td><td>63.51</td><td class="best">66.42</td></tr>
+          <tr><td>Claude 4.6 Sonnet</td><td class="grp best">63.84</td><td>62.41</td><td>62.83</td><td class="grp">63.27</td><td>65.15</td><td class="best">65.87</td></tr>
+          <tr><td>Gemini 3.0 Flash</td><td class="grp">63.67</td><td>62.34</td><td class="best">67.14</td><td class="grp">67.82</td><td>69.09</td><td class="best">71.86</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="bar-caption">MVQS on the 117 topics of MMMC-Code. Best per backbone and pipeline highlighted. Full per-component scores (S<sub>sp</sub>, S<sub>ly</sub>, S<sub>ed</sub>) and VLM-Judge aesthetics are in the paper.</p>
+
+    <figure class="fig">
+      <a href="assets/figs/mvqs_divergence.jpg" target="_blank" rel="noopener"><img src="assets/figs/mvqs_divergence.jpg" alt="Scatter plots of MVQS versus VLM-Judge scores across 24 configurations" loading="lazy" style="max-width:900px; margin:0 auto;"></a>
+      <figcaption><b>Fig. 3</b>Perceptual vs. symbolic evaluation across 24 configurations. MVQS spreads over 14.4 points while VLM-Judge scores span only 10.5, so VLM judges barely notice geometric errors (left). Educational sub-scores agree more closely (right).</figcaption>
+    </figure>
 
     <div class="barchart">
       <h4>Frame head-to-head win rate (25 raters, overlap + canvas pooled)</h4>
@@ -593,9 +663,25 @@
     </div>
   </section>
 
-  <section id="videos" class="bordered">
+  <section id="gallery" class="bordered">
     <div class="section-head">
       <div class="section-num">04 — Qualitative Examples</div>
+      <h2>Raw vs. VLM Critic vs. SGA</h2>
+      <p class="lede">Frames from both pipelines. Raw output has label–equation collisions. The VLM critic often regresses, pushing objects off-canvas or dropping elements. SGA resolves the conflicts and keeps the math and geometry intact.</p>
+    </div>
+    <figure class="fig">
+      <a href="assets/figs/results_c2v.jpg" target="_blank" rel="noopener"><img src="assets/figs/results_c2v.jpg" alt="Code2Video frames: raw, VLM critic and SGA for diffusion, Fourier transform and Euler equation scenes" loading="lazy"></a>
+      <figcaption><b>Fig. 4</b>Code2Video scenes (Diffusion, Fourier Transform, Euler's equation).</figcaption>
+    </figure>
+    <figure class="fig">
+      <a href="assets/figs/results_tea.jpg" target="_blank" rel="noopener"><img src="assets/figs/results_tea.jpg" alt="TheoremExplainAgent frames: raw, VLM critic and SGA" loading="lazy"></a>
+      <figcaption><b>Fig. 5</b>TheoremExplainAgent frames. The VLM critic adds displacement in animation-dense regions; SGA fixes the overlaps it can address and preserves relational geometry.</figcaption>
+    </figure>
+  </section>
+
+  <section id="videos" class="bordered">
+    <div class="section-head">
+      <div class="section-num">05 — Videos</div>
       <h2>Video comparisons</h2>
       <p class="lede">Two example trials from the full 6-trial human evaluation study, rendered under three conditions: the raw LLM output, SGA's symbolic correction, and a VLM-critic baseline.</p>
     </div>
@@ -606,7 +692,7 @@
 
   <section id="frames" class="bordered">
     <div class="section-head">
-      <div class="section-num">05 — Qualitative Examples</div>
+      <div class="section-num">06 — Human Study Frames</div>
       <h2>Frame comparisons</h2>
       <p class="lede">Two representative frames from the paired human evaluation, contrasting a raw-vs-SGA correction and an SGA-vs-VLM-Critic comparison.</p>
     </div>
@@ -642,14 +728,15 @@
 
   <section id="bibtex" class="bordered">
     <div class="section-head">
-      <div class="section-num">06 — Cite</div>
+      <div class="section-num">07 — Cite</div>
       <h2>BibTeX</h2>
     </div>
     <div class="bib-card">
       <button class="copy-btn" id="copyBtn">Copy</button>
-      <pre id="bibtexText"><span class="kw">@misc</span>{lopez2026sga,
+      <pre id="bibtexText"><span class="kw">@inproceedings</span>{lopez2026sga,
   <span class="kw">title</span>     = <span class="str">{SGA: Plug{\&}Play Geometric Verification for Educational Video Synthesis}</span>,
   <span class="kw">author</span>    = <span class="str">{Lopez, Jhon and Hinojosa, Carlos and Ghanem, Bernard}</span>,
+  <span class="kw">booktitle</span> = <span class="str">{Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP)}</span>,
   <span class="kw">year</span>      = <span class="str">{2026}</span>,
   <span class="kw">eprint</span>    = <span class="str">{2607.18116}</span>,
   <span class="kw">archivePrefix</span> = <span class="str">{arXiv}</span>
@@ -735,156 +822,169 @@
     });
   });
 
-  // ---- Interactive scene-graph demo (drag + fix) ----
+  // ---- Interactive scene-graph demo: random scene, drag, detect, fix ----
   const svg = document.getElementById('demoStage');
-  const NS = "http://www.w3.org/2000/svg";
+  const boxLayer = document.getElementById('boxLayer');
+  const objLayer = document.getElementById('objLayer');
+  const hitLayer = document.getElementById('hitLayer');
   const chip = document.getElementById('statusChip');
   const fixBtn = document.getElementById('fixBtn');
+  const logEl = document.getElementById('fixLog');
+  const W = 800, H = 400, PAD = 10, GAP = 6;
+  const MONO = 'font-family="IBM Plex Mono, monospace" font-size="11.5" fill="#1f2937" text-anchor="middle"';
+  const SERIF = 'font-family="Georgia, serif" font-style="italic" font-size="17" fill="#1f2937" text-anchor="middle"';
 
-  const shapes = {
-    A: { el: document.getElementById('shapeA'), box: document.getElementById('bboxA'), pos: {x:200, y:150}, dims: {hw:42, hh:42} },
-    B: { el: document.getElementById('shapeB'), box: document.getElementById('bboxB'), pos: {x:430, y:230}, dims: {hw:52, hh:20} },
-    C: { el: document.getElementById('shapeC'), box: document.getElementById('bboxC'), pos: {x:620, y:130}, dims: {hw:46, hh:40} },
-  };
-  const KEYS = Object.keys(shapes);
+  // Manim-like object catalogue; hw/hh = half extents of the bounding box
+  const TYPES = [
+    {cls:'Circle', hw:36, hh:36, svg:`<circle r="36" fill="#EAF0FF" stroke="#2563eb" stroke-width="2.5"/><text y="4" ${MONO}>Circle()</text>`},
+    {cls:'Square', hw:34, hh:34, svg:`<rect x="-34" y="-34" width="68" height="68" rx="3" fill="#F3EEFF" stroke="#7c3aed" stroke-width="2.5"/><text y="4" ${MONO}>Square()</text>`},
+    {cls:'Triangle', hw:42, hh:36, svg:`<polygon points="0,-36 42,36 -42,36" fill="#F0FBF6" stroke="#0E7C66" stroke-width="2.5" stroke-linejoin="round"/><text y="24" ${MONO}>Triangle()</text>`},
+    {cls:'MathTex', hw:68, hh:20, svg:`<rect x="-68" y="-20" width="136" height="40" rx="4" fill="#FFF3F0" stroke="#D6432A" stroke-width="2"/><text y="6" ${SERIF}>a² + b² = c²</text>`},
+    {cls:'MathTex', hw:62, hh:20, svg:`<rect x="-62" y="-20" width="124" height="40" rx="4" fill="#FFF8E6" stroke="#d97706" stroke-width="2"/><text y="6" ${SERIF}>e<tspan baseline-shift="super" font-size="11">iπ</tspan> + 1 = 0</text>`},
+    {cls:'Text', hw:76, hh:15, svg:`<rect x="-76" y="-15" width="152" height="30" rx="3" fill="#ffffff" stroke="#6b7280" stroke-width="1.5"/><text y="4" ${MONO}>"Fourier Transform"</text>`},
+    {cls:'Star', hw:34, hh:33, svg:`<polygon points="0,-34 9,-11 33,-11 14,4 21,28 0,14 -21,28 -14,4 -33,-11 -9,-11" fill="#FFF8E6" stroke="#d97706" stroke-width="2.2" stroke-linejoin="round"/>`},
+    {cls:'Ellipse', hw:52, hh:26, svg:`<ellipse rx="52" ry="26" fill="#EAF6FF" stroke="#0284c7" stroke-width="2.5"/><text y="4" ${MONO}>Ellipse()</text>`},
+    {cls:'BarChart', hw:42, hh:32, svg:`<rect x="-42" y="-32" width="84" height="64" rx="3" fill="#ffffff" stroke="#e5e7eb"/><rect x="-32" y="-2" width="16" height="28" fill="#2563eb"/><rect x="-8" y="-24" width="16" height="50" fill="#0E7C66"/><rect x="16" y="-12" width="16" height="38" fill="#d97706"/>`},
+    {cls:'Axes', hw:56, hh:38, svg:`<path d="M-50 32 H54 M-46 36 V-38" stroke="#4E5B76" stroke-width="2" fill="none"/><path d="M-46 22 C-20 20 -10 -30 10 -10 S36 10 50 -30" stroke="#2563eb" stroke-width="2.5" fill="none"/>`},
+  ];
 
-  function aabb(pos, dims){
-    return {left:pos.x-dims.hw, right:pos.x+dims.hw, top:pos.y-dims.hh, bottom:pos.y+dims.hh};
+  let objs = [];          // {id, t, pos, el}
+  let fixLines = null;    // move_to log shown after a repair, cleared on any edit
+  let busy = false;
+
+  const aabb = (o, p = o.pos) => ({l:p.x - o.t.hw, r:p.x + o.t.hw, t:p.y - o.t.hh, b:p.y + o.t.hh});
+  const hit = (a, b) => a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t;
+  const clampX = (o, x) => Math.max(o.t.hw + PAD, Math.min(W - o.t.hw - PAD, x));
+  const clampY = (o, y) => Math.max(o.t.hh + PAD, Math.min(H - o.t.hh - PAD, y));
+  const toManim = (x, y) => [((x - W/2) * 14.22 / W).toFixed(2), (-(y - H/2) * 14.22 / W).toFixed(2)];
+
+  function pairs(pos){
+    const out = [];
+    for(let i = 0; i < objs.length; i++)
+      for(let j = i + 1; j < objs.length; j++)
+        if(hit(aabb(objs[i], pos[i]), aabb(objs[j], pos[j]))) out.push([i, j]);
+    return out;
   }
-  function intersects(a,b){
-    return a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
-  }
-  function overlappingPairs(positions){
-    const pairs = [];
-    for(let i=0;i<KEYS.length;i++){
-      for(let j=i+1;j<KEYS.length;j++){
-        const k1=KEYS[i], k2=KEYS[j];
-        if(intersects(aabb(positions[k1], shapes[k1].dims), aabb(positions[k2], shapes[k2].dims))){
-          pairs.push([k1,k2]);
-        }
-      }
+  const currentPos = () => objs.map(o => o.pos);
+
+  // Random scene with a handful of collisions: rejection-sample until 2–4 overlapping pairs
+  function newScene(){
+    const pool = TYPES.slice().sort(() => Math.random() - 0.5).slice(0, 7 + Math.floor(Math.random() * 3));
+    objs = pool.map((t, i) => ({id:`${t.cls.toLowerCase()}_${i}`, t, pos:{x:0, y:0}}));
+    for(let tries = 0; tries < 500; tries++){
+      objs.forEach(o => o.pos = {x:clampX(o, Math.random() * W), y:clampY(o, Math.random() * H)});
+      const n = pairs(currentPos()).length;
+      if(n >= 2 && n <= 4) break;
     }
-    return pairs;
-  }
-  function drawBox(container, pos, dims, overlapping){
-    container.innerHTML = "";
-    const r = document.createElementNS(NS, "rect");
-    r.setAttribute("x", pos.x - dims.hw - 6);
-    r.setAttribute("y", pos.y - dims.hh - 6);
-    r.setAttribute("width", dims.hw*2 + 12);
-    r.setAttribute("height", dims.hh*2 + 12);
-    r.setAttribute("fill", "none");
-    r.setAttribute("stroke", overlapping ? "var(--error)" : "var(--grid-strong)");
-    r.setAttribute("stroke-width", overlapping ? "2" : "1.5");
-    r.setAttribute("stroke-dasharray", overlapping ? "6 4" : "3 5");
-    r.setAttribute("rx", "3");
-    container.appendChild(r);
+    objLayer.innerHTML = '';
+    objs.forEach((o, i) => {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.setAttribute('class', 'obj');
+      g.dataset.i = i;
+      g.innerHTML = o.t.svg + `<title>${o.id} (${o.t.cls})</title>`;
+      o.el = g;
+      objLayer.appendChild(g);
+    });
+    fixLines = null;
+    render();
   }
 
   function render(){
-    const positions = {}; KEYS.forEach(k => positions[k] = shapes[k].pos);
-    const pairs = overlappingPairs(positions);
-    const overlappingKeys = new Set(pairs.flat());
-
-    KEYS.forEach(k=>{
-      const s = shapes[k];
-      s.el.setAttribute("transform", `translate(${s.pos.x}, ${s.pos.y})`);
-      drawBox(s.box, s.pos, s.dims, overlappingKeys.has(k));
+    const ps = pairs(currentPos());
+    const bad = new Set(ps.flat());
+    let boxes = '', hits = '';
+    objs.forEach((o, i) => {
+      o.el.setAttribute('transform', `translate(${o.pos.x.toFixed(1)}, ${o.pos.y.toFixed(1)})`);
+      const b = aabb(o), on = bad.has(i);
+      boxes += `<rect x="${b.l - 4}" y="${b.t - 4}" width="${o.t.hw*2 + 8}" height="${o.t.hh*2 + 8}" rx="3" fill="none"
+        stroke="${on ? 'var(--error)' : '#c7cdd6'}" stroke-width="${on ? 2 : 1.2}" stroke-dasharray="${on ? '6 4' : '3 5'}"/>`;
     });
+    ps.forEach(([i, j]) => {
+      const a = aabb(objs[i]), b = aabb(objs[j]);
+      const l = Math.max(a.l, b.l), t = Math.max(a.t, b.t);
+      hits += `<rect class="hit" x="${l}" y="${t}" width="${Math.min(a.r, b.r) - l}" height="${Math.min(a.b, b.b) - t}"/>`;
+    });
+    boxLayer.innerHTML = boxes;
+    hitLayer.innerHTML = hits;
 
-    const hasOverlap = pairs.length > 0;
-    if(hasOverlap){
-      chip.textContent = "overlap detected — spatial conflict flagged";
-      chip.className = "status-chip bad";
-    } else {
-      chip.textContent = "no overlap detected";
-      chip.className = "status-chip ok";
-    }
-    fixBtn.disabled = !hasOverlap;
-    return hasOverlap;
+    chip.textContent = ps.length ? `${ps.length} conflict${ps.length > 1 ? 's' : ''} detected` : 'no overlap detected — scene verified';
+    chip.className = 'status-chip ' + (ps.length ? 'bad' : 'ok');
+    fixBtn.disabled = busy || !ps.length;
+
+    if(fixLines){ logEl.innerHTML = fixLines; return; }
+    logEl.innerHTML = ps.length
+      ? ps.map(([i, j]) => {
+          const a = aabb(objs[i]), b = aabb(objs[j]);
+          const w = Math.round(Math.min(a.r, b.r) - Math.max(a.l, b.l)), h = Math.round(Math.min(a.b, b.b) - Math.max(a.t, b.t));
+          return `<span class="e">⚠ overlap</span> ${objs[i].id} ∩ ${objs[j].id}  <span class="c"># ${w}×${h}px</span>`;
+        }).join('\n')
+      : '<span class="c"># analyze(): 0 violations, script returned unchanged</span>';
   }
-  render();
 
-  // Drag handling
-  let dragTarget = null;
-  let dragOffset = {x:0, y:0};
-
-  function svgPoint(evt){
-    const pt = svg.createSVGPoint();
-    pt.x = evt.clientX; pt.y = evt.clientY;
-    const ctm = svg.getScreenCTM().inverse();
-    return pt.matrixTransform(ctm);
-  }
-  function startDrag(target, evt){
-    dragTarget = target;
-    const p = svgPoint(evt);
-    dragOffset = {x: p.x - shapes[target].pos.x, y: p.y - shapes[target].pos.y};
-    svg.classList.add('dragging');
-  }
-  KEYS.forEach(k=>{
-    shapes[k].el.addEventListener('pointerdown', (e)=>{ e.preventDefault(); startDrag(k, e); });
-  });
-  window.addEventListener('pointermove', (e)=>{
-    if(!dragTarget) return;
-    const p = svgPoint(e);
-    const nx = Math.max(60, Math.min(740, p.x - dragOffset.x));
-    const ny = Math.max(50, Math.min(310, p.y - dragOffset.y));
-    shapes[dragTarget].pos = {x:nx, y:ny};
-    render();
-  });
-  window.addEventListener('pointerup', ()=>{
-    dragTarget = null;
-    svg.classList.remove('dragging');
-  });
-
-  // Fix overlaps: relax positions apart (simulating SGA's .move_to() repair), then animate
-  function resolveOverlaps(startPositions){
-    const pos = {}; KEYS.forEach(k => pos[k] = {...startPositions[k]});
-    for(let iter=0; iter<40; iter++){
-      const pairs = overlappingPairs(pos);
-      if(pairs.length === 0) break;
-      pairs.forEach(([k1,k2])=>{
-        const a = pos[k1], b = pos[k2];
-        const boxA = aabb(a, shapes[k1].dims), boxB = aabb(b, shapes[k2].dims);
-        const overlapX = Math.min(boxA.right, boxB.right) - Math.max(boxA.left, boxB.left);
-        const overlapY = Math.min(boxA.bottom, boxB.bottom) - Math.max(boxA.top, boxB.top);
-        const dx = a.x - b.x, dy = a.y - b.y;
-        if(overlapX < overlapY){
-          const push = (overlapX / 2 + 2) * (dx >= 0 ? 1 : -1);
-          a.x += push; b.x -= push;
-        } else {
-          const push = (overlapY / 2 + 2) * (dy >= 0 ? 1 : -1);
-          a.y += push; b.y -= push;
-        }
-        a.x = Math.max(60, Math.min(740, a.x)); b.x = Math.max(60, Math.min(740, b.x));
-        a.y = Math.max(50, Math.min(310, a.y)); b.y = Math.max(50, Math.min(310, b.y));
+  // SGA-style repair: push apart along the axis of least overlap until no AABB intersects
+  function resolve(){
+    const pos = objs.map(o => ({...o.pos}));
+    for(let iter = 0; iter < 300; iter++){
+      const ps = pairs(pos);
+      if(!ps.length) break;
+      ps.forEach(([i, j]) => {
+        const A = aabb(objs[i], pos[i]), B = aabb(objs[j], pos[j]);
+        const ox = Math.min(A.r, B.r) - Math.max(A.l, B.l), oy = Math.min(A.b, B.b) - Math.max(A.t, B.t);
+        const a = pos[i], b = pos[j];
+        if(ox < oy){ const d = (ox/2 + GAP) * (a.x >= b.x ? 1 : -1); a.x += d; b.x -= d; }
+        else       { const d = (oy/2 + GAP) * (a.y >= b.y ? 1 : -1); a.y += d; b.y -= d; }
+        a.x = clampX(objs[i], a.x); a.y = clampY(objs[i], a.y);
+        b.x = clampX(objs[j], b.x); b.y = clampY(objs[j], b.y);
       });
     }
     return pos;
   }
 
-  function animateTo(targetPositions, duration){
-    const startPositions = {}; KEYS.forEach(k => startPositions[k] = {...shapes[k].pos});
-    const t0 = performance.now();
-    fixBtn.disabled = true;
-    function tick(now){
-      const t = Math.min(1, (now - t0) / duration);
-      const eased = 1 - Math.pow(1 - t, 3); // ease-out cubic
-      KEYS.forEach(k=>{
-        const s = startPositions[k], e = targetPositions[k];
-        shapes[k].pos = { x: s.x + (e.x - s.x) * eased, y: s.y + (e.y - s.y) * eased };
-      });
+  fixBtn.addEventListener('click', () => {
+    const from = objs.map(o => ({...o.pos})), to = resolve(), t0 = performance.now();
+    const moved = objs.filter((o, i) => Math.hypot(to[i].x - from[i].x, to[i].y - from[i].y) > 0.5);
+    busy = true;
+    (function tick(now){
+      const k = Math.min(1, (now - t0) / 650), e = 1 - Math.pow(1 - k, 3);
+      objs.forEach((o, i) => o.pos = {x:from[i].x + (to[i].x - from[i].x) * e, y:from[i].y + (to[i].y - from[i].y) * e});
+      if(k < 1){ render(); requestAnimationFrame(tick); return; }
+      busy = false;
+      fixLines = '<span class="c"># SGA fix: targeted .move_to() repairs</span>\n' + moved.map(o => {
+        const [x, y] = toManim(o.pos.x, o.pos.y);
+        return `${o.id}.move_to([${x}, ${y}, 0])`;
+      }).join('\n');
       render();
-      if(t < 1) requestAnimationFrame(tick);
-    }
-    requestAnimationFrame(tick);
-  }
-
-  fixBtn.addEventListener('click', ()=>{
-    const current = {}; KEYS.forEach(k => current[k] = shapes[k].pos);
-    const resolved = resolveOverlaps(current);
-    animateTo(resolved, 600);
+    })(t0);
   });
+
+  document.getElementById('shuffleBtn').addEventListener('click', () => { if(!busy) newScene(); });
+
+  // Drag handling
+  let drag = null;
+  function svgPoint(evt){
+    const pt = svg.createSVGPoint();
+    pt.x = evt.clientX; pt.y = evt.clientY;
+    return pt.matrixTransform(svg.getScreenCTM().inverse());
+  }
+  objLayer.addEventListener('pointerdown', e => {
+    const g = e.target.closest('.obj');
+    if(!g || busy) return;
+    e.preventDefault();
+    const o = objs[+g.dataset.i], p = svgPoint(e);
+    drag = {o, dx:p.x - o.pos.x, dy:p.y - o.pos.y};
+    objLayer.appendChild(g); // bring to front
+    svg.style.cursor = 'grabbing';
+  });
+  window.addEventListener('pointermove', e => {
+    if(!drag) return;
+    const p = svgPoint(e), o = drag.o;
+    o.pos = {x:clampX(o, p.x - drag.dx), y:clampY(o, p.y - drag.dy)};
+    fixLines = null;
+    render();
+  });
+  window.addEventListener('pointerup', () => { drag = null; svg.style.cursor = ''; });
+
+  newScene();
 })();
 </script>
 
