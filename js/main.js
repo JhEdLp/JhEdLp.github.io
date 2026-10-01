@@ -20,6 +20,26 @@ document.querySelectorAll('.nav-menu a').forEach(link => {
 });
 
 // ===========================
+// Light / Dark Theme Toggle
+// ===========================
+const themeBtn = document.createElement('button');
+themeBtn.className = 'theme-toggle';
+function syncThemeBtn() {
+    const dark = document.documentElement.dataset.theme === 'dark';
+    themeBtn.innerHTML = `<i class="fas fa-${dark ? 'sun' : 'moon'}"></i>`;
+    themeBtn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    themeBtn.title = themeBtn.getAttribute('aria-label');
+}
+themeBtn.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    syncThemeBtn();
+});
+syncThemeBtn();
+document.querySelector('.nav-container')?.appendChild(themeBtn);
+
+// ===========================
 // Navbar Scroll Effect
 // ===========================
 const navbar = document.getElementById('navbar');

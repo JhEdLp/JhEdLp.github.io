@@ -7,11 +7,15 @@
     <title>Publications - Jhon Lopez</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
 </head>
 <body>
     <nav id="navbar">
         <div class="nav-container">
             <a href="index.html" class="nav-logo">Jhon Lopez</a>
+            <button class="nav-toggle" id="nav-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
             <ul class="nav-menu" id="nav-menu">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
@@ -83,7 +87,7 @@
             <span class="pub-status journal">Journal</span>
         </div>
 
-        <div class="publication first-author">
+        <div class="publication">
             <h3 class="pub-title">Privacy-preserving optics for enhancing protection in face de-identification</h3>
             <p class="pub-authors">P Arguello, <strong>J Lopez</strong>, K Sanchez, C Hinojosa, F Rojas-Morales, H Arguello</p>
             <p class="pub-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2024</p>
@@ -153,8 +157,8 @@
         <div style="margin-top: 3rem; padding: 2rem; background: var(--bg-light); border-radius: 8px;">
             <h3 style="color: var(--text-dark); margin-bottom: 1rem;">Citation Metrics</h3>
             <p style="color: var(--text-light); margin-bottom: 0.5rem;">
-                <strong>Total Citations:</strong> 50+ (Google Scholar)<br>
-                <strong>h-index:</strong> 3<br>
+                <strong>Total Citations:</strong> 69 (Google Scholar, October 2026)<br>
+                <strong>h-index:</strong> 5<br>
                 <strong>i10-index:</strong> 3
             </p>
             <a href="https://scholar.google.com/citations?user=d1QOBbYAAAAJ" target="_blank"
@@ -167,8 +171,10 @@
     <footer>
         <div class="footer-content">
             <p>&copy; 2026 Jhon Edinson Lopez Duran. All rights reserved.</p>
-             <p>Last updated: January 2026</p>
+             <p>Last updated: October 2026</p>
         </div>
     </footer>
+
+    <script src="js/main.js"></script>
 </body>
 </html>
