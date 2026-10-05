@@ -19,3 +19,6 @@ scripts/*.docx
 
 # IDE
 .idea/
+
+# Local-only RenderCV template (contains personal contact data)
+Jhon_Lopez_CV.yaml
