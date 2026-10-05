@@ -16,3 +16,6 @@ package-lock.json
 
 # Generated CV intermediates (only the final PDF in files/ is committed)
 scripts/*.docx
+
+# IDE
+.idea/
