@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy-Preserving Optics for Face De-identification · CVPR 2024</title>
+    <meta name="description" content="CVPR 2024: a learned camera lens that hides identity at capture time, plus a network that generates a new anonymous face. Interactive demo with real model outputs.">
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+        .authors { margin-top: 18px; font-size: 16px; }
+        .authors a { color: var(--ink); border-bottom: 1px dotted var(--ink-faint); }
+        .authors a:hover { text-decoration: none; color: var(--accent); }
+        .authors sup { font-family: var(--font-mono); color: var(--accent); font-size: 11px; }
+        .affils { margin-top: 6px; font-family: var(--font-mono); font-size: 13px; color: var(--ink-faint); }
+        .affils span { margin-right: 16px; display: inline-block; }
+
+        .fig { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; }
+        .fig img { width: 100%; }
+        .fig figcaption { padding: 12px 18px; border-top: 1px solid var(--line); background: var(--surface); font-size: 14px; color: var(--ink-soft); }
+        .fig figcaption b { font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-right: 6px; }
+
+        /* Demo */
+        .demo { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; box-shadow: var(--shadow); }
+        .demo-pipe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+        .stage { padding: 16px; border-right: 1px solid var(--line); text-align: center; }
+        .stage:last-child { border-right: none; }
+        .stage img { width: 100%; aspect-ratio: 1; border-radius: 8px; background: var(--bg-soft); }
+        .stage .label { margin-top: 10px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); }
+        .stage .label b { display: block; font-family: var(--font-head); font-size: 15px; color: var(--ink); margin-bottom: 2px; }
+        .stage.leak .label b { color: #dc2626; }
+        .stage.safe .label b { color: var(--green); }
+        .demo-pick { border-top: 1px solid var(--line); padding: 16px 18px; display: grid; gap: 14px; }
+        .pick-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .pick-row > span { width: 150px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.05em; }
+        .thumb { padding: 0; border: 2px solid transparent; border-radius: 8px; background: none; cursor: pointer; line-height: 0; }
+        .thumb img { width: 44px; height: 44px; border-radius: 6px; object-fit: cover; }
+        .thumb:hover { border-color: var(--line); }
+        .thumb[aria-pressed="true"] { border-color: var(--accent); }
+        .demo-note { font-size: 13px; color: var(--ink-faint); margin-top: 10px; }
+        @media (max-width: 760px) {
+            .demo-pipe { grid-template-columns: repeat(2, 1fr); }
+            .stage:nth-child(2) { border-right: none; }
+            .stage:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+            .pick-row > span { width: 100%; }
+            .thumb img { width: 40px; height: 40px; }
+        }
+
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+        .step { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; background: var(--surface); }
+        .step .n { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+        .step h3 { font-size: 17px; margin: 6px 0; }
+        .step p { font-size: 14.5px; color: var(--ink-soft); }
+        @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+
+        .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+        .rtable { width: 100%; min-width: 640px; border-collapse: collapse; font-family: var(--font-mono); font-size: 13.5px; }
+        .rtable th, .rtable td { padding: 10px 12px; text-align: center; border-bottom: 1px solid var(--line); }
+        .rtable th { font-size: 11.5px; font-weight: 500; color: var(--ink-faint); background: var(--bg-soft); text-transform: uppercase; letter-spacing: 0.03em; }
+        .rtable td:first-child, .rtable th:first-child { text-align: left; }
+        .rtable tr:last-child td { border-bottom: none; }
+        .rtable td.best { color: var(--green); font-weight: 600; }
+        .caption { font-size: 13.5px; color: var(--ink-faint); margin-top: 10px; }
+
+        .video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #000; }
+        .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+        .bib { position: relative; border-radius: var(--radius); background: #0f1522; overflow: hidden; }
+        .bib pre { margin: 0; padding: 20px; overflow-x: auto; font-family: var(--font-mono); font-size: 13px; line-height: 1.7; color: #d7deea; }
+        .bib button { position: absolute; top: 12px; right: 12px; font-family: var(--font-mono); font-size: 12px; color: #d7deea; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <nav class="site-nav">
+        <div class="wrap">
+            <a href="../../index.html" class="brand">Jhon Lopez</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../projects.html" class="active">Research</a></li>
+                <li><a href="../../publications.html">Publications</a></li>
+                <li><a href="../../files/Jhon_Lopez_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+            </ul>
+            <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme"></button>
+            <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <main>
+        <header class="hero page-hero">
+            <div class="wrap">
+                <div class="rcard-badges"><span class="badge violet">CVPR 2024</span><span class="badge green">First author</span></div>
+                <h1 style="margin-top: 14px; max-width: 900px;">Privacy-Preserving Optics for Enhancing Protection in Face De-identification</h1>
+                <p class="hero-pitch" style="margin-top: 12px;">We design the camera lens itself to perform face de-identification, so the real face never leaves the camera.</p>
+                <p class="authors">
+                    <a href="../../index.html">Jhon Lopez</a><sup>1,2</sup> &nbsp;
+                    <a href="https://carloshinojosa.me/" target="_blank" rel="noopener">Carlos Hinojosa</a><sup>2,*</sup> &nbsp;
+                    <a href="https://scholar.google.com/citations?user=R7gjbGIAAAAJ" target="_blank" rel="noopener">Henry Arguello</a><sup>1,†</sup> &nbsp;
+                    <a href="https://www.bernardghanem.com/" target="_blank" rel="noopener">Bernard Ghanem</a><sup>2,†</sup>
+                </p>
+                <p class="affils"><span>¹ Universidad Industrial de Santander</span><span>² KAUST</span><span>* Project lead · † Equal PI contribution</span></p>
+                <div class="hero-actions">
+                    <a class="btn primary" href="https://openaccess.thecvf.com/content/CVPR2024/html/Lopez_Privacy-Preserving_Optics_for_Enhancing_Protection_in_Face_De-Identification_CVPR_2024_paper.html" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Paper</a>
+                    <a class="btn" href="https://arxiv.org/abs/2404.00777" target="_blank" rel="noopener"><i class="fas fa-scroll"></i> arXiv</a>
+                    <a class="btn" href="https://github.com/carlosh93/privacy-preserving-vision/tree/main/Face-DeId" target="_blank" rel="noopener"><i class="fab fa-github"></i> Code</a>
+                    <a class="btn" href="https://youtu.be/iYzb-P6yCvc" target="_blank" rel="noopener"><i class="fab fa-youtube"></i> Video</a>
+                    <a class="btn" href="#bibtex"><i class="fas fa-quote-right"></i> BibTeX</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="section" id="demo">
+            <div class="wrap">
+                <div class="section-head"><div><div class="eyebrow">Interactive demo</div><h2>What the camera sees, and what leaves it</h2></div></div>
+                <p class="lede">Pick a person and a reference face. Every image below is a real output of our trained model on CelebA-HQ test faces, nothing is simulated in the browser.</p>
+                <div class="demo">
+                    <div class="demo-pipe">
+                        <div class="stage leak"><img id="d-src" alt="Source face as seen by a conventional camera"><div class="label"><b>Conventional camera</b>identity fully exposed</div></div>
+                        <div class="stage safe"><img id="d-priv" alt="Image captured through the privacy-preserving lens"><div class="label"><b>Our privacy lens</b>what an attacker could steal</div></div>
+                        <div class="stage"><img id="d-heat" alt="Face heatmap predicted from the privacy-preserving capture"><div class="label"><b>Face heatmap</b>geometry recovered, not identity</div></div>
+                        <div class="stage safe"><img id="d-out" alt="Anonymized face generated from the capture, heatmap and reference"><div class="label"><b>Anonymized output</b>new identity, same pose</div></div>
+                    </div>
+                    <div class="demo-pick">
+                        <div class="pick-row" id="pick-src"><span>1 · Person in front of the camera</span></div>
+                        <div class="pick-row" id="pick-ref"><span>2 · Reference face (public dataset)</span></div>
+                    </div>
+                </div>
+                <p class="demo-note">The lens is optimized end-to-end so the capture keeps enough structure to locate the face, but not enough to recognize who it is. The reference only sets the style of the new face.</p>
+            </div>
+        </section>
+
+        <section class="section" id="abstract">
+            <div class="wrap">
+                <div class="section-head"><div><div class="eyebrow">Overview</div><h2>Privacy at the hardware level</h2></div></div>
+                <p class="lede">
+                    Software face de-identification gives a good privacy/utility trade-off, but the original image still exists
+                    before it is processed, so anyone who intercepts the stream sees the real face. We move protection into the optics:
+                    the camera itself captures an image that hides identity, and a network then generates a new face from it.
+                </p>
+                <figure class="fig">
+                    <img src="assets/teaser.jpg" alt="(a) A traditional camera leaks identity to an attacker; (b) our camera with an optimized phase mask captures an image that hides identity" loading="lazy">
+                    <figcaption><b>Fig. 1</b>(a) With a traditional camera, an attacker who intercepts the stream sees the real face. (b) With our optimized phase mask the acquired image already hides the identity, while the server can still produce a useful anonymized face.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section" id="method">
+            <div class="wrap">
+                <div class="section-head"><div><div class="eyebrow">Method</div><h2>Learned optics + anonymization</h2></div></div>
+                <figure class="fig">
+                    <img src="assets/method.jpg" alt="Method: optimized phase mask and camera PSF, heatmap regression network, style encoder, encoder, generator and discriminator" loading="lazy">
+                    <figcaption><b>Fig. 2</b>The phase mask and the heatmap regression network are learned jointly; the generator combines the privacy-preserving capture, the heatmap and a reference style to produce the new face.</figcaption>
+                </figure>
+                <div class="steps">
+                    <div class="step"><div class="n">01</div><h3>Optical encoder</h3><p>A phase mask in the lens, parameterized with Zernike polynomials, shapes the camera PSF so the captured face is blurred beyond recognition.</p></div>
+                    <div class="step"><div class="n">02</div><h3>Heatmap regression</h3><p>Trained jointly with the optics, a network recovers a face heatmap from the protected capture: where the face and its parts are, not who it is.</p></div>
+                    <div class="step"><div class="n">03</div><h3>Anonymization</h3><p>A GAN uses the capture, the heatmap and a reference face from a public dataset to generate a new, realistic identity with the same pose.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="results">
+            <div class="wrap">
+                <div class="section-head"><div><div class="eyebrow">Results</div><h2>Better faces than a low-resolution camera</h2></div></div>
+                <p class="lede">We compare against a low-resolution camera, a common hardware-level privacy baseline. Our lens gives more realistic faces (lower FID) and keeps the face geometry closer to the original (lower bounding-box and landmark distances).</p>
+                <div class="table-wrap">
+                    <table class="rtable">
+                        <thead>
+                            <tr><th>Camera</th><th>FID ↓</th><th>FD (MtCNN) ↑</th><th>BB (MtCNN) ↓</th><th>LM (MtCNN) ↓</th><th>FD (Dlib) ↑</th><th>BB (Dlib) ↓</th><th>LM (Dlib) ↓</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Low resolution</td><td>34.161</td><td>1.000</td><td>5.358</td><td>2.392</td><td class="best">0.994</td><td class="best">4.694</td><td>2.749</td></tr>
+                            <tr><td>Privacy lens (ours)</td><td class="best">29.218</td><td>1.000</td><td class="best">3.314</td><td class="best">2.298</td><td>0.991</td><td>4.821</td><td class="best">2.716</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="caption">FD: face detection rate on the de-identified faces. BB / LM: bounding-box and landmark distance between original and de-identified faces. Numbers from the official repository.</p>
+            </div>
+        </section>
+
+        <section class="section" id="video">
+            <div class="wrap">
+                <div class="section-head"><div><div class="eyebrow">Video</div><h2>Video overview</h2></div></div>
+                <div class="video">
+                    <iframe src="https://www.youtube-nocookie.com/embed/iYzb-P6yCvc" title="Privacy-Preserving Optics for Enhancing Protection in Face De-Identification" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="bibtex">
+            <div class="wrap">
+                <div class="section-head"><div><div class="eyebrow">Cite</div><h2>BibTeX</h2></div></div>
+                <div class="bib">
+                    <button id="copy-bib">Copy</button>
+<pre id="bib-text">@InProceedings{Lopez_2024_CVPR,
+  author    = {Lopez, Jhon and Hinojosa, Carlos and Arguello, Henry and Ghanem, Bernard},
+  title     = {Privacy-Preserving Optics for Enhancing Protection in Face De-Identification},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  month     = {June},
+  year      = {2024},
+  pages     = {12120-12129}
+}</pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-links">
+                <a href="../../index.html"><i class="fas fa-house"></i> jhedlp.github.io</a>
+                <a href="mailto:jhon2208456@correo.uis.edu.co"><i class="fas fa-envelope"></i> jhon2208456@correo.uis.edu.co</a>
+                <a href="https://scholar.google.com/citations?user=d1QOBbYAAAAJ" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i> Scholar</a>
+            </div>
+            <p class="footer-meta">&copy; 2026 Jhon Edinson López Durán</p>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script>
+    (function () {
+        // Two result grids from the paper's CelebA-HQ evaluation (set a / set b), 8 sources x 8 references each.
+        // Files: assets/demo/{set}_{src|priv|heat}{i}.jpg, {set}_ref{r}.jpg, {set}_out{r}_{i}.jpg
+        const D = 'assets/demo/';
+        const SOURCES = [];
+        ['a', 'b'].forEach(set => { for (let i = 0; i < 8; i++) SOURCES.push({ set, i }); });
+        let cur = { set: 'a', i: 0, r: 0 };
+
+        const $ = id => document.getElementById(id);
+        const srcRow = $('pick-src'), refRow = $('pick-ref');
+
+        function thumb(src, alt, onClick) {
+            const b = document.createElement('button');
+            b.className = 'thumb';
+            b.type = 'button';
+            b.setAttribute('aria-label', alt);
+            b.innerHTML = `<img src="${src}" alt="" loading="lazy">`;
+            b.addEventListener('click', onClick);
+            return b;
+        }
+
+        SOURCES.forEach(s => {
+            const b = thumb(`${D}${s.set}_src${s.i}.jpg`, `Person ${SOURCES.indexOf(s) + 1}`, () => {
+                const setChanged = s.set !== cur.set;
+                cur = { set: s.set, i: s.i, r: setChanged ? 0 : cur.r };
+                if (setChanged) buildRefs();
+                render();
+            });
+            b.dataset.key = s.set + s.i;
+            srcRow.appendChild(b);
+        });
+
+        function buildRefs() {
+            refRow.querySelectorAll('.thumb').forEach(t => t.remove());
+            for (let r = 0; r < 8; r++) {
+                const b = thumb(`${D}${cur.set}_ref${r}.jpg`, `Reference ${r + 1}`, () => { cur.r = r; render(); });
+                b.dataset.r = r;
+                refRow.appendChild(b);
+            }
+        }
+
+        function render() {
+            const { set, i, r } = cur;
+            $('d-src').src = `${D}${set}_src${i}.jpg`;
+            $('d-priv').src = `${D}${set}_priv${i}.jpg`;
+            $('d-heat').src = `${D}${set}_heat${i}.jpg`;
+            $('d-out').src = `${D}${set}_out${r}_${i}.jpg`;
+            srcRow.querySelectorAll('.thumb').forEach(t => t.setAttribute('aria-pressed', t.dataset.key === set + i));
+            refRow.querySelectorAll('.thumb').forEach(t => t.setAttribute('aria-pressed', +t.dataset.r === r));
+        }
+
+        buildRefs();
+        render();
+
+        $('copy-bib').addEventListener('click', () => {
+            navigator.clipboard.writeText($('bib-text').innerText).then(() => {
+                const b = $('copy-bib'); b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1500);
+            });
+        });
+    })();
+    </script>
+</body>
+</html>
