@@ -3,183 +3,139 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Publications - Jhon Lopez">
-    <title>Publications - Jhon Lopez</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <title>Publications · Jhon Lopez</title>
+    <meta name="description" content="Publications of Jhon Edinson López Durán.">
     <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <nav id="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">Jhon Lopez</a>
-            <button class="nav-toggle" id="nav-toggle">
-                <i class="fas fa-bars"></i>
-            </button>
-            <ul class="nav-menu" id="nav-menu">
+    <nav class="site-nav">
+        <div class="wrap">
+            <a href="index.html" class="brand">Jhon Lopez</a>
+            <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
-                <li><a href="publications.html" class="active">Publications</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="talks.html">Talks & Service</a></li>
-                <li><a href="education.html">Education</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="projects.html">Research</a></li>
+                <li><a href="publications.html">Publications</a></li>
+                <li><a href="files/Jhon_Lopez_CV.pdf" target="_blank" rel="noopener">CV</a></li>
             </ul>
+            <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme"></button>
+            <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
         </div>
     </nav>
 
-    <section class="page-section">
-        <h2 class="section-title">Publications</h2>
-        <p style="color: var(--text-light); margin-bottom: 2rem;">
-            <em>All journal articles, conference papers, preprints, and work under review, in reverse chronological order.</em>
-        </p>
-
-        <h3 style="color: var(--text-dark); margin: 2rem 0 1.5rem; font-size: 1.5rem;">2026</h3>
-
-        <div class="publication first-author">
-            <h3 class="pub-title">DepthShield: Optical Depth Encoding for Image Tampering Detection</h3>
-            <p class="pub-authors"><strong>J Lopez</strong>, E Vargas, J Wang, S S Khan, H Arguello, A Veeraraghavan</p>
-            <p class="pub-venue">IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</p>
-            <span class="pub-status review">Under Review</span>
-        </div>
-
-        <div class="publication">
-            <h3 class="pub-title">NOWA: Null-space Optical Watermark for Invisible Capture Fingerprinting and Tamper Localization</h3>
-            <p class="pub-authors">E Vargas, <strong>J Lopez</strong>, H Arguello, A Veeraraghavan</p>
-            <p class="pub-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026 — Oral Presentation</p>
-            <span class="pub-status conference">Conference</span>
-            <div class="pub-links">
-                <a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Vargas_NOWA_Null-space_Optical_Watermark_for_Invisible_Capture_Fingerprinting_and_Tamper_CVPR_2026_paper.pdf" class="pub-link"><i class="fas fa-file-pdf"></i> Download Paper</a>
-                <a href="https://arxiv.org/abs/2512.22501" class="pub-link"><i class="fas fa-link"></i> arXiv</a>
+    <main>
+        <header class="hero page-hero">
+            <div class="wrap">
+                <div class="eyebrow">Publications</div>
+                <h1>Papers</h1>
+                <p class="hero-pitch">Journal articles, conference papers, preprints and work under review, newest first. A blue bar marks first-author papers.</p>
             </div>
-        </div>
+        </header>
 
-        <div class="publication first-author">
-            <h3 class="pub-title">SGA: Plug&amp;Play Geometric Verification for Educational Video Synthesis</h3>
-            <p class="pub-authors"><strong>J Lopez</strong>, C Hinojosa, B Ghanem</p>
-            <p class="pub-venue">Conference on Empirical Methods in Natural Language Processing (EMNLP), 2026</p>
-            <span class="pub-status conference">Conference</span>
-            <div class="pub-links">
-                <a href="https://arxiv.org/pdf/2607.18116" class="pub-link"><i class="fas fa-file-pdf"></i> arXiv</a>
-                <a href="projects/sga/" class="pub-link"><i class="fas fa-external-link-alt"></i> Project Page</a>
+        <section class="section">
+            <div class="wrap">
+                <h2 class="pub-year">2026</h2>
+                <article class="pub first">
+                    <h3>DepthShield: Optical Depth Encoding for Image Tampering Detection</h3>
+                    <p class="authors"><span class="me">J Lopez</span>, E Vargas, J Wang, S S Khan, H Arguello, A Veeraraghavan</p>
+                    <p class="venue">IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)</p>
+                    <div class="pub-meta"><span class="badge gray">Under review</span></div>
+                </article>
+                <article class="pub first">
+                    <h3>SGA: Plug&amp;Play Geometric Verification for Educational Video Synthesis</h3>
+                    <p class="authors"><span class="me">J Lopez</span>, C Hinojosa, B Ghanem</p>
+                    <p class="venue">Conference on Empirical Methods in Natural Language Processing (EMNLP), 2026</p>
+                    <div class="pub-meta"><span class="badge violet">Conference</span><a href="projects/sga/">Project page</a><a href="https://arxiv.org/abs/2607.18116" target="_blank" rel="noopener">arXiv</a></div>
+                </article>
+                <article class="pub">
+                    <h3>NOWA: Null-space Optical Watermark for Invisible Capture Fingerprinting and Tamper Localization</h3>
+                    <p class="authors">E Vargas, <span class="me">J Lopez</span>, H Arguello, A Veeraraghavan</p>
+                    <p class="venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026</p>
+                    <div class="pub-meta"><span class="badge violet">Conference</span><span class="badge gold">Oral</span><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Vargas_NOWA_Null-space_Optical_Watermark_for_Invisible_Capture_Fingerprinting_and_Tamper_CVPR_2026_paper.pdf" target="_blank" rel="noopener">Paper</a><a href="https://arxiv.org/abs/2512.22501" target="_blank" rel="noopener">arXiv</a></div>
+                </article>
+                <h2 class="pub-year">2025</h2>
+                <article class="pub first">
+                    <h3>MambaStyle: Efficient StyleGAN Inversion for Real Image Editing with State-Space Models</h3>
+                    <p class="authors"><span class="me">J Lopez</span>, C Hinojosa, H Arguello, B Ghanem</p>
+                    <p class="venue">arXiv preprint, 2025</p>
+                    <div class="pub-meta"><span class="badge gray">Preprint</span><a href="https://arxiv.org/abs/2505.15822" target="_blank" rel="noopener">arXiv</a></div>
+                </article>
+                <h2 class="pub-year">2024</h2>
+                <article class="pub first">
+                    <h3>Privacy-preserving Optics for Enhancing Protection in Face De-identification</h3>
+                    <p class="authors"><span class="me">J Lopez</span>, C Hinojosa, H Arguello, B Ghanem</p>
+                    <p class="venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2024</p>
+                    <div class="pub-meta"><span class="badge violet">Conference</span><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Lopez_Privacy-Preserving_Optics_for_Enhancing_Protection_in_Face_De-Identification_CVPR_2024_paper.html" target="_blank" rel="noopener">Paper</a><a href="https://arxiv.org/abs/2404.00777" target="_blank" rel="noopener">arXiv</a></div>
+                </article>
+                <article class="pub first">
+                    <h3>Depth Estimation from a Single Optical Encoded Image using a Learned Colored-Coded Aperture</h3>
+                    <p class="authors"><span class="me">J Lopez</span>, E Vargas, H Arguello</p>
+                    <p class="venue">IEEE Transactions on Computational Imaging, 2024</p>
+                    <div class="pub-meta"><span class="badge ">Journal</span><a href="https://arxiv.org/abs/2309.08033" target="_blank" rel="noopener">arXiv</a></div>
+                </article>
+                <article class="pub">
+                    <h3>Learning to Describe Scenes via Privacy-Aware Designed Optical Lens</h3>
+                    <p class="authors">P Arguello, <span class="me">J Lopez</span>, K Sanchez, C Hinojosa, F Rojas-Morales, H Arguello</p>
+                    <p class="venue">IEEE Transactions on Computational Imaging, 2024</p>
+                    <div class="pub-meta"><span class="badge ">Journal</span></div>
+                </article>
+                <article class="pub first">
+                    <h3>Low-Cost Stereoscopic Optical-Coding Design for Depth Estimation Using End-to-End Optimization</h3>
+                    <p class="authors"><span class="me">J Lopez</span>, E Vargas, A Jerez, H Arguello</p>
+                    <p class="venue">European Conference on Computer Vision Workshops (ECCVW), 2024</p>
+                    <div class="pub-meta"><span class="badge violet">Workshop</span><a href="https://link.springer.com/chapter/10.1007/978-3-031-91838-4_25" target="_blank" rel="noopener">Publisher</a></div>
+                </article>
+                <article class="pub">
+                    <h3>Privacy-Preserving Deep Learning Using Deformable Operators for Secure Task Learning</h3>
+                    <p class="authors">F Perez, <span class="me">J Lopez</span>, H Arguello</p>
+                    <p class="venue">IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2024</p>
+                    <div class="pub-meta"><span class="badge violet">Conference</span><a href="https://ieeexplore.ieee.org/document/10447333" target="_blank" rel="noopener">Publisher</a></div>
+                </article>
+                <h2 class="pub-year">2022</h2>
+                <article class="pub">
+                    <h3>Optics Lens Design for Privacy-Preserving Scene Captioning</h3>
+                    <p class="authors">P Arguello, <span class="me">J Lopez</span>, C Hinojosa, H Arguello</p>
+                    <p class="venue">IEEE International Conference on Image Processing (ICIP), 2022</p>
+                    <div class="pub-meta"><span class="badge violet">Conference</span><span class="badge gold">Best Paper Award</span><a href="https://ieeexplore.ieee.org/document/9897290" target="_blank" rel="noopener">Publisher</a></div>
+                </article>
+                <h2 class="pub-year">2021</h2>
+                <article class="pub first">
+                    <h3>Efficient Subspace Clustering of Hyperspectral Images using Similarity-Constrained Sampling</h3>
+                    <p class="authors"><span class="me">J Lopez</span>, C Hinojosa, H Arguello</p>
+                    <p class="venue">Journal of Applied Remote Sensing, 2021</p>
+                    <div class="pub-meta"><span class="badge ">Journal</span></div>
+                </article>
+                <article class="pub first">
+                    <h3>Fast Subspace Clustering Algorithm with Efficient Similarity-Constrained Sampling for Hyperspectral Images</h3>
+                    <p class="authors"><span class="me">J Lopez</span>, C Hinojosa, H Arguello</p>
+                    <p class="venue">IEEE International Workshop on Machine Learning for Signal Processing (MLSP), 2021</p>
+                    <div class="pub-meta"><span class="badge violet">Conference</span><a href="https://ieeexplore.ieee.org/document/9596472" target="_blank" rel="noopener">Publisher</a></div>
+                </article>
+
+                <div class="metrics">
+                    <div><b>69</b><span>citations</span></div>
+                    <div><b>5</b><span>h-index</span></div>
+                    <div><b>3</b><span>i10-index</span></div>
+                    <a href="https://scholar.google.com/citations?user=d1QOBbYAAAAJ" target="_blank" rel="noopener">Google Scholar profile →</a>
+                </div>
             </div>
-        </div>
+        </section>
+    </main>
 
-        <h3 style="color: var(--text-dark); margin: 2rem 0 1.5rem; font-size: 1.5rem;">2025</h3>
-        <div class="publication first-author">
-            <h3 class="pub-title">MambaStyle: Efficient StyleGAN Inversion for Real Image Editing with State-Space Models</h3>
-            <p class="pub-authors"><strong>J Lopez</strong>, C Hinojosa, H Arguello, B Ghanem</p>
-            <p class="pub-venue">arXiv preprint, 2025</p>
-            <span class="pub-status preprint">Preprint</span>
-            <div class="pub-links">
-                <a href="https://arxiv.org/abs/2505.15822" class="pub-link"><i class="fas fa-file-pdf"></i> arXiv</a>
+    <footer class="site-footer" id="contact">
+        <div class="wrap">
+            <div class="footer-links">
+                <a href="mailto:jhon2208456@correo.uis.edu.co"><i class="fas fa-envelope"></i> jhon2208456@correo.uis.edu.co</a>
+                <a href="https://scholar.google.com/citations?user=d1QOBbYAAAAJ" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i> Scholar</a>
+                <a href="https://github.com/JhEdLp" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://linkedin.com/in/jhon-lopez-cs" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="https://x.com/Jhon__98__" target="_blank" rel="noopener"><i class="fab fa-x-twitter"></i> X</a>
             </div>
-        </div>
-
-        <h3 style="color: var(--text-dark); margin: 2rem 0 1.5rem; font-size: 1.5rem;">2024</h3>
-        <div class="publication first-author">
-            <h3 class="pub-title">Depth estimation from a single optical encoded image using a learned colored-coded aperture</h3>
-            <p class="pub-authors"><strong>J Lopez</strong>, E Vargas, H Arguello</p>
-            <p class="pub-venue">IEEE Transactions on Computational Imaging, 2024</p>
-            <span class="pub-status journal">Journal</span>
-            <div class="pub-links">
-                <a href="https://scholar.google.com/citations?view_op=view_citation&citation_for_view=d1QOBbYAAAAJ:WF54Y9pMv8MC" class="pub-link"><i class="fas fa-link"></i> Publisher</a>
-            </div>
-        </div>
-
-        <div class="publication">
-            <h3 class="pub-title">Learning to Describe Scenes via Privacy-Aware Designed Optical Lens</h3>
-            <p class="pub-authors">P Arguello, <strong>J Lopez</strong>, K Sanchez, C Hinojosa, F Rojas-Morales, H Arguello</p>
-            <p class="pub-venue">IEEE Transactions on Computational Imaging, 2024</p>
-            <span class="pub-status journal">Journal</span>
-        </div>
-
-        <div class="publication first-author">
-            <h3 class="pub-title">Privacy-preserving optics for enhancing protection in face de-identification</h3>
-            <p class="pub-authors"><strong>J Lopez</strong>, C Hinojosa, H Arguello, B Ghanem</p>
-            <p class="pub-venue">IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2024</p>
-            <span class="pub-status conference">Conference</span>
-            <div class="pub-links">
-                <a href="https://openaccess.thecvf.com/content/CVPR2024/html/Lopez_Privacy-Preserving_Optics_for_Enhancing_Protection_in_Face_De-Identification_CVPR_2024_paper.html" class="pub-link"><i class="fas fa-file-pdf"></i> Download Paper</a>
-                <a href="https://arxiv.org/abs/2404.00777" class="pub-link"><i class="fas fa-link"></i> arXiv</a>
-            </div>
-        </div>
-
-        <div class="publication first-author">
-            <h3 class="pub-title">Low-Cost Stereoscopic Optical-Coding Design for Depth Estimation Using End-to-End Optimization</h3>
-            <p class="pub-authors"><strong>J Lopez</strong>, E Vargas, A Jerez, H Arguello</p>
-            <p class="pub-venue">European Conference on Computer Vision Workshops (ECCVW), 2024</p>
-            <span class="pub-status conference">Conference</span>
-            <div class="pub-links">
-                <a href="https://link.springer.com/chapter/10.1007/978-3-031-91838-4_25" class="pub-link"><i class="fas fa-link"></i> Publisher</a>
-            </div>
-        </div>
-
-        <div class="publication">
-            <h3 class="pub-title">Privacy-Preserving Deep Learning Using Deformable Operators for Secure Task Learning</h3>
-            <p class="pub-authors">F Perez, <strong>J Lopez</strong>, H Arguello</p>
-            <p class="pub-venue">IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2024</p>
-            <span class="pub-status conference">Conference</span>
-            <div class="pub-links">
-                <a href="https://ieeexplore.ieee.org/document/10447333" class="pub-link"><i class="fas fa-link"></i> Publisher</a>
-            </div>
-        </div>
-
-        <h3 style="color: var(--text-dark); margin: 2rem 0 1.5rem; font-size: 1.5rem;">2022</h3>
-
-        <div class="publication">
-            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px;">
-                <h3 class="pub-title" style="margin: 0;">
-                    Optics lens design for privacy-preserving scene captioning
-                </h3>
-                <span class="award-badge" style="white-space: nowrap; margin: 0; display: inline-block;">
-                    <i class="fas fa-award"></i> Best Paper Award
-                </span>
-            </div>
-            <p class="pub-authors">P Arguello, <strong>J Lopez</strong>, C Hinojosa, H Arguello</p>
-            <p class="pub-venue">IEEE International Conference on Image Processing (ICIP), 2022</p>
-            <span class="pub-status conference">Conference</span>
-            <div class="pub-links">
-                <a href="https://ieeexplore.ieee.org/document/9897290" class="pub-link"><i class="fas fa-link"></i> Publisher</a>
-            </div>
-        </div>
-
-        <h3 style="color: var(--text-dark); margin: 2rem 0 1.5rem; font-size: 1.5rem;">2021</h3>
-        <div class="publication first-author">
-            <h3 class="pub-title">Efficient subspace clustering of hyperspectral images using similarity-constrained sampling</h3>
-            <p class="pub-authors"><strong>J Lopez</strong>, C Hinojosa, H Arguello</p>
-            <p class="pub-venue">Journal of Applied Remote Sensing, 2021</p>
-            <span class="pub-status journal">Journal</span>
-        </div>
-
-        <div class="publication first-author">
-            <h3 class="pub-title">Fast Subspace Clustering Algorithm with Efficient Similarity-Constrained Sampling for Hyperspectral Images</h3>
-            <p class="pub-authors"><strong>J Lopez</strong>, C Hinojosa, H Arguello</p>
-            <p class="pub-venue">IEEE International Workshop on Machine Learning for Signal Processing (MLSP), 2021</p>
-            <span class="pub-status conference">Conference</span>
-            <div class="pub-links">
-                <a href="https://ieeexplore.ieee.org/document/9596472" class="pub-link"><i class="fas fa-link"></i> Publisher</a>
-            </div>
-        </div>
-
-        <div style="margin-top: 3rem; padding: 2rem; background: var(--bg-light); border-radius: 8px;">
-            <h3 style="color: var(--text-dark); margin-bottom: 1rem;">Citation Metrics</h3>
-            <p style="color: var(--text-light); margin-bottom: 0.5rem;">
-                <strong>Total Citations:</strong> 69 (Google Scholar, October 2026)<br>
-                <strong>h-index:</strong> 5<br>
-                <strong>i10-index:</strong> 3
-            </p>
-            <a href="https://scholar.google.com/citations?user=d1QOBbYAAAAJ" target="_blank"
-               style="color: var(--primary-color); text-decoration: none; font-weight: 600;">
-                View Full Google Scholar Profile →
-            </a>
-        </div>
-    </section>
-
-    <footer>
-        <div class="footer-content">
-            <p>&copy; 2026 Jhon Edinson Lopez Duran. All rights reserved.</p>
-             <p>Last updated: October 2026</p>
+            <p class="footer-meta">&copy; 2026 Jhon Edinson López Durán · Last updated October 2026</p>
         </div>
     </footer>
 

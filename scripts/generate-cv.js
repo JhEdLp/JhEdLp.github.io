@@ -151,13 +151,13 @@ const doc = new Document({
       }),
       new Paragraph({
         spacing: { before: 40, after: 120 },
-        children: [bold("Expected graduation: March 2027  ·  Available to start: April 2027", 21, ACCENT)],
+        children: [bold("Expected graduation: April 2027", 21, ACCENT)],
       }),
 
       // ── EDUCATION ──────────────────────────────────────────────────────────
       sectionHeading("Education"),
       twoCol("2022 – 2027", [
-        p([bold("Ph.D. in Computer Science (expected March 2027)", 22)]),
+        p([bold("Ph.D. in Computer Science (expected April 2027)", 22)]),
         p([normal("Universidad Industrial de Santander (UIS)", 21, ACCENT), normal("  ·  Bucaramanga, Colombia", 20, MED_GRAY)]),
         p([normal("Advisor: Prof. Henry Arguello · Dissertation: Optical Privacy System Design to Enhance Human De-identification", 20, undefined, true)],
           { spacing: { before: 0, after: 60 } }),

@@ -1,200 +1,135 @@
-<!-- projects.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Projects - PhD Student in Computer Science">
-    <title>Projects - Jhon Lopez</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <title>Research · Jhon Lopez</title>
+    <meta name="description" content="Research projects: optical watermarking, privacy-preserving optics, coded apertures, SGA, MambaStyle.">
     <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">Jhon Lopez</a>
-            <button class="nav-toggle" id="nav-toggle">
-                <i class="fas fa-bars"></i>
-            </button>
-            <ul class="nav-menu" id="nav-menu">
+    <nav class="site-nav">
+        <div class="wrap">
+            <a href="index.html" class="brand">Jhon Lopez</a>
+            <ul class="nav-links" id="nav-links">
                 <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Research</a></li>
                 <li><a href="publications.html">Publications</a></li>
-                <li><a href="projects.html" class="active">Projects</a></li>
-                <li><a href="talks.html">Talks & Service</a></li>
-                <li><a href="education.html">Education</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="files/Jhon_Lopez_CV.pdf" target="_blank" rel="noopener">CV</a></li>
             </ul>
+            <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme"></button>
+            <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
         </div>
     </nav>
 
-    <!-- Research Section -->
-    <section class="page-section">
-        <h2 class="section-title">Projects</h2>
-        
-        <p style="color: var(--text-light); margin-bottom: 3rem; max-width: 800px;">
-            My research combines optics and deep learning to build vision systems that protect privacy and authenticity
-            at capture time, and more recently LLM agents for educational video synthesis. Each project below is backed by
-            published work; see <a href="publications.html" style="color: var(--primary-color);">Publications</a> for the full list.
-        </p>
-
-        <div class="projects-grid">
-            <div class="project-card">
-                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                    <i class="fas fa-draw-polygon" style="font-size: 2rem; color: var(--primary-color);"></i>
-                    <h3>SGA: Geometric Verification for Educational Video Synthesis</h3>
-                </div>
-                <p>
-                    A plug-and-play module that intercepts LLM-generated Manim animation code, extracts a symbolic
-                    scene graph via partial execution, and applies targeted corrections when spatial overlaps are
-                    detected — all before a single frame is rendered.
+    <main>
+        <header class="hero page-hero">
+            <div class="wrap">
+                <div class="eyebrow">Research</div>
+                <h1>Projects</h1>
+                <p class="hero-pitch">
+                    My research combines optics and deep learning to build cameras that protect privacy and authenticity at capture time,
+                    and more recently LLM agents and generative models for editing and verifying visual content.
+                    Every project below is backed by a paper; see <a href="publications.html">Publications</a> for the full list.
                 </p>
-                <p><strong>Key Contributions:</strong></p>
-                <ul style="color: var(--text-light); margin-left: 1.5rem; margin-bottom: 1rem;">
-                    <li>Introduces the Manim Visual Quality Score (MVQS), a rendering-free proxy for spatial integrity</li>
-                    <li>Peak MVQS of 73.11 (Code2Video + GPT-5.1), a 16.1% relative improvement over the raw baseline</li>
-                    <li>Improves MVQS in 7 of 8 backbone × pipeline configurations on the MMMC-Code benchmark</li>
-                    <li>Accepted at EMNLP 2026 (arXiv 2607.18116)</li>
-                </ul>
-                <div class="project-tags">
-                    <span class="project-tag">LLM Agents</span>
-                    <span class="project-tag">Video Synthesis</span>
-                    <span class="project-tag">Geometric Verification</span>
-                    <span class="project-tag">Educational AI</span>
-                </div>
-                <div style="margin-top: 1rem;">
-                    <a href="projects/sga/" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">
-                        <i class="fas fa-external-link-alt"></i> Project Page
-                    </a>
+            </div>
+        </header>
+
+        <section class="section">
+            <div class="wrap">
+                <div class="research-grid">
+                <article class="rcard">
+                    <div class="rcard-media"><img src="images/research/nowa.jpg" alt="NOWA pipeline: a phase mask in the camera embeds a null-space watermark used to localize tampering" loading="lazy"></div>
+                    <div class="rcard-body">
+                        <div class="rcard-badges"><span class="badge gold">CVPR 2026 · Oral</span><span class="badge gray">Rice University</span></div>
+                        <h3>NOWA: Null-space Optical Watermark</h3>
+                        <p>A phase mask in the camera aperture hides a watermark in the null space of the optics: invisible in the photo, but it fingerprints the capture and localizes tampering. Validated on a prototype camera.</p>
+                        <div class="rcard-links"><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Vargas_NOWA_Null-space_Optical_Watermark_for_Invisible_Capture_Fingerprinting_and_Tamper_CVPR_2026_paper.pdf" target="_blank" rel="noopener">Paper →</a><a href="https://arxiv.org/abs/2512.22501" target="_blank" rel="noopener">arXiv →</a></div>
+                    </div>
+                </article>
+                <article class="rcard">
+                    <div class="rcard-media"><img src="images/research/priv.jpg" alt="Traditional camera versus privacy-preserving camera with an optimized phase mask" loading="lazy"></div>
+                    <div class="rcard-body">
+                        <div class="rcard-badges"><span class="badge violet">CVPR 2024</span><span class="badge green">First author</span></div>
+                        <h3>Privacy-Preserving Optics for Face De-identification</h3>
+                        <p>Camera optics learned jointly with a network so that identity is removed at capture time, before the image is digitized, while the image stays useful for downstream vision. Core of my PhD.</p>
+                        <ul>
+                            <li>CVPR 2024 (first author)</li>
+                            <li>Learning to Describe Scenes via Privacy-Aware Designed Optical Lens, IEEE TCI 2024</li>
+                            <li>Optics lens design for privacy-preserving scene captioning, ICIP 2022 Best Paper</li>
+                        </ul>
+                        <div class="rcard-links"><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Lopez_Privacy-Preserving_Optics_for_Enhancing_Protection_in_Face_De-Identification_CVPR_2024_paper.html" target="_blank" rel="noopener">Paper →</a><a href="https://arxiv.org/abs/2404.00777" target="_blank" rel="noopener">arXiv →</a></div>
+                    </div>
+                </article>
+                <article class="rcard">
+                    <div class="rcard-media"><img src="projects/sga/assets/figs/teaser.jpg" alt="SGA overview: symbolic geometric verification of LLM-generated animation code" loading="lazy"></div>
+                    <div class="rcard-body">
+                        <div class="rcard-badges"><span class="badge violet">EMNLP 2026</span><span class="badge green">First author</span></div>
+                        <h3>SGA: Geometric Verification for Educational Video</h3>
+                        <p>A plug-and-play agent that checks LLM-generated Manim code for spatial overlaps on a symbolic scene graph and fixes them before rendering. Raters preferred it over the raw output in 84% of comparisons.</p>
+                        <div class="rcard-links"><a href="projects/sga/">Project page →</a><a href="https://arxiv.org/abs/2607.18116" target="_blank" rel="noopener">arXiv →</a></div>
+                    </div>
+                </article>
+                <article class="rcard">
+                    <div class="rcard-media placeholder"><i class="fas fa-layer-group"></i><span>paper under review</span></div>
+                    <div class="rcard-body">
+                        <div class="rcard-badges"><span class="badge gray">Under review · IEEE TPAMI</span><span class="badge green">First author</span></div>
+                        <h3>DepthShield: Optical Depth Encoding</h3>
+                        <p>The camera optically encodes scene depth into every photo, so edits that break depth consistency can be detected. Built and calibrated on a phase-mask prototype at Rice University.</p>
+                        <div class="rcard-links"></div>
+                    </div>
+                </article>
+                <article class="rcard">
+                    <div class="rcard-media"><img src="images/research/mamba.jpg" alt="MambaStyle inversion and editing results on faces and cars" loading="lazy"></div>
+                    <div class="rcard-body">
+                        <div class="rcard-badges"><span class="badge gray">arXiv 2025</span><span class="badge green">First author</span></div>
+                        <h3>MambaStyle: Efficient StyleGAN Inversion</h3>
+                        <p>A single-stage encoder built on vision state-space models for real-image inversion and editing, with fewer parameters and faster inference than state-of-the-art encoders.</p>
+                        <div class="rcard-links"><a href="https://arxiv.org/abs/2505.15822" target="_blank" rel="noopener">arXiv →</a></div>
+                    </div>
+                </article>
+                <article class="rcard">
+                    <div class="rcard-media"><img src="images/research/depth.jpg" alt="Learned color-coded apertures mounted on camera lenses" loading="lazy"></div>
+                    <div class="rcard-body">
+                        <div class="rcard-badges"><span class="badge violet">IEEE TCI 2024</span><span class="badge violet">ECCV 2024 Workshops</span></div>
+                        <h3>Coded Apertures for Depth Estimation</h3>
+                        <p>Color and binary coded apertures learned end-to-end with a depth network, recovering depth from a single coded image or a low-cost stereo pair, tested on lab prototypes.</p>
+                        <div class="rcard-links"><a href="https://arxiv.org/abs/2309.08033" target="_blank" rel="noopener">TCI paper →</a><a href="https://link.springer.com/chapter/10.1007/978-3-031-91838-4_25" target="_blank" rel="noopener">ECCVW paper →</a></div>
+                    </div>
+                </article>
                 </div>
             </div>
+        </section>
 
-            <div class="project-card">
-                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                    <i class="fas fa-fingerprint" style="font-size: 2rem; color: var(--primary-color);"></i>
-                    <h3>NOWA: Null-space Optical Watermarking</h3>
-                </div>
-                <p>
-                    A hybrid optical-digital framework for image authenticity. A phase mask in the camera aperture embeds a watermark in the null space of the imaging operator, so it stays invisible in the captured image; a Null-Space Network reconstructs the image while preserving the signature and localizes tampering. Developed during my on-site research internships at Rice University (Computational Imaging Lab).
-                </p>
-                <p><strong>Outputs:</strong></p>
-                <ul style="color: var(--text-light); margin-left: 1.5rem; margin-bottom: 1rem;">
-                    <li>Oral presentation at CVPR 2026</li>
-                    <li>Validated in simulation and with a prototype camera</li>
-                </ul>
-                <div class="project-tags">
-                    <span class="project-tag">Computational Imaging</span>
-                    <span class="project-tag">Optical Watermarking</span>
-                    <span class="project-tag">Image Authenticity</span>
-                    <span class="project-tag">Tamper Localization</span>
-                </div>
-                <div style="margin-top: 1rem;">
-                    <a href="https://arxiv.org/abs/2512.22501" target="_blank" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">
-                        <i class="fas fa-external-link-alt"></i> arXiv
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                    <i class="fas fa-eye-slash" style="font-size: 2rem; color: var(--primary-color);"></i>
-                    <h3>Privacy-Preserving Optics</h3>
-                </div>
-                <p>
-                    The core of my PhD: designing camera optics end-to-end with deep networks so that sensitive information, such as identity, is removed at capture time, before the image is digitized, while the images remain useful for downstream vision tasks.
-                </p>
-                <p><strong>Outputs:</strong></p>
-                <ul style="color: var(--text-light); margin-left: 1.5rem; margin-bottom: 1rem;">
-                    <li>Privacy-preserving optics for face de-identification (CVPR 2024)</li>
-                    <li>Learning to Describe Scenes via Privacy-Aware Designed Optical Lens (IEEE TCI 2024)</li>
-                    <li>Optics lens design for privacy-preserving scene captioning (ICIP 2022, Best Paper Award)</li>
-                </ul>
-                <div class="project-tags">
-                    <span class="project-tag">Privacy-Preserving Optics</span>
-                    <span class="project-tag">End-to-End Optimization</span>
-                    <span class="project-tag">De-identification</span>
-                    <span class="project-tag">Computational Imaging</span>
-                </div>
-                <div style="margin-top: 1rem;">
-                    <a href="https://openaccess.thecvf.com/content/CVPR2024/html/Lopez_Privacy-Preserving_Optics_for_Enhancing_Protection_in_Face_De-Identification_CVPR_2024_paper.html" target="_blank" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">
-                        <i class="fas fa-external-link-alt"></i> CVPR 2024 paper
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                    <i class="fas fa-magic" style="font-size: 2rem; color: var(--primary-color);"></i>
-                    <h3>MambaStyle: Efficient StyleGAN Inversion</h3>
-                </div>
-                <p>
-                    A single-stage encoder for StyleGAN inversion and editing built on vision state-space models (VSSMs). It balances inversion accuracy, editing quality and efficiency, with fewer parameters and faster inference than state-of-the-art encoders.
-                </p>
-                <p><strong>Outputs:</strong></p>
-                <ul style="color: var(--text-light); margin-left: 1.5rem; margin-bottom: 1rem;">
-                    <li>Preprint on arXiv (2505.15822), with KAUST</li>
-                </ul>
-                <div class="project-tags">
-                    <span class="project-tag">Generative Models</span>
-                    <span class="project-tag">StyleGAN Inversion</span>
-                    <span class="project-tag">State-Space Models</span>
-                    <span class="project-tag">Image Editing</span>
-                </div>
-                <div style="margin-top: 1rem;">
-                    <a href="https://arxiv.org/abs/2505.15822" target="_blank" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">
-                        <i class="fas fa-external-link-alt"></i> arXiv
-                    </a>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
-                    <i class="fas fa-cube" style="font-size: 2rem; color: var(--primary-color);"></i>
-                    <h3>Optical Coding for Depth Estimation</h3>
-                </div>
-                <p>
-                    Learned optical encoders, jointly optimized with a reconstruction network, that recover scene depth from coded measurements: a color-coded aperture for single-image depth and a low-cost stereoscopic optical-coding design.
-                </p>
-                <p><strong>Outputs:</strong></p>
-                <ul style="color: var(--text-light); margin-left: 1.5rem; margin-bottom: 1rem;">
-                    <li>Depth estimation from a single optical encoded image using a learned colored-coded aperture (IEEE TCI 2024)</li>
-                    <li>Low-Cost Stereoscopic Optical-Coding Design for Depth Estimation (ECCV 2024 Workshops)</li>
-                </ul>
-                <div class="project-tags">
-                    <span class="project-tag">Coded Apertures</span>
-                    <span class="project-tag">Depth Estimation</span>
-                    <span class="project-tag">End-to-End Optimization</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Collaborations Section -->
-        <div style="margin-top: 4rem;">
-            <h3 style="color: var(--text-dark); margin-bottom: 1.5rem; font-size: 1.5rem;">Collaborations</h3>
-            <div style="background: var(--bg-light); padding: 2rem; border-radius: 8px;">
-                <ul style="color: var(--text-light); margin-left: 1.5rem;">
-                    <li><strong>HDSP Group, Universidad Industrial de Santander</strong> (Colombia) - Primary affiliation, Prof. Henry Arguello</li>
-                    <li><strong>KAUST</strong> (Saudi Arabia) - Prof. Bernard Ghanem and Dr. Carlos Hinojosa (SGA, MambaStyle, CVPR 2024)</li>
-                    <li><strong>Rice University</strong> (USA) - Computational Imaging Lab, Prof. Ashok Veeraraghavan (NOWA)</li>
+        <section class="section">
+            <div class="wrap">
+                <div class="section-head"><div><div class="eyebrow">People</div><h2>Collaborations</h2></div></div>
+                <ul class="plain-list">
+                    <li><span>UIS</span><span><strong>HDSP Group</strong>, Universidad Industrial de Santander (Colombia). Primary affiliation, Prof. Henry Arguello.</span></li>
+                    <li><span>KAUST</span><span><strong>KAUST</strong> (Saudi Arabia). Prof. Bernard Ghanem and Dr. Carlos Hinojosa: SGA, MambaStyle, CVPR 2024.</span></li>
+                    <li><span>Rice</span><span><strong>Rice University</strong> (USA). Computational Imaging Lab, Prof. Ashok Veeraraghavan: NOWA, DepthShield.</span></li>
                 </ul>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <p>&copy; 2026 Jhon Edinson Lopez Duran. All rights reserved.</p>
-            <p>Last updated: October 2026</p>
+    <footer class="site-footer" id="contact">
+        <div class="wrap">
+            <div class="footer-links">
+                <a href="mailto:jhon2208456@correo.uis.edu.co"><i class="fas fa-envelope"></i> jhon2208456@correo.uis.edu.co</a>
+                <a href="https://scholar.google.com/citations?user=d1QOBbYAAAAJ" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i> Scholar</a>
+                <a href="https://github.com/JhEdLp" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://linkedin.com/in/jhon-lopez-cs" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="https://x.com/Jhon__98__" target="_blank" rel="noopener"><i class="fab fa-x-twitter"></i> X</a>
+            </div>
+            <p class="footer-meta">&copy; 2026 Jhon Edinson López Durán · Last updated October 2026</p>
         </div>
     </footer>
-
-    <!-- Scroll to top button -->
-    <button class="scroll-top" id="scroll-top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
 
     <script src="js/main.js"></script>
 </body>

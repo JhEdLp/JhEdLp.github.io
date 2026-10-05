@@ -4,14 +4,15 @@ Sitio web académico/personal de Jhon Edinson López Durán (PhD student, UIS / 
 
 ## Estructura
 
-- `index.html`, `about.html`, `publications.html`, `projects.html`, `talks.html`, `education.html`, `contact.html` — páginas del sitio.
-  - `publications.html` es la única fuente de verdad de papers (journals + conference papers + preprints, cada uno con badge de tipo). Papers de conferencia NO van en `talks.html`.
-  - `talks.html` (antes `conferences.html`) es solo charlas invitadas, seminarios y conference service — no papers.
-  - `projects.html` (antes `research.html`) son las tarjetas de proyecto; un proyecto con página propia vive en `projects/<slug>/` (ver `projects/sga/`) y se enlaza desde su tarjeta.
+- `index.html` — homepage con casi todo el contenido: hero, highlights, selected research, news, experiencia/educación, awards y service. Diseñado para reclutadores de industria (research roles) y lectores académicos.
+- `projects.html` (label "Research" en el nav) — tarjetas de proyecto con figura del paper; un proyecto con página propia vive en `projects/<slug>/` (ver `projects/sga/`).
+- `publications.html` — única fuente de verdad de papers (journal, conference, workshop, preprint, under review), agrupados por año; barra azul = primer autor.
+- `about.html`, `education.html`, `talks.html`, `contact.html` — solo redirects a secciones de `index.html` (se mantienen para no romper enlaces viejos).
+- Nav en todas las páginas: Home · Research · Publications · CV (PDF). Tema claro/oscuro vía `data-theme` en `<html>` (script inline en `<head>` + `js/main.js`, clave `theme` en localStorage).
 - `css/style.css` — hoja de estilos única.
-- `js/main.js` — menú móvil, scroll effects, animaciones.
-- `images/` — assets del sitio.
-- `files/Jhon_Lopez_CV.pdf` — CV descargable, enlazado desde `index.html` y `contact.html`.
+- `js/main.js` — toggle de tema, menú móvil, link activo del nav.
+- `images/` — assets del sitio; `images/research/` tiene las figuras de los papers usadas en las tarjetas.
+- `files/Jhon_Lopez_CV.pdf` — CV descargable, enlazado desde el nav (CV) y el hero de `index.html`.
 - `projects/sga/` — página dedicada del proyecto SGA (ver su propio nav/footer con estilo alineado al sitio principal).
 
 ## Generación del CV

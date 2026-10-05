@@ -1,151 +1,233 @@
-<!-- index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="PhD Student in Computer Science specializing in Computer Vision, Privacy Preserving, and Image Authenticity">
-    <meta name="keywords" content="Computer Vision, Privacy Preserving, Image Authenticity, PhD, Computer Science">
-    <title>Jhon Lopez - PhD Student in Computer Science</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="css/style.css">
+    <title>Jhon Edinson López Durán · Computational Imaging Research</title>
+    <meta name="description" content="Ph.D. candidate working on learned camera optics for privacy and image authenticity, and on generative models. CVPR 2026 Oral, CVPR 2024, EMNLP 2026.">
     <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="nav-container">
-            <a href="index.html" class="nav-logo">Jhon Lopez</a>
-            <button class="nav-toggle" id="nav-toggle">
-                <i class="fas fa-bars"></i>
-            </button>
-            <ul class="nav-menu" id="nav-menu">
-                <li><a href="index.html" class="active">Home</a></li>
-                <li><a href="about.html">About</a></li>
+    <nav class="site-nav">
+        <div class="wrap">
+            <a href="index.html" class="brand">Jhon Lopez</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="projects.html">Research</a></li>
                 <li><a href="publications.html">Publications</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="talks.html">Talks & Service</a></li>
-                <li><a href="education.html">Education</a></li>
-                <li><a href="contact.html">Contact</a></li>
+                <li><a href="files/Jhon_Lopez_CV.pdf" target="_blank" rel="noopener">CV</a></li>
             </ul>
+            <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme"></button>
+            <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-container">
-            <img src="images/Photo.jpg" alt="Profile Photo" class="hero-image">
-            <div class="hero-content">
-                <h1>Jhon Edinson Lopez Duran</h1>
-                <p class="hero-subtitle">PhD Student in Computer Science</p>
-                <p class="hero-subtitle">Universidad Industrial de Santander</p>
-                <p class="hero-description">
-                    I am a PhD student working on cutting-edge research in computer vision and privacy-preserving technologies. 
-                    My research focuses on developing robust methods for image authenticity verification while maintaining user privacy.
-                </p>
-                <div class="research-tags">
-                    <span class="tag">Computer Vision</span>
-                    <span class="tag">Privacy Preserving</span>
-                    <span class="tag">Image Authenticity</span>
-                    <span class="tag">Deep Learning</span>
-                    <span class="tag">Machine Learning</span>
+    <main>
+        <header class="hero">
+            <div class="wrap">
+                <div class="hero-grid">
+                    <div>
+                        <h1>Jhon Edinson López Durán</h1>
+                        <p class="hero-role">Ph.D. Candidate in Computer Science · Universidad Industrial de Santander · expected graduation April 2027</p>
+                        <p class="hero-pitch">
+                            I design <strong>cameras where optics and algorithms are learned together</strong>, and build the prototypes to test them,
+                            to protect privacy and verify image authenticity at capture time. I also work on
+                            <strong>generative models</strong> for image editing and on verifying AI-generated video.
+                        </p>
+                        <div class="hero-actions">
+                            <a class="btn primary" href="files/Jhon_Lopez_CV.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> CV</a>
+                            <a class="btn" href="mailto:jhon2208456@correo.uis.edu.co"><i class="fas fa-envelope"></i> Email</a>
+                            <a class="btn" href="https://scholar.google.com/citations?user=d1QOBbYAAAAJ" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i> Scholar</a>
+                            <a class="btn" href="https://github.com/JhEdLp" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                            <a class="btn" href="https://linkedin.com/in/jhon-lopez-cs" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                        </div>
+                    </div>
+                    <img class="hero-photo" src="images/Photo.jpg" alt="Jhon Edinson López Durán">
                 </div>
-                <div class="social-links">
-                    <a href="files/Jhon_Lopez_CV.pdf" class="social-link" download>
-                        <i class="fas fa-file-pdf"></i> CV
-                    </a>
-                    <a href="mailto:jhon2208456@correo.uis.edu.co" class="social-link">
-                        <i class="fas fa-envelope"></i> Email
-                    </a>
-                    <a href="https://github.com/JhEdLp" class="social-link" target="_blank">
-                        <i class="fab fa-github"></i> GitHub
-                    </a>
-                    <a href="https://scholar.google.com/citations?user=d1QOBbYAAAAJ" class="social-link" target="_blank">
-                        <i class="fas fa-graduation-cap"></i> Scholar
-                    </a>
-                    <a href="https://linkedin.com/in/jhon-lopez-cs" class="social-link" target="_blank">
-                        <i class="fab fa-linkedin"></i> LinkedIn
-                    </a>
+
+                <div class="highlights">
+                    <div class="highlight"><b>CVPR 2026</b><span>Oral · NOWA</span></div>
+                    <div class="highlight"><b>CVPR 2024</b><span>First author</span></div>
+                    <div class="highlight"><b>EMNLP 2026</b><span>First author · SGA</span></div>
+                    <div class="highlight"><b>ICIP 2022</b><span>Best Paper Award</span></div>
+                    <div class="highlight"><b>69 citations</b><span>h-index 5 · Google Scholar</span></div>
                 </div>
             </div>
-        </div>
-    </section>
+        </header>
 
-    <!-- Quick Overview Section -->
-    <section class="overview-section">
-        <div class="container">
-            <div class="overview-grid">
-                <div class="overview-card">
-                    <div class="overview-icon">
-                        <i class="fas fa-graduation-cap"></i>
-                    </div>
-                    <h3>Research Focus</h3>
-                    <p>Computer Vision, Privacy-Preserving ML, and Image Authenticity Detection</p>
-                    <a href="projects.html" class="card-link">View Projects →</a>
+        <section class="section" id="research">
+            <div class="wrap">
+                <div class="section-head">
+                    <div><div class="eyebrow">Selected research</div><h2>What I work on</h2></div>
+                    <a class="more" href="projects.html">All research →</a>
                 </div>
-                
-                <div class="overview-card">
-                    <div class="overview-icon">
-                        <i class="fas fa-book"></i>
+                <div class="research-grid">
+                <article class="rcard">
+                    <div class="rcard-media"><img src="images/research/nowa.jpg" alt="NOWA pipeline: a phase mask in the camera embeds a null-space watermark used to localize tampering" loading="lazy"></div>
+                    <div class="rcard-body">
+                        <div class="rcard-badges"><span class="badge gold">CVPR 2026 · Oral</span><span class="badge gray">Rice University</span></div>
+                        <h3>NOWA: Null-space Optical Watermark</h3>
+                        <p>A phase mask in the camera aperture hides a watermark in the null space of the optics: invisible in the photo, but it fingerprints the capture and localizes tampering. Validated on a prototype camera.</p>
+                        <div class="rcard-links"><a href="https://openaccess.thecvf.com/content/CVPR2026/papers/Vargas_NOWA_Null-space_Optical_Watermark_for_Invisible_Capture_Fingerprinting_and_Tamper_CVPR_2026_paper.pdf" target="_blank" rel="noopener">Paper →</a><a href="https://arxiv.org/abs/2512.22501" target="_blank" rel="noopener">arXiv →</a></div>
                     </div>
-                    <h3>Publications</h3>
-                    <p>10 peer-reviewed papers, including CVPR 2024 and 2026 (Oral), EMNLP 2026 and IEEE TCI</p>
-                    <a href="publications.html" class="card-link">View Publications →</a>
-                </div>
-                
-                <div class="overview-card">
-                    <div class="overview-icon">
-                        <i class="fas fa-users"></i>
+                </article>
+                <article class="rcard">
+                    <div class="rcard-media"><img src="images/research/priv.jpg" alt="Traditional camera versus privacy-preserving camera with an optimized phase mask" loading="lazy"></div>
+                    <div class="rcard-body">
+                        <div class="rcard-badges"><span class="badge violet">CVPR 2024</span><span class="badge green">First author</span></div>
+                        <h3>Privacy-Preserving Optics for Face De-identification</h3>
+                        <p>Camera optics learned jointly with a network so that identity is removed at capture time, before the image is digitized, while the image stays useful for downstream vision. Core of my PhD.</p>
+                        <div class="rcard-links"><a href="https://openaccess.thecvf.com/content/CVPR2024/html/Lopez_Privacy-Preserving_Optics_for_Enhancing_Protection_in_Face_De-Identification_CVPR_2024_paper.html" target="_blank" rel="noopener">Paper →</a><a href="https://arxiv.org/abs/2404.00777" target="_blank" rel="noopener">arXiv →</a></div>
                     </div>
-                    <h3>Research Group</h3>
-                    <p>HDSP Group at Universidad Industrial de Santander</p>
-                    <a href="about.html" class="card-link">Learn More →</a>
+                </article>
+                <article class="rcard">
+                    <div class="rcard-media"><img src="projects/sga/assets/figs/teaser.jpg" alt="SGA overview: symbolic geometric verification of LLM-generated animation code" loading="lazy"></div>
+                    <div class="rcard-body">
+                        <div class="rcard-badges"><span class="badge violet">EMNLP 2026</span><span class="badge green">First author</span></div>
+                        <h3>SGA: Geometric Verification for Educational Video</h3>
+                        <p>A plug-and-play agent that checks LLM-generated Manim code for spatial overlaps on a symbolic scene graph and fixes them before rendering. Raters preferred it over the raw output in 84% of comparisons.</p>
+                        <div class="rcard-links"><a href="projects/sga/">Project page →</a><a href="https://arxiv.org/abs/2607.18116" target="_blank" rel="noopener">arXiv →</a></div>
+                    </div>
+                </article>
+                <article class="rcard">
+                    <div class="rcard-media placeholder"><i class="fas fa-layer-group"></i><span>paper under review</span></div>
+                    <div class="rcard-body">
+                        <div class="rcard-badges"><span class="badge gray">Under review · IEEE TPAMI</span><span class="badge green">First author</span></div>
+                        <h3>DepthShield: Optical Depth Encoding</h3>
+                        <p>The camera optically encodes scene depth into every photo, so edits that break depth consistency can be detected. Built and calibrated on a phase-mask prototype at Rice University.</p>
+                        <div class="rcard-links"></div>
+                    </div>
+                </article>
+                <article class="rcard">
+                    <div class="rcard-media"><img src="images/research/mamba.jpg" alt="MambaStyle inversion and editing results on faces and cars" loading="lazy"></div>
+                    <div class="rcard-body">
+                        <div class="rcard-badges"><span class="badge gray">arXiv 2025</span><span class="badge green">First author</span></div>
+                        <h3>MambaStyle: Efficient StyleGAN Inversion</h3>
+                        <p>A single-stage encoder built on vision state-space models for real-image inversion and editing, with fewer parameters and faster inference than state-of-the-art encoders.</p>
+                        <div class="rcard-links"><a href="https://arxiv.org/abs/2505.15822" target="_blank" rel="noopener">arXiv →</a></div>
+                    </div>
+                </article>
+                <article class="rcard">
+                    <div class="rcard-media"><img src="images/research/depth.jpg" alt="Learned color-coded apertures mounted on camera lenses" loading="lazy"></div>
+                    <div class="rcard-body">
+                        <div class="rcard-badges"><span class="badge violet">IEEE TCI 2024</span><span class="badge violet">ECCV 2024 Workshops</span></div>
+                        <h3>Coded Apertures for Depth Estimation</h3>
+                        <p>Color and binary coded apertures learned end-to-end with a depth network, recovering depth from a single coded image or a low-cost stereo pair, tested on lab prototypes.</p>
+                        <div class="rcard-links"><a href="https://arxiv.org/abs/2309.08033" target="_blank" rel="noopener">TCI paper →</a><a href="https://link.springer.com/chapter/10.1007/978-3-031-91838-4_25" target="_blank" rel="noopener">ECCVW paper →</a></div>
+                    </div>
+                </article>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Recent News Section -->
-    <section class="news-section">
-        <div class="container">
-            <h2 class="section-title">Recent News</h2>
-            <div class="news-list">
-                <div class="news-item">
-                    <span class="news-date">Aug 2026</span>
-                    <p><strong>SGA</strong> accepted at <strong>EMNLP 2026</strong> (Budapest, Oct 24–29). <a href="projects/sga/">Project page</a></p>
-                </div>
-                <div class="news-item">
-                    <span class="news-date">Jul 2026</span>
-                    <p>SGA: Plug&amp;Play Geometric Verification for Educational Video Synthesis released on <a href="https://arxiv.org/abs/2607.18116" target="_blank">arXiv</a>, work done with KAUST</p>
-                </div>
-                <div class="news-item">
-                    <span class="news-date">Jun 2026</span>
-                    <p><strong>NOWA</strong> presented as an <strong>Oral</strong> at CVPR 2026 (Session 1B: Visual Security, Denver, CO)</p>
-                </div>
-                <div class="news-item">
-                    <span class="news-date">Feb 2026</span>
-                    <p>NOWA: Null-space Optical Watermark accepted at <strong>CVPR 2026</strong> as an Oral presentation</p>
-                </div>
-                <div class="news-item">
-                    <span class="news-date">May 2025</span>
-                    <p>MambaStyle: Efficient StyleGAN Inversion with State-Space Models released on <a href="https://arxiv.org/abs/2505.15822" target="_blank">arXiv</a></p>
+        <section class="section" id="news">
+            <div class="wrap">
+                <div class="section-head"><div><div class="eyebrow">News</div><h2>Recent updates</h2></div></div>
+                <ul class="news">
+                    <li><time>Aug 2026</time><p><strong>SGA</strong> accepted at <strong>EMNLP 2026</strong> (Budapest, Oct 24–29). <a href="projects/sga/">Project page</a></p></li>
+                    <li><time>Jul 2026</time><p>SGA released on <a href="https://arxiv.org/abs/2607.18116" target="_blank" rel="noopener">arXiv</a>, in collaboration with KAUST.</p></li>
+                    <li><time>Jun 2026</time><p><strong>NOWA</strong> presented as an <strong>Oral</strong> at CVPR 2026 (Session 1B: Visual Security, Denver).</p></li>
+                    <li><time>Feb 2026</time><p>NOWA accepted at <strong>CVPR 2026</strong> as an Oral presentation.</p></li>
+                    <li><time>May 2025</time><p>MambaStyle released on <a href="https://arxiv.org/abs/2505.15822" target="_blank" rel="noopener">arXiv</a>.</p></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section" id="experience">
+            <div class="wrap">
+                <div class="section-head"><div><div class="eyebrow">Background</div><h2>Experience &amp; education</h2></div></div>
+                <div class="two-col">
+                    <div>
+                        <h3 class="col-title">Research experience</h3>
+                        <ul class="timeline">
+                            <li>
+                                <h4>Research Intern (on-site, two stays)</h4>
+                                <div class="where">Rice University · Computational Imaging Lab</div>
+                                <div class="when">Houston, TX · most recently Apr – Oct 2025 · Prof. Ashok Veeraraghavan</div>
+                                <p class="note">Proposed DepthShield (under review, TPAMI) and co-developed NOWA (CVPR 2026 Oral). Built and calibrated the phase-mask prototypes for both.</p>
+                            </li>
+                            <li>
+                                <h4>Research Intern (virtual)</h4>
+                                <div class="where">KAUST</div>
+                                <div class="when">Prof. Bernard Ghanem · Dr. Carlos Hinojosa</div>
+                                <p class="note">SGA (EMNLP 2026) and MambaStyle.</p>
+                            </li>
+                            <li>
+                                <h4>Graduate Researcher</h4>
+                                <div class="where">HDSP Group · Universidad Industrial de Santander</div>
+                                <div class="when">2020 – present · Prof. Henry Arguello</div>
+                                <p class="note">Learned coded apertures, lenses and networks for depth, scene captioning and face de-identification, with coded-aperture, stereo and deformable-mirror lab setups.</p>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="col-title">Education</h3>
+                        <ul class="timeline">
+                            <li>
+                                <h4>Ph.D. in Computer Science</h4>
+                                <div class="where">Universidad Industrial de Santander</div>
+                                <div class="when">2022 – 2027 · expected graduation April 2027</div>
+                                <p class="note">Thesis: <em>Optical Privacy System Design to Enhance Human De-identification</em>. Advisor: Prof. Henry Arguello.</p>
+                            </li>
+                            <li>
+                                <h4>M.Sc. in Computer Science</h4>
+                                <div class="where">Universidad Industrial de Santander</div>
+                                <div class="when">2020 – 2022</div>
+                            </li>
+                            <li>
+                                <h4>B.Sc. in Computer Science</h4>
+                                <div class="where">Universidad Industrial de Santander</div>
+                                <div class="when">2015 – 2020</div>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="footer-content">
-            <p>&copy; 2026 Jhon Edinson Lopez Duran. All rights reserved.</p>
-            <p>Last updated: October 2026</p>
+        <section class="section" id="awards">
+            <div class="wrap">
+                <div class="two-col">
+                    <div>
+                        <div class="section-head"><div><div class="eyebrow">Recognition</div><h2>Awards &amp; fellowships</h2></div></div>
+                        <ul class="plain-list">
+                            <li><span>2026</span><span><strong>Oral presentation</strong>, CVPR 2026 (NOWA)</span></li>
+                            <li><span>2022</span><span><strong>Best Paper Award</strong>, IEEE ICIP 2022</span></li>
+                            <li><span>2023 – 2026</span><span><strong>Merit-Based Doctoral Fellowship</strong>, Universidad Industrial de Santander</span></li>
+                            <li><span>2020 – 2022</span><span><strong>Merit-Based Graduate Fellowship</strong>, Universidad Industrial de Santander</span></li>
+                            <li><span>2015 – 2020</span><span><strong>Ser Pilo Paga Scholarship</strong>, ICETEX (national merit scholarship)</span></li>
+                        </ul>
+                    </div>
+                    <div id="service">
+                        <div class="section-head"><div><div class="eyebrow">Community</div><h2>Service &amp; talks</h2></div></div>
+                        <ul class="plain-list">
+                            <li><span>Reviewer</span><span>CVPR, ICCV, ECCV, IEEE TPAMI, IEEE TCI</span></li>
+                            <li><span>Oct 2026</span><span><strong>EMNLP 2026</strong>, Budapest: <a href="projects/sga/">SGA</a></span></li>
+                            <li><span>Jun 2026</span><span><strong>CVPR 2026</strong>, Denver: NOWA (Oral)</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <div class="wrap">
+            <div class="footer-links">
+                <a href="mailto:jhon2208456@correo.uis.edu.co"><i class="fas fa-envelope"></i> jhon2208456@correo.uis.edu.co</a>
+                <a href="https://scholar.google.com/citations?user=d1QOBbYAAAAJ" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i> Scholar</a>
+                <a href="https://github.com/JhEdLp" target="_blank" rel="noopener"><i class="fab fa-github"></i> GitHub</a>
+                <a href="https://linkedin.com/in/jhon-lopez-cs" target="_blank" rel="noopener"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                <a href="https://x.com/Jhon__98__" target="_blank" rel="noopener"><i class="fab fa-x-twitter"></i> X</a>
+            </div>
+            <p class="footer-meta">&copy; 2026 Jhon Edinson López Durán · Last updated October 2026</p>
         </div>
     </footer>
-
-    <!-- Scroll to top button -->
-    <button class="scroll-top" id="scroll-top">
-        <i class="fas fa-arrow-up"></i>
-    </button>
 
     <script src="js/main.js"></script>
 </body>
