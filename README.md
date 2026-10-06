@@ -1,6 +1,6 @@
 # jhedlp.github.io
 
-Personal research website of Jhon Edinson López Durán, served by GitHub Pages from `main`.
+Personal research website of Jhon Edinson Lopez Duran, served by GitHub Pages from `main`.
 Plain static HTML/CSS/JS, no build step: edit the files and push.
 
 - `index.html`, `projects.html` (Research), `publications.html`: main pages.
