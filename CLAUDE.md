@@ -1,6 +1,6 @@
 # JhEdLp.github.io
 
-Sitio web académico/personal de Jhon Edinson López Durán (PhD student, UIS / grupo HDSP), publicado con GitHub Pages. Sitio estático puro: sin framework, sin build step para el sitio en sí.
+Sitio web académico/personal de Jhon Edinson Lopez Duran (PhD student, UIS / grupo HDSP), publicado con GitHub Pages. Sitio estático puro: sin framework, sin build step para el sitio en sí.
 
 ## Estructura
 
@@ -14,6 +14,22 @@ Sitio web académico/personal de Jhon Edinson López Durán (PhD student, UIS / 
 - `images/` — assets del sitio; `images/research/` tiene las figuras de los papers usadas en las tarjetas.
 - `files/Jhon_Lopez_CV.pdf` — CV descargable, enlazado desde el nav (CV) y el hero de `index.html`.
 - `projects/sga/` — página dedicada del proyecto SGA (ver su propio nav/footer con estilo alineado al sitio principal).
+
+## Generación de páginas
+
+`index.html`, `projects.html`, `publications.html` y los redirects (`about/education/talks/contact.html`) se generan con `python3 scripts/build_pages.py`. **Editar el contenido en ese script y re-ejecutarlo**; editar esos HTML a mano se pierde en la siguiente generación. Las páginas `projects/<slug>/index.html` se editan a mano.
+
+## Reglas de contenido
+
+- El sitio está en inglés: el nombre va sin tildes ("Jhon Edinson Lopez Duran"), también en el CV.
+- DepthShield (under review en TPAMI, invention disclosure en Rice) NO se publica en la web ni en el CV hasta que salga el paper; está comentado en `scripts/build_pages.py` y su versión completa del CV está en el historial git (commit 3755474 de `scripts/generate-cv.js`).
+- Solo datos verificados (arXiv, CVF, Scholar, el CV real). Si un dato no se puede verificar, preguntar a Jhon.
+- La página de CVPR 2024 (`projects/privacy-optics/`) usa solo resultados de CelebA-HQ; no publicar capturas de laboratorio/videos con personas reales sin permiso.
+
+## Deploy
+
+- Push solo cuando Jhon lo indique. No hacer cambios de configuración/deploy no pedidos (p. ej. `.nojekyll`).
+- El repo es privado y el sitio público; GitHub Pages despliega con el workflow automático "pages build and deployment" en cada push a `main`. Si no se actualiza, revisar primero githubstatus.com (el 2026-10-05 hubo una caída de Actions).
 
 ## Generación del CV
 
