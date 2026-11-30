@@ -101,8 +101,6 @@ def img(src, alt):
     return f'<div class="rcard-media"><img src="{src}" alt="{alt}" loading="lazy"></div>'
 
 
-PLACEHOLDER = '<div class="rcard-media placeholder"><i class="fas fa-layer-group"></i><span>paper under review</span></div>'
-
 NOWA = dict(
     media=img('images/research/nowa.jpg', 'NOWA pipeline: a phase mask in the camera embeds a null-space watermark used to localize tampering'),
     badges=[('CVPR 2026 · Oral', 'gold'), ('Rice University', 'gray')],
@@ -122,11 +120,11 @@ SGA = dict(
     text='A plug-and-play agent that checks LLM-generated Manim code for spatial overlaps on a symbolic scene graph and fixes them before rendering. Raters preferred it over the raw output in 84% of comparisons.',
     links=[('Project page', 'projects/sga/'), ('arXiv', 'https://arxiv.org/abs/2607.18116')])
 DEPTH_SHIELD = dict(
-    media=PLACEHOLDER,
-    badges=[('Under review · IEEE TPAMI', 'gray'), ('First author', 'green')],
+    media=img('images/research/depthshield.jpg', 'DepthShield pipeline: a camera with a phase mask encodes depth, and edits to the capture are detected from inconsistent depth'),
+    badges=[('IEEE TPAMI 2026', 'violet'), ('First author', 'green')],
     title='DepthShield: Optical Depth Encoding',
     text='The camera optically encodes scene depth into every photo, so edits that break depth consistency can be detected. Built and calibrated on a phase-mask prototype at Rice University.',
-    links=[])
+    links=[('Project page', 'projects/depthshield/'), ('Paper', 'https://ieeexplore.ieee.org/document/11777669')])
 MAMBA = dict(
     media=img('images/research/mamba.jpg', 'MambaStyle inversion and editing results on faces and cars'),
     badges=[('arXiv 2025', 'gray'), ('First author', 'green')],
@@ -175,7 +173,7 @@ home = f'''
                     <div class="highlight"><b>CVPR 2024</b><span>First author</span></div>
                     <div class="highlight"><b>EMNLP 2026</b><span>First author · SGA</span></div>
                     <div class="highlight"><b>ICIP 2022</b><span>Best Paper Award</span></div>
-                    <div class="highlight"><b>69 citations</b><span>h-index 5 · Google Scholar</span></div>
+                    <div class="highlight"><b>80 citations</b><span>h-index 5 · Google Scholar</span></div>
                 </div>
             </div>
         </header>
@@ -187,7 +185,7 @@ home = f'''
                     <a class="more" href="projects.html">All research →</a>
                 </div>
                 <div class="research-grid">
-{render(NOWA)}{render(PRIV)}{render(SGA)}{render(MAMBA)}{render(DEPTH)}                </div>
+{render(NOWA)}{render(PRIV)}{render(SGA)}{render(DEPTH_SHIELD)}{render(MAMBA)}{render(DEPTH)}                </div>
             </div>
         </section>
 
@@ -195,6 +193,7 @@ home = f'''
             <div class="wrap">
                 <div class="section-head"><div><div class="eyebrow">News</div><h2>Recent updates</h2></div></div>
                 <ul class="news">
+                    <li><time>Nov 2026</time><p><strong>DepthShield</strong> published in <strong>IEEE TPAMI</strong> (first author, with Rice University). <a href="projects/depthshield/">Project page</a></p></li>
                     <li><time>Aug 2026</time><p><strong>SGA</strong> accepted at <strong>EMNLP 2026</strong> (Budapest, Oct 24–29). <a href="projects/sga/">Project page</a></p></li>
                     <li><time>Jul 2026</time><p>SGA released on <a href="https://arxiv.org/abs/2607.18116"{EXT}>arXiv</a>, in collaboration with KAUST.</p></li>
                     <li><time>Jun 2026</time><p><strong>NOWA</strong> presented as an <strong>Oral</strong> at CVPR 2026 (Session 1B: Visual Security, Denver).</p></li>
@@ -215,7 +214,7 @@ home = f'''
                                 <h4>Research Intern (on-site, two stays)</h4>
                                 <div class="where">Rice University · Computational Imaging Lab</div>
                                 <div class="when">Houston, TX · most recently Apr – Oct 2025 · Prof. Ashok Veeraraghavan</div>
-                                <p class="note">Optical methods for image authenticity: co-developed NOWA (CVPR 2026 Oral) and built and calibrated phase-mask camera prototypes.</p>
+                                <p class="note">Proposed DepthShield (IEEE TPAMI 2026) and co-developed NOWA (CVPR 2026 Oral). Built and calibrated the phase-mask prototypes for both.</p>
                             </li>
                             <li>
                                 <h4>Research Intern (virtual)</h4>
@@ -308,7 +307,7 @@ research = f'''
         <section class="section">
             <div class="wrap">
                 <div class="research-grid">
-{render(NOWA)}{render(PRIV, PRIV_EXTRA)}{render(SGA)}{render(MAMBA)}{render(DEPTH)}                </div>
+{render(NOWA)}{render(PRIV, PRIV_EXTRA)}{render(SGA)}{render(DEPTH_SHIELD)}{render(MAMBA)}{render(DEPTH)}                </div>
             </div>
         </section>
 
@@ -318,7 +317,7 @@ research = f'''
                 <ul class="plain-list">
                     <li><span>UIS</span><span><strong>HDSP Group</strong>, Universidad Industrial de Santander (Colombia). Primary affiliation, Prof. Henry Arguello.</span></li>
                     <li><span>KAUST</span><span><strong>KAUST</strong> (Saudi Arabia). Prof. Bernard Ghanem and Dr. Carlos Hinojosa: SGA, MambaStyle, CVPR 2024.</span></li>
-                    <li><span>Rice</span><span><strong>Rice University</strong> (USA). Computational Imaging Lab, Prof. Ashok Veeraraghavan: NOWA.</span></li>
+                    <li><span>Rice</span><span><strong>Rice University</strong> (USA). Computational Imaging Lab, Prof. Ashok Veeraraghavan: NOWA, DepthShield.</span></li>
                 </ul>
             </div>
         </section>
@@ -342,11 +341,10 @@ def pub(title, authors, venue, badges, links, first=False):
 
 PUBS = [
     ('2026', [
-        # DepthShield hidden until published (Jhon, 2026-10-05):
-        # pub('DepthShield: Optical Depth Encoding for Image Tampering Detection',
-        #     'J Lopez, E Vargas, J Wang, S S Khan, H Arguello, A Veeraraghavan',
-        #     'IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI)',
-        #     [('Under review', 'gray')], [], True),
+        pub('DepthShield: Optical Depth Encoding for Image Tampering Detection',
+            'J Lopez, E Vargas, J Wang, S S Khan, H Arguello, A Veeraraghavan',
+            'IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), 2026',
+            [('Journal', '')], [('Project page', 'projects/depthshield/'), ('Publisher', 'https://ieeexplore.ieee.org/document/11777669')], True),
         pub('SGA: Plug&amp;Play Geometric Verification for Educational Video Synthesis',
             'J Lopez, C Hinojosa, B Ghanem',
             'Conference on Empirical Methods in Natural Language Processing (EMNLP), 2026',
@@ -413,9 +411,9 @@ publications = f'''
             <div class="wrap">
 {pubs_html}
                 <div class="metrics">
-                    <div><b>69</b><span>citations</span></div>
+                    <div><b>80</b><span>citations</span></div>
                     <div><b>5</b><span>h-index</span></div>
-                    <div><b>3</b><span>i10-index</span></div>
+                    <div><b>4</b><span>i10-index</span></div>
                     <a href="{SCHOLAR}"{EXT}>Google Scholar profile →</a>
                 </div>
             </div>

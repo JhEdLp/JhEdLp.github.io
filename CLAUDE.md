@@ -22,7 +22,7 @@ Sitio web académico/personal de Jhon Edinson Lopez Duran (PhD student, UIS / gr
 ## Reglas de contenido
 
 - El sitio está en inglés: el nombre va sin tildes ("Jhon Edinson Lopez Duran"), también en el CV.
-- DepthShield (under review en TPAMI, invention disclosure en Rice) NO se publica en la web ni en el CV hasta que salga el paper; está comentado en `scripts/build_pages.py` y su versión completa del CV está en el historial git (commit 3755474 de `scripts/generate-cv.js`).
+- DepthShield se publicó en IEEE TPAMI (early access, nov 2026, doi:10.1109/TPAMI.2026.3750903, https://ieeexplore.ieee.org/document/11777669). Cuando salga con volumen/número, actualizar la referencia en `scripts/build_pages.py` y `scripts/generate-cv.js`.
 - Solo datos verificados (arXiv, CVF, Scholar, el CV real). Si un dato no se puede verificar, preguntar a Jhon.
 - La página de CVPR 2024 (`projects/privacy-optics/`) usa solo resultados de CelebA-HQ; no publicar capturas de laboratorio/videos con personas reales sin permiso.
 

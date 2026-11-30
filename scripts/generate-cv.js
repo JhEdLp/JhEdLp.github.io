@@ -179,8 +179,9 @@ const doc = new Document({
         p([bold("Research Intern (On-site, two stays)", 22)]),
         p([normal("Rice University", 21, ACCENT), normal("  ·  Houston, TX, USA", 20, MED_GRAY)]),
         p([normal("Computational Imaging Lab · Supervisor: Prof. Ashok Veeraraghavan · Collaboration ongoing", 20, undefined, true)]),
+        bullet([normal("Proposed DepthShield: the camera optically encodes scene depth into every photo, so edits that break depth consistency can be detected (IEEE TPAMI 2026). Rice has filed an invention disclosure on it.", 20)]),
         bullet([normal("Co-developed NOWA, an invisible watermark hidden in the null space of the camera optics, used to fingerprint captures and localize tampering (CVPR 2026, Oral).", 20)]),
-        bullet([normal("Built and calibrated the phase-mask prototypes used to capture real test data.", 20)]),
+        bullet([normal("Built and calibrated the phase-mask prototypes used to capture real test data for both projects.", 20)]),
       ]),
       twoCol("2020 – Present", [
         p([bold("Graduate Researcher", 22)]),
@@ -234,6 +235,9 @@ const doc = new Document({
         "IEEE Machine Learning for Signal Processing Workshop (MLSP), pp. 1–6"),
 
       sectionHeading("Journal Publications"),
+      pubEntry("Lopez, J., Vargas, E., Wang, J., Khan, S. S., Arguello, H., & Veeraraghavan, A.", "2026",
+        "DepthShield: Optical Depth Encoding for Image Tampering Detection",
+        "IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), early access, doi:10.1109/TPAMI.2026.3750903"),
       pubEntry("Arguello, P., Lopez, J., Sanchez, K., Hinojosa, C., Rojas Morales, F., & Arguello, H.", "2024",
         "Learning to Describe Scenes via Privacy-Aware Designed Optical Lens",
         "IEEE Transactions on Computational Imaging, 10, 1069–1079"),
@@ -243,6 +247,13 @@ const doc = new Document({
       pubEntry("Lopez, J. et al.", "2021",
         "Efficient Subspace Clustering of Hyperspectral Images using Similarity-Constrained Sampling",
         "Journal of Applied Remote Sensing, 15(3), 036507"),
+
+      // ── PATENTS ────────────────────────────────────────────────────────────
+      sectionHeading("Patents"),
+      bullet([
+        new TextRun({ text: "Optical depth encoding for image tampering detection (DepthShield). ", size: 20, font: "Calibri", bold: true }),
+        normal("Invention disclosure filed with Rice University, 2025. Inventors: Lopez, J., Vargas, E., Veeraraghavan, A., et al.", 20),
+      ]),
 
       // ── HONORS & AWARDS ────────────────────────────────────────────────────
       sectionHeading("Honors & Awards"),

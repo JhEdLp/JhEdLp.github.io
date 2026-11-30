@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DepthShield: Optical Depth Encoding for Image Tampering Detection · IEEE TPAMI 2026</title>
+    <meta name="description" content="IEEE TPAMI 2026: a camera with a learned phase mask writes scene depth into every photo, so edits that break the image-depth relation can be found and localized. Interactive demo with the paper's PSFs.">
+    <link rel="icon" href="../../images/favicon.svg" type="image/svg+xml">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="DepthShield: Optical Depth Encoding for Image Tampering Detection · IEEE TPAMI 2026">
+    <meta property="og:description" content="A camera with a learned phase mask writes scene depth into every photo, so edits that break the image-depth relation can be found and localized.">
+    <meta property="og:url" content="https://jhedlp.github.io/projects/depthshield/">
+    <meta property="og:image" content="https://jhedlp.github.io/projects/depthshield/assets/teaser.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+        .authors { margin-top: 18px; font-size: 16px; }
+        .authors a { color: var(--ink); border-bottom: 1px dotted var(--ink-faint); }
+        .authors a:hover { text-decoration: none; color: var(--accent); }
+        .authors sup { font-family: var(--font-mono); color: var(--accent); font-size: 11px; }
+        .affils { margin-top: 6px; font-family: var(--font-mono); font-size: 13px; color: var(--ink-faint); }
+        .affils span { margin-right: 16px; display: inline-block; }
+
+        .fig { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; }
+        .fig img { width: 100%; }
+        .fig figcaption { padding: 12px 18px; border-top: 1px solid var(--line); background: var(--surface); font-size: 14px; color: var(--ink-soft); }
+        .fig figcaption b { font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-right: 6px; }
+        .fig + .fig { margin-top: 20px; }
+
+        /* Demo */
+        .demo { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; box-shadow: var(--shadow); }
+        .demo-pipe { display: grid; grid-template-columns: repeat(4, 1fr); }
+        .stage { padding: 16px; border-right: 1px solid var(--line); text-align: center; }
+        .stage:last-child { border-right: none; }
+        .stage canvas { width: 100%; aspect-ratio: 32 / 22; border-radius: 8px; background: var(--bg-soft); display: block; touch-action: none; }
+        #c-scene { cursor: grab; }
+        #c-scene.dragging { cursor: grabbing; }
+        #c-out.placing { cursor: crosshair; }
+        .stage .label { margin-top: 10px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); }
+        .stage .label b { display: block; font-family: var(--font-head); font-size: 15px; color: var(--ink); margin-bottom: 2px; }
+        .verdict { font-weight: 600; }
+        .verdict.ok { color: var(--green); }
+        .verdict.bad { color: #dc2626; }
+
+        .demo-ctrl { border-top: 1px solid var(--line); padding: 16px 18px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 22px; }
+        .ctrl h4 { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
+        .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .row + .row { margin-top: 12px; }
+        .chip { font-family: var(--font-mono); font-size: 12.5px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-soft); cursor: pointer; }
+        .chip:hover { border-color: var(--ink-faint); }
+        .chip[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+        .chip.danger[aria-pressed="true"] { border-color: #dc2626; color: #dc2626; background: rgba(220, 38, 38, 0.08); }
+        .depth-row { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); }
+        .depth-row input { width: 100%; accent-color: var(--accent); }
+        .psfs { display: flex; gap: 14px; margin-top: 12px; }
+        .psfs figure { margin: 0; text-align: center; font-family: var(--font-mono); font-size: 11px; color: var(--ink-faint); }
+        .psfs img { width: 72px; height: 72px; border-radius: 6px; background: #000; display: block; margin-bottom: 4px; image-rendering: auto; }
+        .psf-text { font-size: 13px; color: var(--ink-soft); align-self: center; }
+        .demo-note { font-size: 13px; color: var(--ink-faint); margin-top: 10px; }
+        @media (max-width: 760px) {
+            .demo-pipe { grid-template-columns: repeat(2, 1fr); }
+            .stage { padding: 10px; }
+            .stage:nth-child(2) { border-right: none; }
+            .stage:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+            .demo-ctrl { grid-template-columns: 1fr; }
+        }
+
+        .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+        .step { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; background: var(--surface); }
+        .step .n { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+        .step h3 { font-size: 17px; margin: 6px 0; }
+        .step p { font-size: 14.5px; color: var(--ink-soft); }
+        @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0; }
+        .stat { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; background: var(--surface); }
+        .stat b { display: block; font-family: var(--font-head); font-size: 26px; color: var(--accent); }
+        .stat span { font-size: 13.5px; color: var(--ink-soft); }
+        @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+        .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius); }
+        .table-wrap + .table-wrap, .caption + .table-wrap { margin-top: 20px; }
+        .rtable { width: 100%; min-width: 640px; border-collapse: collapse; font-family: var(--font-mono); font-size: 13.5px; }
+        .rtable th, .rtable td { padding: 10px 12px; text-align: center; border-bottom: 1px solid var(--line); }
+        .rtable th { font-size: 11.5px; font-weight: 500; color: var(--ink-faint); background: var(--bg-soft); text-transform: uppercase; letter-spacing: 0.03em; }
+        .rtable td:first-child, .rtable th:first-child { text-align: left; }
+        .rtable tr:last-child td { border-bottom: none; }
+        .rtable tr.ours td { background: var(--accent-soft); }
+        .rtable td.best { color: var(--green); font-weight: 600; }
+        .caption { font-size: 13.5px; color: var(--ink-faint); margin-top: 10px; }
+
+        .bib { position: relative; border-radius: var(--radius); background: #0f1522; overflow: hidden; }
+        .bib pre { margin: 0; padding: 20px; overflow-x: auto; font-family: var(--font-mono); font-size: 13px; line-height: 1.7; color: #d7deea; }
+        .bib button { position: absolute; top: 12px; right: 12px; font-family: var(--font-mono); font-size: 12px; color: #d7deea; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <nav class="site-nav">
+        <div class="wrap">
+            <a href="../../index.html" class="brand">Jhon Lopez</a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../projects.html" class="active">Research</a></li>
+                <li><a href="../../publications.html">Publications</a></li>
+                <li><a href="../../files/Jhon_Lopez_CV.pdf" target="_blank" rel="noopener">CV</a></li>
+            </ul>
+            <button class="icon-btn" id="theme-toggle" aria-label="Toggle theme"></button>
+            <button class="icon-btn nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <main>
+        <header class="hero page-hero">
+            <div class="wrap">
+                <div class="rcard-badges"><span class="badge violet">IEEE TPAMI 2026</span><span class="badge green">First author</span></div>
+                <h1 style="margin-top: 14px; max-width: 900px;">DepthShield: Optical Depth Encoding for Image Tampering Detection</h1>
+                <p class="hero-pitch" style="margin-top: 12px;">The camera writes scene depth into every photo it takes. An edit that does not respect that depth gives itself away.</p>
+                <p class="authors">
+                    <a href="../../index.html">Jhon Lopez</a><sup>1</sup> &nbsp;
+                    Edwin Vargas<sup>2</sup> &nbsp;
+                    Junzhe Wang<sup>2</sup> &nbsp;
+                    Salman S. Khan<sup>2</sup> &nbsp;
+                    <a href="https://scholar.google.com/citations?user=R7gjbGIAAAAJ" target="_blank" rel="noopener">Henry Arguello</a><sup>1</sup> &nbsp;
+                    Ashok Veeraraghavan<sup>2</sup>
+                </p>
+                <p class="affils"><span>¹ Universidad Industrial de Santander</span><span>² Rice University</span></p>
+                <div class="hero-actions">
+                    <a class="btn primary" href="https://ieeexplore.ieee.org/document/11777669" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Paper (IEEE)</a>
+                    <a class="btn" href="https://doi.org/10.1109/TPAMI.2026.3750903" target="_blank" rel="noopener"><i class="fas fa-link"></i> DOI</a>
+                    <a class="btn" href="#demo"><i class="fas fa-hand-pointer"></i> Demo</a>
+                    <a class="btn" href="#bibtex"><i class="fas fa-quote-right"></i> BibTeX</a>
+                </div>
+            </div>
+        </header>
+
+        <section class="section" id="abstract">
+            <div class="wrap">
+                <div class="section-head"><div><div class="eyebrow">Overview</div><h2>Authenticity from the moment of capture</h2></div></div>
+                <p class="lede">
+                    Diffusion inpainting and careful manual edits now keep the statistics of natural images, so detectors that only look at pixels
+                    after the fact keep losing ground. DepthShield moves the protection into the camera. A learned phase mask makes the blur
+                    of every point depend on its depth, which ties what the image looks like to the 3D geometry of the scene.
+                    An authentic photo respects that tie. An edit breaks it, and we can tell where.
+                </p>
+                <figure class="fig">
+                    <img src="assets/teaser.jpg" alt="DepthShield framework: a camera with a phase mask produces depth-dependent PSFs; tampered images are detected both on the encoded capture and after enhancement" loading="lazy">
+                    <figcaption><b>Fig. 1</b>Left: the co-designed camera embeds texture–depth cues at capture. Middle: verified images are enhanced, and edits made after enhancement still break texture–depth consistency. Right: diffusion edits at different scales are detected by the verification module.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section" id="demo">
+            <div class="wrap">
+                <div class="section-head"><div><div class="eyebrow">Interactive demo</div><h2>Try to fool the camera</h2></div></div>
+                <p class="lede">
+                    Drag the objects in the scene or change their depth: the capture is blurred with the paper's own PSFs, near to far.
+                    Then attack the released image: paste a new object or erase one with an inpainting fill. Switch between the encoded capture (IC-Stage)
+                    and the restored image (IR-Stage).
+                </p>
+                <div class="demo">
+                    <div class="demo-pipe">
+                        <div class="stage"><canvas id="c-scene" width="320" height="220" aria-label="3D scene, drag the objects"></canvas><div class="label"><b>Scene</b>drag objects to move them</div></div>
+                        <div class="stage"><canvas id="c-out" width="320" height="220" aria-label="Released image"></canvas><div class="label"><b id="out-title">Encoded capture</b><span id="out-sub">what the camera records, ~20 dB</span></div></div>
+                        <div class="stage"><canvas id="c-depth" width="320" height="220" aria-label="Depth recovered from the released image"></canvas><div class="label"><b>Recovered depth</b>dark = near · bright = far</div></div>
+                        <div class="stage"><canvas id="c-mask" width="320" height="220" aria-label="Predicted tamper mask"></canvas><div class="label"><b>Tamper mask</b><span id="verdict" class="verdict ok">authentic</span></div></div>
+                    </div>
+                    <div class="demo-ctrl">
+                        <div class="ctrl">
+                            <h4>1 · Capture</h4>
+                            <div class="row" id="obj-row"></div>
+                            <div class="row depth-row" style="margin-top: 14px;"><span>near</span><input type="range" id="depth" min="1" max="10" step="1" aria-label="Depth of the selected object"><span>far</span></div>
+                            <div class="psfs">
+                                <figure><img id="psf-sim" alt="Simulated PSF"><span>simulated</span></figure>
+                                <figure><img id="psf-acq" alt="Measured PSF of the prototype"><span>measured</span></figure>
+                                <p class="psf-text" id="psf-text"></p>
+                            </div>
+                        </div>
+                        <div class="ctrl">
+                            <h4>2 · Release</h4>
+                            <div class="row">
+                                <button class="chip" type="button" data-stage="ic" aria-pressed="true">IC-Stage · encoded</button>
+                                <button class="chip" type="button" data-stage="ir" aria-pressed="false">IR-Stage · restored</button>
+                            </div>
+                            <h4 style="margin-top: 18px;">3 · Attack</h4>
+                            <div class="row">
+                                <button class="chip danger" type="button" id="a-paste" aria-pressed="false"><i class="fas fa-wand-magic-sparkles"></i> Paste object</button>
+                                <button class="chip danger" type="button" id="a-erase"><i class="fas fa-eraser"></i> Erase selected</button>
+                                <button class="chip" type="button" id="a-reset"><i class="fas fa-rotate-left"></i> Reset</button>
+                            </div>
+                            <p class="demo-note" id="attack-hint">Pick "Paste object", then click on the released image.</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="demo-note">
+                    A simplified version that runs in your browser. The blur uses the 10 depth-dependent PSFs of the learned phase mask from the paper.
+                    The attacker does not know them, so pasted content gets a generic Gaussian blur and erased regions are filled with a plausible background.
+                    Depth estimation and verification are idealized here; in DepthShield they are learned networks (VM-UNet backbones) trained end-to-end with the optics.
+                </p>
+            </div>
+        </section>
+
+        <section class="section" id="method">
+            <div class="wrap">
+                <div class="section-head"><div><div class="eyebrow">Method</div><h2>Two stages: secure capture, then high-quality release</h2></div></div>
+                <figure class="fig">
+                    <img src="assets/method.jpg" alt="IC-Stage: camera with phase mask, manipulation, depth network and forgery network. IR-Stage: restoration network, manipulation, depth network and forgery network" loading="lazy">
+                    <figcaption><b>Fig. 2</b>IC-Stage (top): the encoded capture is checked by estimating depth and looking for inconsistencies. IR-Stage (bottom): a restoration network uses the capture and its depth to produce a clean image that still carries the depth cues, so the same detector works after enhancement.</figcaption>
+                </figure>
+                <div class="steps">
+                    <div class="step"><div class="n">01</div><h3>Optical encoding</h3><p>A phase mask in the aperture, parameterized with Zernike polynomials, gives each depth its own PSF. The capture is a layered convolution of the scene with those PSFs, a fixed mapping between geometry and image.</p></div>
+                    <div class="step"><div class="n">02</div><h3>Depth-based verification</h3><p>A network estimates depth from the encoded image and a second one localizes regions where that depth is inconsistent. Diffusion edits, splicing and copy-move look plausible but break the geometry the optics wrote in.</p></div>
+                    <div class="step"><div class="n">03</div><h3>Integrity restoration</h3><p>The encoded image favors security (~20 dB). A depth-aware restoration network brings it to ~30 dB while a depth-consistency loss keeps the cues that verification needs.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="results">
+            <div class="wrap">
+                <div class="section-head"><div><div class="eyebrow">Results</div><h2>Ahead of passive and proactive detectors</h2></div></div>
+                <p class="lede">Trained on COCO with Stable Diffusion inpainting as the forgery model, and tested on 1,770 COCO validation images edited with three different tools, plus splicing and copy-move from CASIA v2.0. "Degraded" adds random JPEG compression or Gaussian noise.</p>
+                <div class="stats">
+                    <div class="stat"><b>0.98</b><span>F1 on Stable Diffusion inpainting (IR-Stage, clean)</span></div>
+                    <div class="stat"><b>0.95</b><span>F1 on the same edits with JPEG or noise (IC-Stage)</span></div>
+                    <div class="stat"><b>0.53 → 0.12</b><span>LPIPS from encoded to restored image</span></div>
+                    <div class="stat"><b>0.95+</b><span>F1 rejecting images forged by reverse-engineering attacks</span></div>
+                </div>
+                <figure class="fig">
+                    <img src="assets/results.jpg" alt="Qualitative comparison of tamper masks from MVSS-Net, PSCC-Net, IML-ViT, EditGuard and DepthShield, with DepthShield depth maps" loading="lazy">
+                    <figcaption><b>Fig. 3</b>Diffusion edits. Passive detectors miss most of the edited region; EditGuard leaks its watermark pattern. DepthShield's mask follows the edit, and its depth map shows why: the edited region has no consistent depth.</figcaption>
+                </figure>
+                <div class="table-wrap" style="margin-top: 20px;">
+                    <table class="rtable">
+                        <thead>
+                            <tr><th rowspan="2">Method</th><th colspan="2">Stable Diffusion</th><th colspan="2">ControlNet</th><th colspan="2">LaMa</th></tr>
+                            <tr><th>Clean</th><th>Degraded</th><th>Clean</th><th>Degraded</th><th>Clean</th><th>Degraded</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>MVSS-Net</td><td>0.331</td><td>0.231</td><td>0.380</td><td>0.257</td><td>0.419</td><td>0.268</td></tr>
+                            <tr><td>TruFor</td><td>0.218</td><td>0.117</td><td>0.340</td><td>0.290</td><td>0.525</td><td>0.204</td></tr>
+                            <tr><td>EditGuard</td><td>0.914</td><td>0.784</td><td>0.914</td><td>0.786</td><td>0.904</td><td>0.787</td></tr>
+                            <tr class="ours"><td>DepthShield-IC</td><td>0.971</td><td class="best">0.955</td><td class="best">0.981</td><td class="best">0.958</td><td class="best">0.978</td><td class="best">0.946</td></tr>
+                            <tr class="ours"><td>DepthShield-IR</td><td class="best">0.981</td><td>0.925</td><td>0.975</td><td>0.904</td><td>0.958</td><td>0.885</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="caption">F1 for tamper localization on diffusion-based edits (higher is better). Full table with AUC, IoU and more baselines in the paper.</p>
+                <div class="table-wrap">
+                    <table class="rtable">
+                        <thead>
+                            <tr><th rowspan="2">Method</th><th colspan="2">Copy–move</th><th colspan="2">Splicing</th></tr>
+                            <tr><th>Clean</th><th>Degraded</th><th>Clean</th><th>Degraded</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>MVSS-Net</td><td>0.630</td><td>0.473</td><td>0.903</td><td>0.632</td></tr>
+                            <tr><td>TruFor</td><td>0.757</td><td>0.480</td><td>0.918</td><td>0.798</td></tr>
+                            <tr><td>EditGuard (same key)</td><td>0.931</td><td>0.586</td><td>0.001</td><td>0.080</td></tr>
+                            <tr class="ours"><td>DepthShield-IC</td><td>0.884</td><td>0.750</td><td>0.899</td><td>0.776</td></tr>
+                            <tr class="ours"><td>DepthShield-IR</td><td class="best">0.964</td><td class="best">0.865</td><td class="best">0.965</td><td class="best">0.871</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="caption">F1 on classical, non-AI edits from CASIA v2.0, made on already protected images. A copied region keeps EditGuard's watermark and passes as authentic; it does not keep a consistent depth.</p>
+            </div>
+        </section>
+
+        <section class="section" id="prototype">
+            <div class="wrap">
+                <div class="section-head"><div><div class="eyebrow">Prototype</div><h2>A real camera, a fabricated mask</h2></div></div>
+                <p class="lede">
+                    We fabricated the learned mask by two-photon lithography (Nanoscribe Photonic Professional GT, fused silica) and placed it near the pupil
+                    of a Canon EOS 5D Mark IV with a 50 mm f/1.8 lens. PSFs measured with a 30 µm pinhole match the simulated ones,
+                    and after fine-tuning on the real optics the pipeline localizes edits on real captures.
+                </p>
+                <figure class="fig">
+                    <img src="assets/prototype.jpg" alt="Lens with the fabricated phase mask and its height map, and simulated versus acquired PSFs from near to far" loading="lazy">
+                    <figcaption><b>Fig. 4</b>The fabricated phase mask in the lens (left) and its 10 depth-dependent PSFs, simulated (top) and measured on the prototype (bottom).</figcaption>
+                </figure>
+                <figure class="fig">
+                    <img src="assets/real.jpg" alt="Real captures from the prototype, tampered versions and predicted masks in the IC and IR stages" loading="lazy">
+                    <figcaption><b>Fig. 5</b>Real captures from the prototype, their edited versions and the predicted masks, before (IC-Stage) and after (IR-Stage) restoration.</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section class="section" id="bibtex">
+            <div class="wrap">
+                <div class="section-head"><div><div class="eyebrow">Cite</div><h2>BibTeX</h2></div></div>
+                <div class="bib">
+                    <button id="copy-bib">Copy</button>
+<pre id="bib-text">@article{Lopez_2026_DepthShield,
+  author  = {Lopez, Jhon and Vargas, Edwin and Wang, Junzhe and Khan, Salman Siddique and Arguello, Henry and Veeraraghavan, Ashok},
+  title   = {DepthShield: Optical Depth Encoding for Image Tampering Detection},
+  journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+  year    = {2026},
+  pages   = {1--12},
+  doi     = {10.1109/TPAMI.2026.3750903},
+  note    = {Early Access}
+}</pre>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="wrap">
+            <div class="footer-links">
+                <a href="../../index.html"><i class="fas fa-house"></i> jhedlp.github.io</a>
+                <a href="mailto:jhon2208456@correo.uis.edu.co"><i class="fas fa-envelope"></i> jhon2208456@correo.uis.edu.co</a>
+                <a href="https://scholar.google.com/citations?user=d1QOBbYAAAAJ" target="_blank" rel="noopener"><i class="fas fa-graduation-cap"></i> Scholar</a>
+            </div>
+            <p class="footer-meta">&copy; 2026 Jhon Edinson Lopez Duran</p>
+        </div>
+    </footer>
+
+    <script src="../../js/main.js"></script>
+    <script src="assets/psf.js"></script>
+    <script>
+    (function () {
+        // Toy version of the DepthShield pipeline. The capture is a layered convolution of the scene with the
+        // paper's depth-dependent PSFs (assets/psf.js, index 0 = near ... 9 = far). Depth and tamper estimation are idealized.
+        const W = 320, H = 220, N = W * H, R = 8, BG_DEPTH = 9;
+        const PSF = window.DS_PSF.sim;
+        const $ = id => document.getElementById(id);
+        const cScene = $('c-scene'), cOut = $('c-out'), cDepth = $('c-depth'), cMask = $('c-mask');
+
+        function canvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+
+        // ---------- scene ----------
+        function drawBackground(g) {
+            const sky = g.createLinearGradient(0, 0, 0, 120);
+            sky.addColorStop(0, '#7fb3e6'); sky.addColorStop(1, '#d9ecfa');
+            g.fillStyle = sky; g.fillRect(0, 0, W, 130);
+            const blds = [[0, 60, 46], [44, 38, 38], [80, 72, 52], [130, 50, 40], [168, 30, 58], [224, 64, 44], [266, 44, 54]];
+            blds.forEach(([x, top, w], k) => {
+                g.fillStyle = ['#5b6b80', '#7a6f66', '#4f5d70', '#8a7b6b', '#66758a', '#73665c', '#56667b'][k];
+                g.fillRect(x, top, w, 130 - top);
+                for (let y = top + 6; y < 124; y += 9) for (let wx = x + 4; wx < x + w - 5; wx += 8) {
+                    g.fillStyle = (wx * 7 + y * 3) % 5 ? '#f4e7b0' : '#2f3947';
+                    g.fillRect(wx, y, 4, 5);
+                }
+            });
+            g.fillStyle = '#6f8f4e'; g.fillRect(0, 130, W, H - 130);
+            for (let y = 134; y < H; y += 6) for (let x = (y / 6 % 2) * 6; x < W; x += 12) {
+                g.fillStyle = '#5c7a3f'; g.fillRect(x, y, 6, 3);
+            }
+        }
+
+        function sprite(w, h, draw) { const c = canvas(w, h); draw(c.getContext('2d'), w, h); return c; }
+        const OBJECTS = [
+            { name: 'Tree', depth: 6, x: 18, y: 40, img: sprite(96, 150, (g, w, h) => {
+                g.fillStyle = '#6b4a2b'; g.fillRect(42, 80, 12, 70);
+                for (let k = 0; k < 150; k++) {
+                    const a = k * 2.399, r = 40 * Math.sqrt(k / 150);
+                    g.fillStyle = ['#2f6b2a', '#4f9a3a', '#1f4f1f', '#7cc05a'][k % 4];
+                    g.beginPath(); g.arc(48 + r * Math.cos(a), 50 + r * Math.sin(a) * 0.95, 5, 0, 7); g.fill();
+                }
+            }) },
+            { name: 'Box', depth: 3, x: 176, y: 104, img: sprite(84, 84, (g, w, h) => {
+                for (let i = 0; i < 7; i++) for (let j = 0; j < 7; j++) {
+                    g.fillStyle = (i + j) % 2 ? '#f2f2f2' : '#c0392b'; g.fillRect(i * 12, j * 12, 12, 12);
+                }
+            }) },
+            { name: 'Flower', depth: 0, x: 238, y: 118, img: sprite(76, 100, (g, w, h) => {
+                g.fillStyle = '#3d7a34'; g.fillRect(36, 44, 5, 56);
+                for (let k = 0; k < 12; k++) {
+                    const a = k * Math.PI / 6;
+                    g.fillStyle = k % 2 ? '#ff6fb1' : '#ffd23f';
+                    g.beginPath(); g.ellipse(38 + 20 * Math.cos(a), 34 + 20 * Math.sin(a), 11, 6, a, 0, 7); g.fill();
+                }
+                g.fillStyle = '#5a3210'; g.beginPath(); g.arc(38, 34, 10, 0, 7); g.fill();
+                g.fillStyle = '#ffcf6b'; for (let k = 0; k < 12; k++) g.fillRect(32 + (k % 4) * 4, 28 + (k >> 2) * 4, 2, 2);
+            }) },
+        ];
+        const BALLOON = sprite(46, 70, (g) => {
+            g.strokeStyle = '#444'; g.lineWidth = 1; g.beginPath(); g.moveTo(23, 44); g.quadraticCurveTo(28, 58, 20, 70); g.stroke();
+            g.fillStyle = '#2bb5c8'; g.beginPath(); g.ellipse(23, 22, 20, 23, 0, 0, 7); g.fill();
+            g.fillStyle = '#fff'; for (let k = 0; k < 4; k++) g.fillRect(9 + k * 8, 18, 4, 4);
+            g.fillStyle = '#ffffff99'; g.beginPath(); g.ellipse(15, 13, 5, 7, -0.5, 0, 7); g.fill();
+        });
+
+        // ---------- image ops (Float32 RGBA, premultiplied) ----------
+        function pixels(c) {
+            const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, f = new Float32Array(d.length);
+            for (let i = 0; i < d.length; i += 4) { const a = d[i + 3] / 255; f[i] = d[i] * a; f[i + 1] = d[i + 1] * a; f[i + 2] = d[i + 2] * a; f[i + 3] = a; }
+            return f;
+        }
+        function convolve(src, w, h, k) {   // k: [r,g,b] arrays of 17x17, alpha uses the mean kernel
+            const K = 17, h2 = 8, out = new Float32Array(src.length);
+            const ka = k[0].map((v, i) => (v + k[1][i] + k[2][i]) / 3);
+            for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+                let r = 0, g = 0, b = 0, a = 0;
+                for (let j = 0; j < K; j++) {
+                    const yy = Math.min(h - 1, Math.max(0, y + j - h2));
+                    for (let i = 0; i < K; i++) {
+                        const xx = Math.min(w - 1, Math.max(0, x + i - h2)), p = (yy * w + xx) * 4, q = j * K + i;
+                        r += src[p] * k[0][q]; g += src[p + 1] * k[1][q]; b += src[p + 2] * k[2][q]; a += src[p + 3] * ka[q];
+                    }
+                }
+                const o = (y * w + x) * 4; out[o] = r; out[o + 1] = g; out[o + 2] = b; out[o + 3] = a;
+            }
+            return out;
+        }
+        function gaussKernel(s) {
+            const K = 17, v = [];
+            let t = 0;
+            for (let j = 0; j < K; j++) for (let i = 0; i < K; i++) { const e = Math.exp(-((i - 8) ** 2 + (j - 8) ** 2) / (2 * s * s)); v.push(e); t += e; }
+            const n = v.map(e => e / t); return [n, n, n];
+        }
+        function padded(img) { const c = canvas(img.width + 2 * R, img.height + 2 * R); c.getContext('2d').drawImage(img, R, R); return c; }
+        function over(dst, src, sw, sh, ox, oy) {   // premultiplied "source over"
+            for (let y = 0; y < sh; y++) { const ty = oy + y; if (ty < 0 || ty >= H) continue;
+                for (let x = 0; x < sw; x++) { const tx = ox + x; if (tx < 0 || tx >= W) continue;
+                    const s = (y * sw + x) * 4, d = (ty * W + tx) * 4, ia = 1 - src[s + 3];
+                    dst[d] = src[s] + dst[d] * ia; dst[d + 1] = src[s + 1] + dst[d + 1] * ia; dst[d + 2] = src[s + 2] + dst[d + 2] * ia; dst[d + 3] = 1;
+                }
+            }
+        }
+        function show(c, f) {
+            const g = c.getContext('2d'), im = g.createImageData(W, H);
+            for (let i = 0; i < f.length; i++) im.data[i] = i % 4 === 3 ? 255 : f[i];
+            g.putImageData(im, 0, 0);
+        }
+
+        // ---------- state ----------
+        const bgCanvas = canvas(W, H); drawBackground(bgCanvas.getContext('2d'));
+        const bgSharp = pixels(bgCanvas);
+        const bgEncoded = convolve(bgSharp, W, H, PSF[BG_DEPTH]);
+        const bgInpaint = convolve(bgSharp, W, H, gaussKernel(2.2));
+        const spritePix = new Map(), encCache = new Map();
+        const balloonSharp = pixels(padded(BALLOON)), balloonFake = convolve(balloonSharp, BALLOON.width + 2 * R, BALLOON.height + 2 * R, gaussKernel(2.0));
+        let sel = 2, stage = 'ic', placing = false, edits = [];
+
+        function objPix(o) {
+            if (!spritePix.has(o)) spritePix.set(o, pixels(padded(o.img)));
+            return spritePix.get(o);
+        }
+        function objEncoded(o) {
+            const key = OBJECTS.indexOf(o) + ':' + o.depth;
+            if (!encCache.has(key)) encCache.set(key, convolve(objPix(o), o.img.width + 2 * R, o.img.height + 2 * R, PSF[o.depth]));
+            return encCache.get(key);
+        }
+        const byDepth = () => OBJECTS.slice().sort((a, b) => b.depth - a.depth);
+
+        function render() {
+            // scene (all-in-focus) + true depth
+            const scene = bgSharp.slice(), depth = new Float32Array(N).fill(BG_DEPTH), owner = new Int8Array(N).fill(-1);
+            byDepth().forEach(o => {
+                const p = objPix(o), sw = o.img.width + 2 * R, sh = o.img.height + 2 * R;
+                over(scene, p, sw, sh, o.x - R, o.y - R);
+                for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
+                    const tx = o.x - R + x, ty = o.y - R + y;
+                    if (tx >= 0 && tx < W && ty >= 0 && ty < H && p[(y * sw + x) * 4 + 3] > 0.5) { depth[ty * W + tx] = o.depth; owner[ty * W + tx] = OBJECTS.indexOf(o); }
+                }
+            });
+            show(cScene, scene);
+            const g = cScene.getContext('2d'), o = OBJECTS[sel];
+            g.setLineDash([4, 3]); g.strokeStyle = '#2563eb'; g.lineWidth = 1.5; g.strokeRect(o.x + 0.5, o.y + 0.5, o.img.width, o.img.height); g.setLineDash([]);
+
+            // released image: encoded capture (IC) or restored image (IR, idealized as the sharp scene)
+            let out;
+            if (stage === 'ic') { out = bgEncoded.slice(); byDepth().forEach(o => over(out, objEncoded(o), o.img.width + 2 * R, o.img.height + 2 * R, o.x - R, o.y - R)); }
+            else out = scene.slice();
+
+            // attacks
+            const tampered = new Uint8Array(N);
+            edits.forEach(e => {
+                if (e.type === 'erase') {
+                    const fill = stage === 'ic' ? bgInpaint : bgSharp;
+                    for (let i = 0; i < N; i++) if (owner[i] === e.obj) {
+                        const y = (i / W) | 0, x = i % W;
+                        for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+                            const xx = x + dx, yy = y + dy; if (xx < 0 || xx >= W || yy < 0 || yy >= H) continue;
+                            const j = yy * W + xx, q = j * 4; tampered[j] = 1;
+                            out[q] = fill[q]; out[q + 1] = fill[q + 1]; out[q + 2] = fill[q + 2];
+                        }
+                    }
+                } else {
+                    const src = stage === 'ic' ? balloonFake : balloonSharp, sw = BALLOON.width + 2 * R, sh = BALLOON.height + 2 * R, ox = e.x - sw / 2 | 0, oy = e.y - sh / 2 | 0;
+                    over(out, src, sw, sh, ox, oy);
+                    for (let y = 0; y < sh; y++) for (let x = 0; x < sw; x++) {
+                        const tx = ox + x, ty = oy + y;
+                        if (tx >= 0 && tx < W && ty >= 0 && ty < H && src[(y * sw + x) * 4 + 3] > 0.25) tampered[ty * W + tx] = 1;
+                    }
+                }
+            });
+            show(cOut, out);
+
+            // recovered depth: consistent where the PSF signature is authentic, incoherent where it is not
+            const dIm = cDepth.getContext('2d').createImageData(W, H), mIm = cMask.getContext('2d').createImageData(W, H);
+            let count = 0;
+            for (let i = 0; i < N; i++) {
+                const x = i % W, y = (i / W) | 0;
+                let t = depth[i] / 9;
+                if (tampered[i]) {
+                    count++;
+                    const cell = Math.sin(((x >> 2) * 12.9898 + (y >> 2) * 78.233)) * 43758.5453;
+                    t = 0.35 + 0.4 * (cell - Math.floor(cell)) + 0.08 * Math.sin(x * 0.9) * Math.cos(y * 0.7);
+                }
+                const [r, gg, b] = inferno(Math.min(1, Math.max(0, t)));
+                dIm.data.set([r, gg, b, 255], i * 4);
+                const m = tampered[i] ? 255 : 0; mIm.data.set([m, m, m, 255], i * 4);
+            }
+            cDepth.getContext('2d').putImageData(dIm, 0, 0);
+            cMask.getContext('2d').putImageData(mIm, 0, 0);
+            const v = $('verdict');
+            v.className = 'verdict ' + (count ? 'bad' : 'ok');
+            v.textContent = count ? `tampered · ${(100 * count / N).toFixed(1)}% of pixels flagged` : 'authentic · depth is consistent';
+        }
+
+        function inferno(t) {
+            const S = [[0, 0, 4], [40, 11, 84], [101, 21, 110], [159, 42, 99], [212, 72, 66], [245, 125, 21], [250, 193, 39], [252, 255, 164]];
+            const f = t * (S.length - 1), i = Math.min(S.length - 2, Math.floor(f)), u = f - i;
+            return S[i].map((c, k) => Math.round(c + (S[i + 1][k] - c) * u));
+        }
+
+        // ---------- controls ----------
+        const objRow = $('obj-row'), depthIn = $('depth');
+        OBJECTS.forEach((o, i) => {
+            const b = document.createElement('button');
+            b.className = 'chip'; b.type = 'button'; b.textContent = o.name;
+            b.addEventListener('click', () => { sel = i; syncControls(); render(); });
+            objRow.appendChild(b);
+        });
+        function syncControls() {
+            const o = OBJECTS[sel];
+            objRow.querySelectorAll('.chip').forEach((b, i) => b.setAttribute('aria-pressed', i === sel));
+            depthIn.value = o.depth + 1;
+            $('psf-sim').src = `assets/psf/sim_${o.depth + 1}.png`;
+            $('psf-acq').src = `assets/psf/acq_${o.depth + 1}.png`;
+            $('psf-text').textContent = `PSF ${o.depth + 1} of 10: the blur pattern this camera gives to a point at the ${o.name.toLowerCase()}'s depth.`;
+        }
+        depthIn.addEventListener('input', () => { OBJECTS[sel].depth = depthIn.value - 1; syncControls(); render(); });
+
+        document.querySelectorAll('[data-stage]').forEach(b => b.addEventListener('click', () => {
+            stage = b.dataset.stage;
+            document.querySelectorAll('[data-stage]').forEach(x => x.setAttribute('aria-pressed', x === b));
+            $('out-title').textContent = stage === 'ic' ? 'Encoded capture' : 'Restored image';
+            $('out-sub').textContent = stage === 'ic' ? 'what the camera records, ~20 dB' : 'what users receive, ~30 dB';
+            render();
+        }));
+        const pasteBtn = $('a-paste');
+        function setPlacing(v) { placing = v; pasteBtn.setAttribute('aria-pressed', v); cOut.classList.toggle('placing', v); }
+        pasteBtn.addEventListener('click', () => setPlacing(!placing));
+        $('a-erase').addEventListener('click', () => {
+            if (!edits.some(e => e.type === 'erase' && e.obj === sel)) edits.push({ type: 'erase', obj: sel });
+            render();
+        });
+        $('a-reset').addEventListener('click', () => { edits = []; setPlacing(false); render(); });
+
+        function toCanvas(c, ev) { const r = c.getBoundingClientRect(); return [(ev.clientX - r.left) * W / r.width, (ev.clientY - r.top) * H / r.height]; }
+        cOut.addEventListener('pointerdown', ev => {
+            if (!placing) return;
+            const [x, y] = toCanvas(cOut, ev);
+            edits.push({ type: 'paste', x, y }); render();
+        });
+
+        // drag objects in the scene (front-most first); moving an object is a new, authentic capture
+        let drag = null;
+        cScene.addEventListener('pointerdown', ev => {
+            const [x, y] = toCanvas(cScene, ev);
+            const hit = OBJECTS.slice().sort((a, b) => a.depth - b.depth).find(o => x >= o.x && x < o.x + o.img.width && y >= o.y && y < o.y + o.img.height);
+            if (!hit) return;
+            sel = OBJECTS.indexOf(hit); syncControls();
+            drag = { o: hit, dx: x - hit.x, dy: y - hit.y };
+            cScene.setPointerCapture(ev.pointerId); cScene.classList.add('dragging'); render();
+        });
+        let pending = false;
+        cScene.addEventListener('pointermove', ev => {
+            if (!drag) return;
+            const [x, y] = toCanvas(cScene, ev);
+            drag.o.x = Math.round(Math.min(W - 20, Math.max(20 - drag.o.img.width, x - drag.dx)));
+            drag.o.y = Math.round(Math.min(H - 20, Math.max(20 - drag.o.img.height, y - drag.dy)));
+            if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; render(); }); }
+        });
+        const endDrag = () => { drag = null; cScene.classList.remove('dragging'); };
+        cScene.addEventListener('pointerup', endDrag);
+        cScene.addEventListener('pointercancel', endDrag);
+
+        syncControls();
+        render();
+
+        $('copy-bib').addEventListener('click', () => {
+            navigator.clipboard.writeText($('bib-text').innerText).then(() => {
+                const b = $('copy-bib'); b.textContent = 'Copied'; setTimeout(() => (b.textContent = 'Copy'), 1500);
+            });
+        });
+    })();
+    </script>
+</body>
+</html>
