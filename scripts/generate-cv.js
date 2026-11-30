@@ -147,7 +147,7 @@ const doc = new Document({
       sectionHeading("Summary"),
       new Paragraph({
         spacing: { before: 80, after: 60 },
-        children: [normal("I work at the intersection of computational imaging and generative models. On the imaging side, I design cameras where optics and algorithms are learned together, and build and calibrate the prototypes myself (phase masks, coded apertures, deformable mirrors). On the generative side, I work on image editing and verification of AI-generated video. Published at CVPR (2024, 2026 Oral), EMNLP, and IEEE TCI; ICIP 2022 Best Paper.", 21)],
+        children: [normal("I work at the intersection of computational imaging and generative models. On the imaging side, I design cameras where optics and algorithms are learned together, and build and calibrate the prototypes myself (phase masks, coded apertures, deformable mirrors). On the generative side, I work on image editing and verification of AI-generated video. Published at IEEE TPAMI, CVPR (2024, 2026 Oral), EMNLP, and IEEE TCI; ICIP 2022 Best Paper.", 21)],
       }),
       new Paragraph({
         spacing: { before: 40, after: 120 },
@@ -201,9 +201,19 @@ const doc = new Document({
       twoCol("Tools",      [p([normal("Git, Docker, LaTeX, Linux / HPC clusters", 21)], { spacing: { before: 0, after: 60 } })]),
 
       // ── PUBLICATIONS ───────────────────────────────────────────────────────
-      sectionHeading("Preprints"),
-      pubEntry("Lopez, J., Hinojosa, C., Arguello, H., & Ghanem, B.", "2025",
-        "MambaStyle: Efficient StyleGAN Inversion for Real Image Editing with State-Space Models", "arXiv:2505.15822"),
+      sectionHeading("Journal Publications"),
+      pubEntry("Lopez, J., Vargas, E., Wang, J., Khan, S. S., Arguello, H., & Veeraraghavan, A.", "2026",
+        "DepthShield: Optical Depth Encoding for Image Tampering Detection",
+        "IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), early access, doi:10.1109/TPAMI.2026.3750903"),
+      pubEntry("Arguello, P., Lopez, J., Sanchez, K., Hinojosa, C., Rojas Morales, F., & Arguello, H.", "2024",
+        "Learning to Describe Scenes via Privacy-Aware Designed Optical Lens",
+        "IEEE Transactions on Computational Imaging, 10, 1069–1079"),
+      pubEntry("Lopez, J., Vargas, E., & Arguello, H.", "2024",
+        "Depth Estimation from a Single Optical Encoded Image using a Learned Colored-Coded Aperture",
+        "IEEE Transactions on Computational Imaging, 10, 752–761"),
+      pubEntry("Lopez, J. et al.", "2021",
+        "Efficient Subspace Clustering of Hyperspectral Images using Similarity-Constrained Sampling",
+        "Journal of Applied Remote Sensing, 15(3), 036507"),
 
       sectionHeading("Conference Proceedings"),
       pubEntry("Lopez, J., Hinojosa, C., & Ghanem, B.", "2026",
@@ -234,19 +244,9 @@ const doc = new Document({
         "Fast Subspace Clustering Algorithm with Efficient Similarity-Constrained Sampling for Hyperspectral Images",
         "IEEE Machine Learning for Signal Processing Workshop (MLSP), pp. 1–6"),
 
-      sectionHeading("Journal Publications"),
-      pubEntry("Lopez, J., Vargas, E., Wang, J., Khan, S. S., Arguello, H., & Veeraraghavan, A.", "2026",
-        "DepthShield: Optical Depth Encoding for Image Tampering Detection",
-        "IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), early access, doi:10.1109/TPAMI.2026.3750903"),
-      pubEntry("Arguello, P., Lopez, J., Sanchez, K., Hinojosa, C., Rojas Morales, F., & Arguello, H.", "2024",
-        "Learning to Describe Scenes via Privacy-Aware Designed Optical Lens",
-        "IEEE Transactions on Computational Imaging, 10, 1069–1079"),
-      pubEntry("Lopez, J., Vargas, E., & Arguello, H.", "2024",
-        "Depth Estimation from a Single Optical Encoded Image using a Learned Colored-Coded Aperture",
-        "IEEE Transactions on Computational Imaging, 10, 752–761"),
-      pubEntry("Lopez, J. et al.", "2021",
-        "Efficient Subspace Clustering of Hyperspectral Images using Similarity-Constrained Sampling",
-        "Journal of Applied Remote Sensing, 15(3), 036507"),
+      sectionHeading("Preprints"),
+      pubEntry("Lopez, J., Hinojosa, C., Arguello, H., & Ghanem, B.", "2025",
+        "MambaStyle: Efficient StyleGAN Inversion for Real Image Editing with State-Space Models", "arXiv:2505.15822"),
 
       // ── PATENTS ────────────────────────────────────────────────────────────
       sectionHeading("Patents"),
