@@ -185,7 +185,7 @@ home = f'''
                     <a class="more" href="projects.html">All research →</a>
                 </div>
                 <div class="research-grid">
-{render(DEPTH_SHIELD)}{render(NOWA)}{render(PRIV)}{render(SGA)}{render(MAMBA)}{render(DEPTH)}                </div>
+{render(DEPTH_SHIELD)}{render(SGA)}{render(NOWA)}{render(MAMBA)}{render(DEPTH)}{render(PRIV)}                </div>
             </div>
         </section>
 
@@ -307,7 +307,7 @@ research = f'''
         <section class="section">
             <div class="wrap">
                 <div class="research-grid">
-{render(DEPTH_SHIELD)}{render(NOWA)}{render(PRIV, PRIV_EXTRA)}{render(SGA)}{render(MAMBA)}{render(DEPTH)}                </div>
+{render(DEPTH_SHIELD)}{render(SGA)}{render(NOWA)}{render(MAMBA)}{render(DEPTH)}{render(PRIV, PRIV_EXTRA)}                </div>
             </div>
         </section>
 
