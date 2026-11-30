@@ -257,7 +257,7 @@ section[id] { scroll-margin-top: 80px; }
 /* Highlights strip */
 .highlights {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--surface);
@@ -273,7 +273,7 @@ section[id] { scroll-margin-top: 80px; }
     .highlights { grid-template-columns: repeat(2, 1fr); }
     .highlight { border-bottom: 1px solid var(--line); }
     .highlight:nth-child(2n) { border-right: none; }
-    .highlight:last-child { grid-column: 1 / -1; border-bottom: none; }
+    .highlight:nth-last-child(-n+2) { border-bottom: none; }
 }
 
 /* ===========================
