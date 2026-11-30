@@ -185,7 +185,7 @@ home = f'''
                     <a class="more" href="projects.html">All research →</a>
                 </div>
                 <div class="research-grid">
-{render(DEPTH_SHIELD)}{render(SGA)}{render(NOWA)}{render(MAMBA)}{render(DEPTH)}{render(PRIV)}                </div>
+{render(DEPTH_SHIELD)}{render(PRIV)}{render(SGA)}{render(NOWA)}{render(MAMBA)}{render(DEPTH)}                </div>
             </div>
         </section>
 
@@ -290,6 +290,14 @@ PRIV_EXTRA = '''
                             <li>Optics lens design for privacy-preserving scene captioning, ICIP 2022 Best Paper</li>
                         </ul>'''
 
+def theme(eyebrow, title, cards, first=False):
+    top = '' if first else ' style="margin-top: 56px;"'
+    return f'''                <div class="section-head"{top}><div><div class="eyebrow">{eyebrow}</div><h2>{title}</h2></div></div>
+                <div class="research-grid">
+{cards}                </div>
+'''
+
+
 research = f'''
     <main>
         <header class="hero page-hero">
@@ -306,9 +314,7 @@ research = f'''
 
         <section class="section">
             <div class="wrap">
-                <div class="research-grid">
-{render(DEPTH_SHIELD)}{render(SGA)}{render(NOWA)}{render(MAMBA)}{render(DEPTH)}{render(PRIV, PRIV_EXTRA)}                </div>
-            </div>
+{theme('Authenticity', 'Images that can prove they are real', render(DEPTH_SHIELD) + render(NOWA), first=True)}{theme('Privacy', 'Cameras that protect identity at capture', render(PRIV, PRIV_EXTRA))}{theme('Generative AI', 'Generative models whose results can be checked', render(SGA) + render(MAMBA))}{theme('Computational imaging', 'Learned optics for depth', render(DEPTH))}            </div>
         </section>
 
         <section class="section">
