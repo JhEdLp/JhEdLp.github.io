@@ -147,7 +147,7 @@ const doc = new Document({
       sectionHeading("Summary"),
       new Paragraph({
         spacing: { before: 80, after: 60 },
-        children: [normal("I work at the intersection of computational imaging and generative models. On the imaging side, I design cameras where optics and algorithms are learned together, and build and calibrate the prototypes myself (phase masks, coded apertures, deformable mirrors). On the generative side, I work on image editing and verification of AI-generated video. Published at IEEE TPAMI, CVPR (2024, 2026 Oral), EMNLP, and IEEE TCI; ICIP 2022 Best Paper.", 21)],
+        children: [normal("I work at the intersection of computational imaging and generative models. On the imaging side, I design cameras where optics and algorithms are learned together, and build and calibrate the prototypes myself (phase masks, coded apertures, deformable mirrors). On the generative side, I work on image editing and verification of AI-generated video. Published at IEEE TPAMI, CVPR (2024, 2026 Oral), EMNLP Findings, and IEEE TCI; ICIP 2022 Best Paper.", 21)],
       }),
       new Paragraph({
         spacing: { before: 40, after: 120 },
@@ -189,7 +189,7 @@ const doc = new Document({
         bullet([normal("Learned coded apertures, lenses and neural networks jointly for single-image depth, scene captioning and face de-identification.", 20)]),
         bullet([normal("Built coded-aperture, stereo and deformable-mirror setups in the lab, and tested each design on real captures rather than simulation alone.", 20)]),
         bullet([normal("Designed lenses that hide identity at capture time but keep the image useful for the task at hand (CVPR 2024, IEEE TCI 2024, ICIP 2022 Best Paper).", 20)]),
-        bullet([normal("Virtual research internship with Prof. Bernard Ghanem (KAUST): MambaStyle, a faster StyleGAN inversion for real-image editing, and SGA, geometric checks for AI-generated educational videos (EMNLP 2026).", 20)]),
+        bullet([normal("Virtual research internship with Prof. Bernard Ghanem (KAUST): MambaStyle, a faster StyleGAN inversion for real-image editing, and SGA, geometric checks for AI-generated educational videos (EMNLP 2026 Findings).", 20)]),
       ]),
 
       // ── TECHNICAL SKILLS ───────────────────────────────────────────────────
@@ -218,7 +218,7 @@ const doc = new Document({
       sectionHeading("Conference Proceedings"),
       pubEntry("Lopez, J., Hinojosa, C., & Ghanem, B.", "2026",
         "SGA: Plug&Play Geometric Verification for Educational Video Synthesis",
-        "Conference on Empirical Methods in Natural Language Processing (EMNLP), to appear"),
+        "Findings of the Association for Computational Linguistics: EMNLP 2026, pp. 9533–9549"),
       pubEntry("Vargas, E., Lopez, J., Arguello, H., & Veeraraghavan, A.", "2026",
         "NOWA: Null-space Optical Watermark for Invisible Capture Fingerprinting and Tamper Localization [Oral]",
         "IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)"),

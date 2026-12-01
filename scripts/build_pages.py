@@ -115,10 +115,10 @@ PRIV = dict(
     links=[('Project page', 'projects/privacy-optics/'), ('Paper', 'https://openaccess.thecvf.com/content/CVPR2024/html/Lopez_Privacy-Preserving_Optics_for_Enhancing_Protection_in_Face_De-Identification_CVPR_2024_paper.html'), ('arXiv', 'https://arxiv.org/abs/2404.00777')])
 SGA = dict(
     media=img('projects/sga/assets/figs/teaser.jpg', 'SGA overview: symbolic geometric verification of LLM-generated animation code'),
-    badges=[('EMNLP 2026', 'violet'), ('First author', 'green')],
+    badges=[('EMNLP 2026 Findings', 'violet'), ('First author', 'green')],
     title='SGA: Geometric Verification for Educational Video',
     text='A plug-and-play agent that checks LLM-generated Manim code for spatial overlaps on a symbolic scene graph and fixes them before rendering. Raters preferred it over the raw output in 84% of comparisons.',
-    links=[('Project page', 'projects/sga/'), ('arXiv', 'https://arxiv.org/abs/2607.18116')])
+    links=[('Project page', 'projects/sga/'), ('Paper', 'https://aclanthology.org/2026.findings-emnlp.454/'), ('arXiv', 'https://arxiv.org/abs/2607.18116')])
 DEPTH_SHIELD = dict(
     media=img('images/research/depthshield.jpg', 'DepthShield pipeline: a camera with a phase mask encodes depth, and edits to the capture are detected from inconsistent depth'),
     badges=[('IEEE TPAMI 2026', 'violet'), ('First author', 'green')],
@@ -172,7 +172,7 @@ home = f'''
                     <div class="highlight"><b>TPAMI 2026</b><span>First author · DepthShield</span></div>
                     <div class="highlight"><b>CVPR 2026</b><span>Oral · NOWA</span></div>
                     <div class="highlight"><b>CVPR 2024</b><span>First author</span></div>
-                    <div class="highlight"><b>EMNLP 2026</b><span>First author · SGA</span></div>
+                    <div class="highlight"><b>EMNLP 2026</b><span>Findings · first author · SGA</span></div>
                     <div class="highlight"><b>ICIP 2022</b><span>Best Paper Award</span></div>
                     <div class="highlight"><b>80 citations</b><span>h-index 5 · Google Scholar</span></div>
                 </div>
@@ -195,7 +195,7 @@ home = f'''
                 <div class="section-head"><div><div class="eyebrow">News</div><h2>Recent updates</h2></div></div>
                 <ul class="news">
                     <li><time>Nov 2026</time><p><strong>DepthShield</strong> published in <strong>IEEE TPAMI</strong> (first author, with Rice University). <a href="projects/depthshield/">Project page</a></p></li>
-                    <li><time>Aug 2026</time><p><strong>SGA</strong> accepted at <strong>EMNLP 2026</strong> (Budapest, Oct 24–29). <a href="projects/sga/">Project page</a></p></li>
+                    <li><time>Aug 2026</time><p><strong>SGA</strong> accepted at <strong>Findings of EMNLP 2026</strong> (Budapest, Oct 24–29). <a href="projects/sga/">Project page</a></p></li>
                     <li><time>Jul 2026</time><p>SGA released on <a href="https://arxiv.org/abs/2607.18116"{EXT}>arXiv</a>, in collaboration with KAUST.</p></li>
                     <li><time>Jun 2026</time><p><strong>NOWA</strong> presented as an <strong>Oral</strong> at CVPR 2026 (Session 1B: Visual Security, Denver).</p></li>
                     <li><time>Feb 2026</time><p>NOWA accepted at <strong>CVPR 2026</strong> as an Oral presentation.</p></li>
@@ -221,7 +221,7 @@ home = f'''
                                 <h4>Research Intern (virtual)</h4>
                                 <div class="where">KAUST</div>
                                 <div class="when">Prof. Bernard Ghanem · Dr. Carlos Hinojosa</div>
-                                <p class="note">SGA (EMNLP 2026) and MambaStyle.</p>
+                                <p class="note">SGA (EMNLP 2026 Findings) and MambaStyle.</p>
                             </li>
                             <li>
                                 <h4>Graduate Researcher</h4>
@@ -273,7 +273,7 @@ home = f'''
                         <div class="section-head"><div><div class="eyebrow">Community</div><h2>Service &amp; talks</h2></div></div>
                         <ul class="plain-list">
                             <li><span>Reviewer</span><span>CVPR, ICCV, ECCV, IEEE TPAMI, IEEE TCI</span></li>
-                            <li><span>Oct 2026</span><span><strong>EMNLP 2026</strong>, Budapest: <a href="projects/sga/">SGA</a></span></li>
+                            <li><span>Oct 2026</span><span><strong>EMNLP 2026</strong> (Findings), Budapest: <a href="projects/sga/">SGA</a></span></li>
                             <li><span>Jun 2026</span><span><strong>CVPR 2026</strong>, Denver: NOWA (Oral)</span></li>
                         </ul>
                     </div>
@@ -354,8 +354,8 @@ PUBS = [
             [('Journal', '')], [('Project page', 'projects/depthshield/'), ('Publisher', 'https://ieeexplore.ieee.org/document/11777669')], True),
         pub('SGA: Plug&amp;Play Geometric Verification for Educational Video Synthesis',
             'J Lopez, C Hinojosa, B Ghanem',
-            'Conference on Empirical Methods in Natural Language Processing (EMNLP), 2026',
-            [('Conference', 'violet')], [('Project page', 'projects/sga/'), ('arXiv', 'https://arxiv.org/abs/2607.18116')], True),
+            'Findings of the Association for Computational Linguistics: EMNLP 2026, pp. 9533–9549',
+            [('Conference', 'violet'), ('Findings', 'gray')], [('Project page', 'projects/sga/'), ('Paper', 'https://aclanthology.org/2026.findings-emnlp.454/'), ('arXiv', 'https://arxiv.org/abs/2607.18116')], True),
         pub('NOWA: Null-space Optical Watermark for Invisible Capture Fingerprinting and Tamper Localization',
             'E Vargas, J Lopez, H Arguello, A Veeraraghavan',
             'IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2026',
@@ -452,7 +452,7 @@ def redirect(target):
 
 files = {
     'index.html': page('Jhon Edinson Lopez Duran · Computational Imaging Research',
-                       'Ph.D. candidate working on learned camera optics for privacy and image authenticity, and on generative models. CVPR 2026 Oral, CVPR 2024, EMNLP 2026.', home),
+                       'Ph.D. candidate working on learned camera optics for privacy and image authenticity, and on generative models. IEEE TPAMI 2026, CVPR 2026 Oral, CVPR 2024, EMNLP 2026 Findings.', home),
     'projects.html': page('Research · Jhon Lopez', 'Research projects: optical watermarking, privacy-preserving optics, coded apertures, SGA, MambaStyle.', research, path='projects.html', image='images/research/nowa.jpg', card='summary_large_image'),
     'publications.html': page('Publications · Jhon Lopez', 'Publications of Jhon Edinson Lopez Duran.', publications, path='publications.html'),
     'about.html': redirect('index.html'),
