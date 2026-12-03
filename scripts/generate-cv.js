@@ -217,7 +217,7 @@ const doc = new Document({
 
       sectionHeading("Conference Proceedings"),
       pubEntry("Lopez, J., Hinojosa, C., & Ghanem, B.", "2026",
-        "SGA: Plug&Play Geometric Verification for Educational Video Synthesis",
+        "SGA: Plug & Play Geometric Verification for Educational Video Synthesis",
         "Findings of the Association for Computational Linguistics: EMNLP 2026, pp. 9533–9549"),
       pubEntry("Vargas, E., Lopez, J., Arguello, H., & Veeraraghavan, A.", "2026",
         "NOWA: Null-space Optical Watermark for Invisible Capture Fingerprinting and Tamper Localization [Oral]",

@@ -17,7 +17,7 @@ Sitio web académico/personal de Jhon Edinson Lopez Duran (PhD student, UIS / gr
 
 ## Generación de páginas
 
-`index.html`, `projects.html`, `publications.html` y los redirects (`about/education/talks/contact.html`) se generan con `python3 scripts/build_pages.py`. **Editar el contenido en ese script y re-ejecutarlo**; editar esos HTML a mano se pierde en la siguiente generación. Las páginas `projects/<slug>/index.html` se editan a mano.
+`index.html`, `projects.html`, `publications.html` y los redirects (`about/education/talks/contact.html`) se generan con `python3 scripts/build_pages.py`. **Editar el contenido en ese script y re-ejecutarlo**; editar esos HTML a mano se pierde en la siguiente generación. Las páginas `projects/<slug>/index.html` se editan a mano. El script también genera `sitemap.xml` (incluye cada `projects/<slug>/`) y pone la fecha "Last updated" del footer automáticamente. `images/og.png` (1200×630) es la imagen para compartir en redes de la home, Research y Publications; si cambian los venues destacados, regenerarla.
 
 ## Reglas de contenido
 

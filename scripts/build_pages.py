@@ -3,22 +3,26 @@
 Edit content HERE, then run `python3 scripts/build_pages.py` from anywhere; hand edits to those HTML files get overwritten.
 Project pages under projects/<slug>/ are hand-written and not touched by this script.
 """
+import datetime
+import json
 import os
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # repo root
-EMAIL = 'jhon2208456@correo.uis.edu.co'
+EMAIL = 'jeld1207@gmail.com'
 SCHOLAR = 'https://scholar.google.com/citations?user=d1QOBbYAAAAJ'
 GITHUB = 'https://github.com/JhEdLp'
 LINKEDIN = 'https://linkedin.com/in/jhon-lopez-cs'
 X = 'https://x.com/Jhon__98__'
 CV = 'files/Jhon_Lopez_CV.pdf'
 EXT = ' target="_blank" rel="noopener"'
+SITE = 'https://jhedlp.github.io/'
+TODAY = datetime.date.today()
 
 THEME_JS = ("<script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||"
             "(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}catch(e){}</script>")
 
 
-def head(title, desc, path='', image='images/Photo.jpg', card='summary'):
+def head(title, desc, path='', image='images/og.png', card='summary_large_image', extra=''):
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,6 +37,7 @@ def head(title, desc, path='', image='images/Photo.jpg', card='summary'):
     <meta property="og:url" content="https://jhedlp.github.io/{path}">
     <meta property="og:image" content="https://jhedlp.github.io/{image}">
     <meta name="twitter:card" content="{card}">
+    <link rel="canonical" href="https://jhedlp.github.io/{path}">{extra}
     {THEME_JS}
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,7 +73,7 @@ FOOT = f'''    <footer class="site-footer" id="contact">
                 <a href="{LINKEDIN}"{EXT}><i class="fab fa-linkedin"></i> LinkedIn</a>
                 <a href="{X}"{EXT}><i class="fab fa-x-twitter"></i> X</a>
             </div>
-            <p class="footer-meta">&copy; 2026 Jhon Edinson Lopez Duran · Last updated October 2026</p>
+            <p class="footer-meta">&copy; {TODAY.year} Jhon Edinson Lopez Duran · Last updated {TODAY:%B %Y}</p>
         </div>
     </footer>
 
@@ -136,7 +141,7 @@ DEPTH = dict(
     badges=[('IEEE TCI 2024', 'violet'), ('ECCV 2024 Workshops', 'violet')],
     title='Coded Apertures for Depth Estimation',
     text='Color and binary coded apertures learned end-to-end with a depth network, recovering depth from a single coded image or a low-cost stereo pair, tested on lab prototypes.',
-    links=[('TCI paper', 'https://arxiv.org/abs/2309.08033'), ('ECCVW paper', 'https://link.springer.com/chapter/10.1007/978-3-031-91838-4_25')])
+    links=[('TCI paper', 'https://doi.org/10.1109/TCI.2024.3396700'), ('ECCVW paper', 'https://link.springer.com/chapter/10.1007/978-3-031-91838-4_25')])
 
 
 def render(item, extra=''):
@@ -151,6 +156,7 @@ home = f'''
                     <div>
                         <h1>Jhon Edinson Lopez Duran</h1>
                         <p class="hero-role">Ph.D. Candidate in Computer Science · Universidad Industrial de Santander · expected graduation April 2027</p>
+                        <p class="hero-avail"><span class="dot"></span>Open to research scientist and research engineer roles starting 2027</p>
                         <p class="hero-pitch">
                             I work on <strong>computer vision, computational imaging, generative AI and AI safety</strong>.
                             I build vision systems that people can trust: cameras that protect your identity from the moment a photo is taken,
@@ -171,7 +177,7 @@ home = f'''
                 <div class="highlights">
                     <div class="highlight"><b>TPAMI 2026</b><span>First author · DepthShield</span></div>
                     <div class="highlight"><b>CVPR 2026</b><span>Oral · NOWA</span></div>
-                    <div class="highlight"><b>CVPR 2024</b><span>First author</span></div>
+                    <div class="highlight"><b>CVPR 2024</b><span>First author · Privacy Optics</span></div>
                     <div class="highlight"><b>EMNLP 2026</b><span>Findings · first author · SGA</span></div>
                     <div class="highlight"><b>ICIP 2022</b><span>Best Paper Award</span></div>
                     <div class="highlight"><b>80 citations</b><span>h-index 5 · Google Scholar</span></div>
@@ -251,6 +257,13 @@ home = f'''
                                 <div class="when">2015 – 2020</div>
                             </li>
                         </ul>
+                        <h3 class="col-title" style="margin-top: 40px;">Skills</h3>
+                        <ul class="plain-list skills">
+                            <li><span>ML / Vision</span><span>CNNs, Transformers, GANs (StyleGAN), state-space models (Mamba), LLM agents, end-to-end differentiable optics, depth estimation, image forensics</span></li>
+                            <li><span>Optics</span><span>Phase-mask and diffractive optics design, coded apertures, deformable mirrors, optical calibration, camera prototyping and real-data capture</span></li>
+                            <li><span>Code</span><span>Python, PyTorch, JAX, TensorFlow, OpenCV, NumPy, SciPy, MATLAB, C++, Julia</span></li>
+                            <li><span>Tools</span><span>Git, Docker, LaTeX, Linux / HPC clusters</span></li>
+                        </ul>
                     </div>
                 </div>
             </div>
@@ -270,7 +283,7 @@ home = f'''
                         </ul>
                     </div>
                     <div id="service">
-                        <div class="section-head"><div><div class="eyebrow">Community</div><h2>Service &amp; talks</h2></div></div>
+                        <div class="section-head"><div><div class="eyebrow">Community</div><h2>Service &amp; presentations</h2></div></div>
                         <ul class="plain-list">
                             <li><span>Reviewer</span><span>CVPR, ICCV, ECCV, IEEE TPAMI, IEEE TCI</span></li>
                             <li><span>Oct 2026</span><span><strong>EMNLP 2026</strong> (Findings), Budapest: <a href="projects/sga/">SGA</a></span></li>
@@ -294,7 +307,7 @@ PRIV_EXTRA = '''
 def theme(eyebrow, title, cards, first=False):
     top = '' if first else ' style="margin-top: 56px;"'
     return f'''                <div class="section-head"{top}><div><div class="eyebrow">{eyebrow}</div><h2>{title}</h2></div></div>
-                <div class="research-grid">
+                <div class="research-grid pair">
 {cards}                </div>
 '''
 
@@ -351,8 +364,8 @@ PUBS = [
         pub('DepthShield: Optical Depth Encoding for Image Tampering Detection',
             'J Lopez, E Vargas, J Wang, S S Khan, H Arguello, A Veeraraghavan',
             'IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI), 2026',
-            [('Journal', '')], [('Project page', 'projects/depthshield/'), ('Publisher', 'https://ieeexplore.ieee.org/document/11777669')], True),
-        pub('SGA: Plug&amp;Play Geometric Verification for Educational Video Synthesis',
+            [('Journal', '')], [('Project page', 'projects/depthshield/'), ('Paper', 'https://ieeexplore.ieee.org/document/11777669')], True),
+        pub('SGA: Plug &amp; Play Geometric Verification for Educational Video Synthesis',
             'J Lopez, C Hinojosa, B Ghanem',
             'Findings of the Association for Computational Linguistics: EMNLP 2026, pp. 9533–9549',
             [('Conference', 'violet'), ('Findings', 'gray')], [('Project page', 'projects/sga/'), ('Paper', 'https://aclanthology.org/2026.findings-emnlp.454/'), ('arXiv', 'https://arxiv.org/abs/2607.18116')], True),
@@ -375,31 +388,31 @@ PUBS = [
             [('Project page', 'projects/privacy-optics/'), ('Paper', 'https://openaccess.thecvf.com/content/CVPR2024/html/Lopez_Privacy-Preserving_Optics_for_Enhancing_Protection_in_Face_De-Identification_CVPR_2024_paper.html'), ('arXiv', 'https://arxiv.org/abs/2404.00777')], True),
         pub('Depth Estimation from a Single Optical Encoded Image using a Learned Colored-Coded Aperture',
             'J Lopez, E Vargas, H Arguello', 'IEEE Transactions on Computational Imaging, 2024',
-            [('Journal', '')], [('arXiv', 'https://arxiv.org/abs/2309.08033')], True),
+            [('Journal', '')], [('Paper', 'https://doi.org/10.1109/TCI.2024.3396700'), ('arXiv', 'https://arxiv.org/abs/2309.08033')], True),
         pub('Learning to Describe Scenes via Privacy-Aware Designed Optical Lens',
             'P Arguello, J Lopez, K Sanchez, C Hinojosa, F Rojas-Morales, H Arguello',
-            'IEEE Transactions on Computational Imaging, 2024', [('Journal', '')], []),
+            'IEEE Transactions on Computational Imaging, 2024', [('Journal', '')], [('Paper', 'https://doi.org/10.1109/TCI.2024.3426975')]),
         pub('Low-Cost Stereoscopic Optical-Coding Design for Depth Estimation Using End-to-End Optimization',
             'J Lopez, E Vargas, A Jerez, H Arguello', 'European Conference on Computer Vision Workshops (ECCVW), 2024',
-            [('Workshop', 'violet')], [('Publisher', 'https://link.springer.com/chapter/10.1007/978-3-031-91838-4_25')], True),
+            [('Workshop', 'violet')], [('Paper', 'https://link.springer.com/chapter/10.1007/978-3-031-91838-4_25')], True),
         pub('Privacy-Preserving Deep Learning Using Deformable Operators for Secure Task Learning',
             'F Perez, J Lopez, H Arguello',
             'IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2024',
-            [('Conference', 'violet')], [('Publisher', 'https://ieeexplore.ieee.org/document/10447333')]),
+            [('Conference', 'violet')], [('Paper', 'https://ieeexplore.ieee.org/document/10447333')]),
     ]),
     ('2022', [
         pub('Optics Lens Design for Privacy-Preserving Scene Captioning',
             'P Arguello, J Lopez, C Hinojosa, H Arguello',
             'IEEE International Conference on Image Processing (ICIP), 2022',
-            [('Conference', 'violet'), ('Best Paper Award', 'gold')], [('Publisher', 'https://ieeexplore.ieee.org/document/9897290')]),
+            [('Conference', 'violet'), ('Best Paper Award', 'gold')], [('Paper', 'https://ieeexplore.ieee.org/document/9897290')]),
     ]),
     ('2021', [
         pub('Efficient Subspace Clustering of Hyperspectral Images using Similarity-Constrained Sampling',
-            'J Lopez, C Hinojosa, H Arguello', 'Journal of Applied Remote Sensing, 2021', [('Journal', '')], [], True),
+            'J Lopez, C Hinojosa, H Arguello', 'Journal of Applied Remote Sensing, 2021', [('Journal', '')], [('Paper', 'https://doi.org/10.1117/1.JRS.15.036507')], True),
         pub('Fast Subspace Clustering Algorithm with Efficient Similarity-Constrained Sampling for Hyperspectral Images',
             'J Lopez, C Hinojosa, H Arguello',
             'IEEE International Workshop on Machine Learning for Signal Processing (MLSP), 2021',
-            [('Conference', 'violet')], [('Publisher', 'https://ieeexplore.ieee.org/document/9596472')], True),
+            [('Conference', 'violet')], [('Paper', 'https://ieeexplore.ieee.org/document/9596472')], True),
     ]),
 ]
 
@@ -450,16 +463,30 @@ def redirect(target):
 '''
 
 
+PERSON_LD = '\n    <script type="application/ld+json">' + json.dumps({
+    '@context': 'https://schema.org', '@type': 'Person',
+    'name': 'Jhon Edinson Lopez Duran', 'alternateName': 'Jhon Lopez', 'url': SITE,
+    'image': SITE + 'images/Photo.jpg', 'email': 'mailto:' + EMAIL,
+    'jobTitle': 'Ph.D. Candidate in Computer Science',
+    'affiliation': {'@type': 'CollegeOrUniversity', 'name': 'Universidad Industrial de Santander'},
+    'knowsAbout': ['Computer vision', 'Computational imaging', 'Generative AI', 'AI safety', 'Image forensics', 'Privacy-preserving optics'],
+    'sameAs': [SCHOLAR, GITHUB, LINKEDIN, X],
+}) + '</script>'
+
 files = {
-    'index.html': page('Jhon Edinson Lopez Duran · Computational Imaging Research',
-                       'Ph.D. candidate working on learned camera optics for privacy and image authenticity, and on generative models. IEEE TPAMI 2026, CVPR 2026 Oral, CVPR 2024, EMNLP 2026 Findings.', home),
-    'projects.html': page('Research · Jhon Lopez', 'Research projects: optical watermarking, privacy-preserving optics, coded apertures, SGA, MambaStyle.', research, path='projects.html', image='images/research/nowa.jpg', card='summary_large_image'),
-    'publications.html': page('Publications · Jhon Lopez', 'Publications of Jhon Edinson Lopez Duran.', publications, path='publications.html'),
+    'index.html': page('Jhon Edinson Lopez Duran · Computer Vision, Generative AI & AI Safety',
+                       'Ph.D. candidate in computer vision, computational imaging, generative AI and AI safety: cameras that protect identity at capture, images that prove they are real, and generative models whose results can be checked. IEEE TPAMI 2026, CVPR 2026 Oral, CVPR 2024, EMNLP 2026 Findings.', home, extra=PERSON_LD),
+    'projects.html': page('Research · Jhon Lopez', 'Research projects of Jhon Edinson Lopez Duran: image authenticity (DepthShield, NOWA), privacy-preserving optics, verifiable generative AI (SGA, MambaStyle) and learned optics for depth.', research, path='projects.html'),
+    'publications.html': page('Publications · Jhon Lopez', 'Publications of Jhon Edinson Lopez Duran: IEEE TPAMI, CVPR, EMNLP Findings, IEEE TCI, ECCV Workshops, ICASSP, ICIP (Best Paper).', publications, path='publications.html'),
     'about.html': redirect('index.html'),
     'education.html': redirect('index.html#experience'),
     'talks.html': redirect('index.html#service'),
     'contact.html': redirect('index.html#contact'),
 }
+PAGES = ['', 'projects.html', 'publications.html'] + sorted(
+    f'projects/{d}/' for d in os.listdir(os.path.join(ROOT, 'projects')) if os.path.isfile(os.path.join(ROOT, 'projects', d, 'index.html')))
+files['sitemap.xml'] = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                        + ''.join(f'  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n' for u in PAGES) + '</urlset>\n')
 for name, html in files.items():
     with open(os.path.join(ROOT, name), 'w') as f:
         f.write(html)
