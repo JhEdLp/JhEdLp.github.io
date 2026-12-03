@@ -60,7 +60,11 @@
         .seg button + button { border-left: 1px solid var(--line); }
         .seg button small { display: block; font-family: var(--font-mono); font-size: 11px; font-weight: 400; color: var(--ink-faint); }
         .seg button[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
-        .demo-stage p { flex: 1; min-width: 220px; font-size: 13.5px; color: var(--ink-soft); margin: 0; }
+        .flow { flex: 1; min-width: 240px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: 12px; color: var(--ink-faint); }
+        .flow span { padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-soft); }
+        .flow span.ok { color: var(--green); border-color: var(--green); background: var(--green-soft); }
+        .flow span.bad { color: #dc2626; border-color: #dc2626; background: rgba(220, 38, 38, 0.1); }
+        .flow span.off { opacity: 0.45; text-decoration: line-through; }
         .demo-ctrl { border-top: 1px solid var(--line); padding: 16px 18px; display: grid; grid-template-columns: 1fr 1.2fr; gap: 24px; }
         .ctrl h4 { font-family: var(--font-mono); font-size: 12px; font-weight: 500; color: var(--ink-faint); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px; }
         .ctrl > p { font-size: 13px; color: var(--ink-faint); margin-top: 10px; }
@@ -176,22 +180,23 @@
                 <div class="section-head"><div><div class="eyebrow">Interactive demo</div><h2>Try to fool the camera</h2></div></div>
                 <p class="lede">
                     Every photo from this camera carries a depth signature in its blur. Edit the photo and the signature breaks.
-                    This works on both images DepthShield can release: the <strong>encoded capture</strong> straight from the sensor
-                    and the <strong>enhanced image</strong> after restoration. Watch the short walkthrough, then attack either one yourself.
+                    The capture is checked first: if it was edited, it is <strong>rejected</strong> and never enhanced.
+                    If it is authentic, it is <strong>enhanced</strong> for sharing or other vision tasks, and the enhanced image can
+                    still be authenticated through depth. Watch the short walkthrough, then attack either one yourself.
                 </p>
                 <div class="demo" id="demo-box">
                     <div class="demo-cap" aria-live="polite"><span class="n" id="cap-n">1/5</span><p id="cap-text"></p><button class="chip" type="button" id="replay"><i class="fas fa-play"></i> Replay</button></div>
                     <div class="demo-stage">
-                        <h4>Photo under attack</h4>
-                        <div class="seg" role="group" aria-label="Photo under attack">
-                            <button type="button" data-stage="ic" aria-pressed="true">Encoded capture<small>IC-Stage · ~20 dB</small></button>
-                            <button type="button" data-stage="ir" aria-pressed="false">Enhanced image<small>IR-Stage · ~30 dB</small></button>
+                        <h4>Attacker edits</h4>
+                        <div class="seg" role="group" aria-label="Which image the attacker edits">
+                            <button type="button" data-stage="ic" aria-pressed="true">The capture<small>before verification · ~20 dB</small></button>
+                            <button type="button" data-stage="ir" aria-pressed="false">The enhanced image<small>after verification · ~30 dB</small></button>
                         </div>
-                        <p id="stage-text"></p>
+                        <div class="flow" id="flow" aria-live="polite"></div>
                     </div>
                     <div class="demo-pipe">
                         <div class="stage" id="st-1"><canvas id="c-scene" width="320" height="220" aria-label="The real scene, drag the objects"></canvas><div class="label"><b><i>①</i>Real scene</b>drag the objects</div></div>
-                        <div class="stage" id="st-2"><canvas id="c-out" width="320" height="220" aria-label="Released photo"></canvas><div class="label"><b><i>②</i><span id="out-title">Encoded capture</span></b><span id="out-sub">blurred by the phase mask</span></div></div>
+                        <div class="stage" id="st-2"><canvas id="c-out" width="320" height="220" aria-label="Released photo"></canvas><div class="label"><b><i>②</i><span id="out-title">Encoded capture</span></b><span id="out-sub">blurred by the phase mask (~20 dB)</span></div></div>
                         <div class="stage" id="st-3"><canvas id="c-depth" width="320" height="220" aria-label="Depth read from the blur"></canvas><div class="label"><b><i>③</i>Depth read from the blur</b>dark = near · bright = far</div></div>
                         <div class="stage" id="st-4"><canvas id="c-mask" width="320" height="220" aria-label="Detected edits in red"></canvas><div class="label"><b><i>④</i>Detected edits</b><span id="verdict" class="verdict ok">authentic</span></div></div>
                     </div>
@@ -533,7 +538,18 @@
             const v = $('verdict');
             v.className = 'verdict ' + (count ? 'bad' : 'ok');
             v.textContent = count ? `edited · ${(100 * count / N).toFixed(1)}% of pixels flagged` : 'authentic · nothing flagged';
+            syncFlow(count > 0);
             if (!tour) explain();
+        }
+
+        function syncFlow(bad) {
+            const box = (t, c = '') => `<span class="${c}">${t}</span>`, arrow = '→';
+            const steps = stage === 'ic'
+                ? [box('capture', bad ? 'bad' : ''), box(bad ? 'depth check ✗ tampered' : 'depth check ✓ authentic', bad ? 'bad' : 'ok'),
+                   bad ? box('rejected, never enhanced', 'bad') : box('enhanced for sharing / vision tasks')]
+                : [box('capture'), box('depth check ✓', 'ok'), box('enhanced'), ...(bad ? [box('edited after sharing', 'bad')] : []),
+                   box(bad ? 'depth check ✗ tampered' : 'depth check ✓ still authentic', bad ? 'bad' : 'ok')];
+            $('flow').innerHTML = steps.join(arrow);
         }
 
         function inferno(t) {
@@ -552,23 +568,24 @@
             const balloons = edits.filter(e => e.type === 'paste').length, erased = edits.filter(e => e.type === 'erase').map(e => 'the ' + OBJECTS[e.obj].name.toLowerCase());
             if (!edits.length) {
                 caption('try', stage === 'ic'
-                    ? 'Every region of photo ② is blurred by one of the camera\'s 10 depth PSFs, so depth ③ reads back cleanly: <b class="ok">authentic</b>. Now attack the photo below.'
-                    : 'The enhanced image ② looks sharp, but enhancement kept the depth cues, so depth ③ still reads back cleanly: <b class="ok">authentic</b>. Now attack it.');
+                    ? 'Every region of the capture ② is blurred by one of the camera\'s 10 depth PSFs, so depth ③ reads back cleanly: <b class="ok">authentic</b>. It can be enhanced and shared. Now attack it.'
+                    : 'This capture passed the check and was <b>enhanced</b> ②. It looks sharp, but enhancement kept the depth cues, so depth ③ still reads back cleanly: <b class="ok">authentic</b>. Now attack it.');
                 return;
             }
             const what = [];
             if (balloons) what.push(balloons > 1 ? `${balloons} pasted balloons` : 'the pasted balloon');
             if (erased.length) what.push('the background painted over ' + erased.join(' and '));
-            caption('try', `The attacker cannot reproduce this camera's PSFs, so ${what.join(' and ')} ${what.length > 1 || balloons > 1 ? 'have' : 'has'} no consistent depth ③ and ${what.length > 1 || balloons > 1 ? 'are' : 'is'} <b class="red">flagged in red</b> ④${stage === 'ir' ? ', even after enhancement' : ''}.`);
+            caption('try', `The attacker cannot reproduce this camera's PSFs, so ${what.join(' and ')} ${what.length > 1 || balloons > 1 ? 'have' : 'has'} no consistent depth ③ and ${what.length > 1 || balloons > 1 ? 'are' : 'is'} <b class="red">flagged in red</b> ④. ${stage === 'ir' ? 'The enhanced image is still authenticated through depth.' : 'A tampered capture is <b>rejected</b>: it is never enhanced or shared.'}`);
         }
         const STEPS = [
             [() => { edits = []; highlight(1); }, '<b>A real scene</b> with objects at different depths: a flower close to the camera, a box, a tree, and buildings far away.'],
             [() => highlight(2), '<b>The camera\'s phase mask blurs each point with a pattern that depends on its depth</b> (see the PSFs below). That blur is the hidden signature.'],
             [() => highlight(3, 4), 'DepthShield <b>reads depth back from the blur</b>. Every region matches a PSF, so the depth map is clean and nothing is flagged.'],
             [() => { edits = [{ type: 'paste', x: 150, y: 52 }]; highlight(2); }, 'An attacker <b>pastes a balloon</b> and blurs it to blend in. But they do not know this camera\'s PSFs…'],
-            [() => highlight(3, 4), '…so the balloon has <b>no consistent depth</b> ③ and is <b class="red">flagged in red</b> ④ in the encoded capture.'],
-            [() => { stage = 'ir'; syncStage(); highlight(2); }, 'DepthShield can also release an <b>enhanced image</b>: a network sharpens the capture (~20 → ~30 dB) while keeping the depth cues. The attacker pastes the same balloon here…'],
-            [() => highlight(3, 4), '…and it is <b class="red">still flagged</b> ④. Edits are caught in the encoded capture <b>and</b> in the enhanced image. Your turn: drag the balloon, erase an object or switch photos above.'],
+            [() => highlight(3, 4), '…so the balloon has <b>no consistent depth</b> ③ and is <b class="red">flagged in red</b> ④. A tampered capture is <b>rejected</b>: it is never enhanced or shared.'],
+            [() => { edits = []; stage = 'ir'; syncStage(); highlight(2); }, 'An <b>authentic</b> capture passes the check and is <b>enhanced</b> (~20 → ~30 dB) for sharing or other vision tasks. Enhancement keeps the depth cues.'],
+            [() => { edits = [{ type: 'paste', x: 150, y: 52 }]; highlight(2); }, 'Later, someone <b>edits the shared enhanced image</b>, pasting the same balloon…'],
+            [() => highlight(3, 4), '…and it is <b class="red">still flagged</b> ④: the enhanced image can still be authenticated through depth. Your turn: drag the balloon, erase an object or switch images above.'],
         ];
         function runTour() {
             stopTour(); stage = 'ic'; syncStage();
@@ -577,7 +594,7 @@
                 const [act, text] = STEPS[k];
                 tour = { id: null }; act(); syncAttacks(); render(); caption(`${k + 1}/${STEPS.length}`, text);
                 k++;
-                if (k < STEPS.length) tour.id = setTimeout(step, k === 3 || k === 5 ? 3600 : 3000);
+                if (k < STEPS.length) tour.id = setTimeout(step, [3, 5, 6].includes(k) ? 3600 : 3000);
                 else setTimeout(() => { tour = null; syncAttacks(); }, 0);
             };
             step();
@@ -619,10 +636,7 @@
         function syncStage() {
             document.querySelectorAll('[data-stage]').forEach(x => x.setAttribute('aria-pressed', x.dataset.stage === stage));
             $('out-title').textContent = stage === 'ic' ? 'Encoded capture' : 'Enhanced image';
-            $('out-sub').textContent = stage === 'ic' ? 'blurred by the phase mask (~20 dB)' : 'restored for viewing (~30 dB)';
-            $('stage-text').textContent = stage === 'ic'
-                ? 'Straight from the sensor: blurry, but every pixel carries the depth signature.'
-                : 'Sharpened by a depth-aware network that keeps the depth cues, so edits made after enhancement are still caught.';
+            $('out-sub').textContent = stage === 'ic' ? 'blurred by the phase mask (~20 dB)' : 'verified, then enhanced (~30 dB)';
         }
         document.querySelectorAll('[data-stage]').forEach(b => b.addEventListener('click', () => { stage = b.dataset.stage; syncStage(); render(); }));
         let pasted = 0;
